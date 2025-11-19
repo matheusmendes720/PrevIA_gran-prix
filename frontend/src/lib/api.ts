@@ -317,6 +317,15 @@ class ApiClient {
     return this.fetch(`/api/v1/features/temporal/cyclical?${params.toString()}`);
   }
 
+  async getTemporalSummary(itemId?: number, siteId?: number, startDate?: string, endDate?: string): Promise<any> {
+    const params = new URLSearchParams();
+    if (itemId) params.append('item_id', itemId.toString());
+    if (siteId) params.append('site_id', siteId.toString());
+    if (startDate) params.append('start_date', startDate);
+    if (endDate) params.append('end_date', endDate);
+    return this.fetch(`/api/v1/features/temporal/summary?${params.toString()}`);
+  }
+
   // Climate Features
   async getClimateFeatures(materialId?: number, startDate?: string, endDate?: string, limit: number = 100, offset: number = 0): Promise<any> {
     const params = new URLSearchParams();

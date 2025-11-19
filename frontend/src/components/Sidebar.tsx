@@ -76,33 +76,33 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage, setActivePage }) => {
       <div className="mt-8 border-t border-brand-light-navy/50 pt-4">
         <p className="text-xs text-brand-slate mb-3 px-3 uppercase tracking-wider">ML Features</p>
         <nav className="space-y-1">
-          <Link href="/features/temporal" className="flex items-center p-2 rounded-lg text-sm text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate transition-colors">
-            <span className="ml-3">📅 Temporal</span>
-          </Link>
-          <Link href="/features/climate" className="flex items-center p-2 rounded-lg text-sm text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate transition-colors">
-            <span className="ml-3">🌦️ Climate</span>
-          </Link>
-          <Link href="/features/economic" className="flex items-center p-2 rounded-lg text-sm text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate transition-colors">
-            <span className="ml-3">💰 Economic</span>
-          </Link>
-          <Link href="/features/5g" className="flex items-center p-2 rounded-lg text-sm text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate transition-colors">
-            <span className="ml-3">📡 5G</span>
-          </Link>
-          <Link href="/features/lead-time" className="flex items-center p-2 rounded-lg text-sm text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate transition-colors">
-            <span className="ml-3">⏱️ Lead Time</span>
-          </Link>
-          <Link href="/features/sla" className="flex items-center p-2 rounded-lg text-sm text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate transition-colors">
-            <span className="ml-3">🎯 SLA</span>
-          </Link>
-          <Link href="/features/hierarchical" className="flex items-center p-2 rounded-lg text-sm text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate transition-colors">
-            <span className="ml-3">🏗️ Hierarchical</span>
-          </Link>
-          <Link href="/features/categorical" className="flex items-center p-2 rounded-lg text-sm text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate transition-colors">
-            <span className="ml-3">🏷️ Categorical</span>
-          </Link>
-          <Link href="/features/business" className="flex items-center p-2 rounded-lg text-sm text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate transition-colors">
-            <span className="ml-3">🏢 Business</span>
-          </Link>
+          {[
+            { href: '/features/temporal', label: '📅 Temporal', icon: '📅' },
+            { href: '/features/climate', label: '🌦️ Climate', icon: '🌦️' },
+            { href: '/features/economic', label: '💰 Economic', icon: '💰' },
+            { href: '/features/5g', label: '📡 5G', icon: '📡' },
+            { href: '/features/lead-time', label: '⏱️ Lead Time', icon: '⏱️' },
+            { href: '/features/sla', label: '🎯 SLA', icon: '🎯' },
+            { href: '/features/hierarchical', label: '🏗️ Hierarchical', icon: '🏗️' },
+            { href: '/features/categorical', label: '🏷️ Categorical', icon: '🏷️' },
+            { href: '/features/business', label: '🏢 Business', icon: '🏢' },
+            { href: '/features/towers', label: '🗼 Towers', icon: '🗼' },
+          ].map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex items-center p-2 rounded-lg text-sm transition-all duration-200 ${
+                  isActive
+                    ? 'bg-brand-cyan/10 text-brand-cyan shadow-inner shadow-cyan-500/10 font-semibold'
+                    : 'text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate'
+                }`}
+              >
+                <span className="ml-3">{item.label}</span>
+              </Link>
+            );
+          })}
         </nav>
       </div>
       <div className="absolute bottom-4 left-4 right-4 p-4 rounded-lg glass-card text-center animate-subtle-glow">

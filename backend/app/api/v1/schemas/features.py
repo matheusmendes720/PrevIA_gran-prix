@@ -59,6 +59,13 @@ class CalendarFeatures(BaseModel):
     is_chuva_sazonal: bool
     impact_demanda: float
     descricao: Optional[str] = None
+    feriado: Optional[str] = None
+    event_name: Optional[str] = None
+    nome_feriado: Optional[str] = None
+    
+    class Config:
+        # Allow extra fields for flexibility
+        extra = "allow"
 
 
 # Climate Features
