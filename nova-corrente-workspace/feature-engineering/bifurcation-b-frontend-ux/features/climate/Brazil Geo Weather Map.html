@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brazil Weather Heatmap Dashboard</title>
+    <style>
+        :root {
+            --color-dark-bg: #0a1428;
+            --color-dark-surface: #1a2332;
+            --color-accent: #00d4ff;
+            --color-warm: #ff4500;
+            --color-hot: #ff1744;
+            --color-cool: #0066ff;
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, var(--color-dark-bg) 0%, #0d1a2d 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        
+        body {
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            color: var(--color-accent);
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            letter-spacing: 2px;
+        }
+        
+        .header p {
+            color: #888;
+            font-size: 0.95rem;
+        }
+        
+        .controls-panel {
+            background: rgba(26, 35, 50, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .controls-title {
+            font-size: 1.1rem;
+            color: var(--color-accent);
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .filter-label {
+            font-size: 0.85rem;
+            color: #aaa;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 16px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            background: rgba(0, 212, 255, 0.05);
+            color: var(--color-accent);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: var(--font-family);
+        }
+        
+        .btn:hover {
+            background: rgba(0, 212, 255, 0.15);
+            border-color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+        
+        .btn.active {
+            background: var(--color-accent);
+            color: var(--color-dark-bg);
+            border-color: var(--color-accent);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+        }
+        
+        .slider-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        input[type="range"] {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #0066ff, #ff1744);
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+        
+        .value-display {
+            min-width: 50px;
+            text-align: right;
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+        
+        .heatmap-container {
+            background: rgba(26, 35, 50, 0.5);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .heatmap-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .heatmap-cell {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .heatmap-cell::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: inherit;
+            filter: blur(8px);
+            opacity: 0.5;
+        }
+        
+        .heatmap-cell:hover {
+            transform: scale(1.08);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 6px 25px rgba(0, 212, 255, 0.4);
+            z-index: 10;
+        }
+        
+        .cell-code {
+            font-weight: 700;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .cell-value {
+            font-size: 0.85rem;
+            margin-top: 4px;
+            position: relative;
+            z-index: 2;
+            opacity: 0.9;
+        }
+        
+        .cell-label {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 2px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .legend {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            flex-wrap: wrap;
+        }
+        
+        .legend-title {
+            font-size: 0.85rem;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        
+        .legend-bar {
+            display: flex;
+            height: 30px;
+            border-radius: 6px;
+            flex: 1;
+            min-width: 200px;
+            background: linear-gradient(90deg, 
+                #0066ff 0%,
+                #00ccff 25%,
+                #ffff00 50%,
+                #ff8800 75%,
+                #ff1744 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .legend-labels {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex: 0 0 auto;
+            min-width: 150px;
+        }
+        
+        .legend-label {
+            font-size: 0.75rem;
+            color: #999;
+            text-align: center;
+        }
+        
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(26, 35, 50, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            color: var(--color-accent);
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+        
+        .view-mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌡️ BRAZIL WEATHER HEATMAP</h1>
+            <p>Real-time Climate & Precipitation Dashboard</p>
+        </div>
+        
+        <div class="stats-panel" id="statsPanel"></div>
+        
+        <div class="controls-panel">
+            <div class="controls-title">⚙️ INTERACTIVE FILTERS</div>
+            
+            <div class="view-mode-selector" id="viewModeSelector">
+                <button class="btn active" onclick="setViewMode('temperature')">🌡️ Temperature</button>
+                <button class="btn" onclick="setViewMode('precipitation')">🌧️ Precipitation</button>
+                <button class="btn" onclick="setViewMode('humidity')">💧 Humidity</button>
+                <button class="btn" onclick="setViewMode('wind')">💨 Wind Speed</button>
+            </div>
+            
+            <div class="controls-grid">
+                <div class="filter-group">
+                    <label class="filter-label">🌎 Region</label>
+                    <div class="btn-group" id="regionFilter">
+                        <button class="btn active" onclick="filterByRegion('all')">All Regions</button>
+                        <button class="btn" onclick="filterByRegion('North')">North</button>
+                        <button class="btn" onclick="filterByRegion('Northeast')">Northeast</button>
+                        <button class="btn" onclick="filterByRegion('Southeast')">Southeast</button>
+                        <button class="btn" onclick="filterByRegion('South')">South</button>
+                        <button class="btn" onclick="filterByRegion('Center-West')">Center-West</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">🌡️ Temperature Range (°C)</label>
+                    <div class="slider-container">
+                        <input type="range" id="tempMin" min="10" max="35" value="10" onchange="updateFilters()">
+                        <input type="range" id="tempMax" min="10" max="35" value="35" onchange="updateFilters()">
+                        <div class="value-display" id="tempDisplay">10°C - 35°C</div>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">💧 Precipitation Range (mm)</label>
+                    <div class="slider-container">
+                        <input type="range" id="precipMin" min="50" max="200" value="50" onchange="updateFilters()">
+                        <input type="range" id="precipMax" min="50" max="200" value="200" onchange="updateFilters()">
+                        <div class="value-display" id="precipDisplay">50mm - 200mm</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="heatmap-container">
+            <div class="heatmap-grid" id="heatmapGrid"></div>
+            
+            <div class="legend">
+                <div class="legend-title">❄️ Color Scale:</div>
+                <div class="legend-bar"></div>
+                <div class="legend-labels">
+                    <div class="legend-label">❄️ Cold<br>15°C</div>
+                    <div class="legend-label">🧊 Cool<br>20°C</div>
+                    <div class="legend-label">☀️ Warm<br>25°C</div>
+                    <div class="legend-label">🔥 Hot<br>30°C</div>
+                    <div class="legend-label">🌡️ Very Hot<br>35°C</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const BRAZIL_STATES = {
+            'AC': { name: 'Acre', lat: -9.0191, lng: -67.7986, region: 'North' },
+            'AL': { name: 'Alagoas', lat: -9.5141, lng: -36.8210, region: 'Northeast' },
+            'AP': { name: 'Amapá', lat: 1.4168, lng: -52.1685, region: 'North' },
+            'AM': { name: 'Amazonas', lat: -3.1190, lng: -60.0217, region: 'North' },
+            'BA': { name: 'Bahia', lat: -12.9111, lng: -38.5109, region: 'Northeast' },
+            'CE': { name: 'Ceará', lat: -3.7314, lng: -38.5270, region: 'Northeast' },
+            'DF': { name: 'Brasília', lat: -15.7942, lng: -47.8822, region: 'Center-West' },
+            'ES': { name: 'Espírito Santo', lat: -19.1906, lng: -40.3755, region: 'Southeast' },
+            'GO': { name: 'Goiás', lat: -15.6939, lng: -48.8883, region: 'Center-West' },
+            'MA': { name: 'Maranhão', lat: -2.8869, lng: -45.2731, region: 'Northeast' },
+            'MT': { name: 'Mato Grosso', lat: -12.6821, lng: -55.5096, region: 'Center-West' },
+            'MS': { name: 'Mato Grosso do Sul', lat: -19.0150, lng: -55.7218, region: 'Center-West' },
+            'MG': { name: 'Minas Gerais', lat: -18.8402, lng: -48.2829, region: 'Southeast' },
+            'PA': { name: 'Pará', lat: -1.9249, lng: -51.9253, region: 'North' },
+            'PB': { name: 'Paraíba', lat: -7.0632, lng: -35.7332, region: 'Northeast' },
+            'PR': { name: 'Paraná', lat: -23.3041, lng: -51.4627, region: 'South' },
+            'PE': { name: 'Pernambuco', lat: -7.9386, lng: -34.8816, region: 'Northeast' },
+            'PI': { name: 'Piauí', lat: -6.5033, lng: -42.5853, region: 'Northeast' },
+            'RJ': { name: 'Rio de Janeiro', lat: -22.2822, lng: -43.2103, region: 'Southeast' },
+            'RN': { name: 'Rio Grande do Norte', lat: -5.4026, lng: -36.9480, region: 'Northeast' },
+            'RS': { name: 'Rio Grande do Sul', lat: -29.6883, lng: -55.5496, region: 'South' },
+            'RO': { name: 'Rondônia', lat: -11.7808, lng: -63.9039, region: 'North' },
+            'RR': { name: 'Roraima', lat: 2.8235, lng: -60.6758, region: 'North' },
+            'SC': { name: 'Santa Catarina', lat: -27.0932, lng: -49.4869, region: 'South' },
+            'SP': { name: 'São Paulo', lat: -23.5505, lng: -46.6333, region: 'Southeast' },
+            'SE': { name: 'Sergipe', lat: -10.5095, lng: -37.0675, region: 'Northeast' },
+            'TO': { name: 'Tocantins', lat: -10.1753, lng: -48.2982, region: 'North' }
+        };
+
+        const WEATHER_DATA = {
+            'AC': { temp: 28.5, precip: 191, humidity: 81, wind: 8 },
+            'AL': { temp: 29.2, precip: 84, humidity: 81, wind: 9 },
+            'AP': { temp: 32.3, precip: 151, humidity: 61, wind: 13 },
+            'AM': { temp: 28.4, precip: 197, humidity: 87, wind: 5 },
+            'BA': { temp: 25.5, precip: 82, humidity: 78, wind: 7 },
+            'CE': { temp: 30.1, precip: 82, humidity: 87, wind: 7 },
+            'DF': { temp: 25.1, precip: 135, humidity: 75, wind: 8 },
+            'ES': { temp: 20.4, precip: 130, humidity: 71, wind: 5 },
+            'GO': { temp: 24.2, precip: 135, humidity: 75, wind: 7 },
+            'MA': { temp: 28.6, precip: 115, humidity: 88, wind: 10 },
+            'MT': { temp: 23.7, precip: 138, humidity: 78, wind: 10 },
+            'MS': { temp: 20.5, precip: 131, humidity: 71, wind: 10 },
+            'MG': { temp: 22.6, precip: 122, humidity: 72, wind: 7 },
+            'PA': { temp: 33.0, precip: 199, humidity: 89, wind: 14 },
+            'PB': { temp: 26.5, precip: 85, humidity: 83, wind: 10 },
+            'PR': { temp: 22.3, precip: 147, humidity: 67, wind: 14 },
+            'PE': { temp: 27.0, precip: 86, humidity: 83, wind: 11 },
+            'PI': { temp: 29.7, precip: 118, humidity: 84, wind: 13 },
+            'RJ': { temp: 20.9, precip: 127, humidity: 68, wind: 12 },
+            'RN': { temp: 31.3, precip: 84, humidity: 85, wind: 9 },
+            'RS': { temp: 15.2, precip: 141, humidity: 61, wind: 10 },
+            'RO': { temp: 26.1, precip: 189, humidity: 79, wind: 12 },
+            'RR': { temp: 28.6, precip: 152, humidity: 62, wind: 5 },
+            'SC': { temp: 17.5, precip: 143, humidity: 63, wind: 6 },
+            'SP': { temp: 22.2, precip: 124, humidity: 67, wind: 9 },
+            'SE': { temp: 27.7, precip: 83, humidity: 80, wind: 8 },
+            'TO': { temp: 26.9, precip: 190, humidity: 80, wind: 7 }
+        };
+
+        let currentViewMode = 'temperature';
+        let currentRegionFilter = 'all';
+
+        function getColorForValue(value, metric) {
+            let normalized;
+            if (metric === 'temperature') {
+                normalized = Math.max(0, Math.min(1, (value - 10) / 25));
+            } else if (metric === 'precipitation') {
+                normalized = Math.max(0, Math.min(1, (value - 50) / 150));
+            } else if (metric === 'humidity') {
+                normalized = Math.max(0, Math.min(1, (value - 50) / 40));
+            } else if (metric === 'wind') {
+                normalized = Math.max(0, Math.min(1, value / 15));
+            }
+
+            if (normalized < 0.2) {
+                return `hsl(240, 100%, ${70 - normalized * 20}%)`;
+            } else if (normalized < 0.4) {
+                return `hsl(200, 100%, ${70 - normalized * 20}%)`;
+            } else if (normalized < 0.6) {
+                return `hsl(60, 100%, ${70 - normalized * 20}%)`;
+            } else if (normalized < 0.8) {
+                return `hsl(40, 100%, ${70 - normalized * 20}%)`;
+            } else {
+                return `hsl(0, 100%, ${70 - normalized * 20}%)`;
+            }
+        }
+
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            document.querySelectorAll('.view-mode-selector .btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase().includes(mode.toLowerCase().split(' ')[0]));
+            });
+            renderHeatmap();
+            updateStats();
+        }
+
+        function filterByRegion(region) {
+            currentRegionFilter = region;
+            document.querySelectorAll('#regionFilter .btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent === (region === 'all' ? 'All Regions' : region));
+            });
+            renderHeatmap();
+            updateStats();
+        }
+
+        function updateFilters() {
+            renderHeatmap();
+            updateStats();
+        }
+
+        function shouldShowState(code) {
+            const state = BRAZIL_STATES[code];
+            if (currentRegionFilter !== 'all' && state.region !== currentRegionFilter) {
+                return false;
+            }
+
+            const data = WEATHER_DATA[code];
+            const tempMin = parseInt(document.getElementById('tempMin').value);
+            const tempMax = parseInt(document.getElementById('tempMax').value);
+            const precipMin = parseInt(document.getElementById('precipMin').value);
+            const precipMax = parseInt(document.getElementById('precipMax').value);
+
+            if (data.temp < tempMin || data.temp > tempMax) return false;
+            if (data.precip < precipMin || data.precip > precipMax) return false;
+
+            return true;
+        }
+
+        function renderHeatmap() {
+            const grid = document.getElementById('heatmapGrid');
+            grid.innerHTML = '';
+
+            Object.entries(BRAZIL_STATES).forEach(([code, state]) => {
+                if (!shouldShowState(code)) return;
+
+                const data = WEATHER_DATA[code];
+                const cell = document.createElement('div');
+                cell.className = 'heatmap-cell';
+
+                let value, unit;
+                if (currentViewMode === 'temperature') {
+                    value = data.temp;
+                    unit = '°C';
+                } else if (currentViewMode === 'precipitation') {
+                    value = data.precip;
+                    unit = 'mm';
+                } else if (currentViewMode === 'humidity') {
+                    value = data.humidity;
+                    unit = '%';
+                } else if (currentViewMode === 'wind') {
+                    value = data.wind;
+                    unit = 'km/h';
+                }
+
+                const color = getColorForValue(value, currentViewMode);
+                cell.style.background = color;
+
+                cell.innerHTML = `
+                    <div class="cell-code">${code}</div>
+                    <div class="cell-value">${value.toFixed(1)}${unit}</div>
+                    <div class="cell-label">${state.name}</div>
+                `;
+
+                cell.addEventListener('mouseover', () => {
+                    cell.style.zIndex = '100';
+                });
+
+                grid.appendChild(cell);
+            });
+
+            updateTempDisplay();
+        }
+
+        function updateTempDisplay() {
+            const tempMin = document.getElementById('tempMin').value;
+            const tempMax = document.getElementById('tempMax').value;
+            document.getElementById('tempDisplay').textContent = `${tempMin}°C - ${tempMax}°C`;
+
+            const precipMin = document.getElementById('precipMin').value;
+            const precipMax = document.getElementById('precipMax').value;
+            document.getElementById('precipDisplay').textContent = `${precipMin}mm - ${precipMax}mm`;
+        }
+
+        function updateStats() {
+            const visibleStates = Object.keys(BRAZIL_STATES).filter(code => shouldShowState(code));
+            
+            let avgTemp = 0, avgPrecip = 0, avgHumidity = 0, avgWind = 0;
+            visibleStates.forEach(code => {
+                const data = WEATHER_DATA[code];
+                avgTemp += data.temp;
+                avgPrecip += data.precip;
+                avgHumidity += data.humidity;
+                avgWind += data.wind;
+            });
+
+            avgTemp /= visibleStates.length || 1;
+            avgPrecip /= visibleStates.length || 1;
+            avgHumidity /= visibleStates.length || 1;
+            avgWind /= visibleStates.length || 1;
+
+            const statsPanel = document.getElementById('statsPanel');
+            statsPanel.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-label">🌡️ Avg Temperature</div>
+                    <div class="stat-value">${avgTemp.toFixed(1)}°C</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">🌧️ Avg Precipitation</div>
+                    <div class="stat-value">${avgPrecip.toFixed(0)}mm</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">💧 Avg Humidity</div>
+                    <div class="stat-value">${avgHumidity.toFixed(0)}%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">📍 Visible States</div>
+                    <div class="stat-value">${visibleStates.length}/27</div>
+                </div>
+            `;
+        }
+
+        renderHeatmap();
+        updateStats();
+    </script>
+</body>
+</html>

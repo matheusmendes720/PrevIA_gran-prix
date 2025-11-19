@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features 5G Expansion - ML Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --color-primary: #4962f3;
+            --color-primary-dark: #232e73;
+            --color-success: #10b981;
+            --color-warning: #fbbf24;
+            --color-error: #ef4444;
+            --color-surface: #171f32;
+            --color-surface-alt: #222a48;
+            --color-text: #e0e8f0;
+            --color-text-secondary: #a0aab8;
+            --color-bg: #131a2c;
+            --color-border: rgba(255,255,255,0.08);
+            --space-8: 8px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-24);
+        }
+        .header {
+            margin-bottom: var(--space-32);
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: var(--space-24);
+        }
+        .header h1 {
+            margin: 0 0 var(--space-8) 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .header p {
+            margin: 0;
+            color: var(--color-text-secondary);
+            font-size: 15px;
+        }
+        .area-card,
+        .milestone-card,
+        .map-card,
+        .action-card,
+        .scenario-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-24);
+        }
+        .milestone-list {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: var(--space-16); margin-top: var(--space-8);
+        }
+        .milestone-event {
+            background: var(--color-surface-alt);
+            border-left: 4px solid var(--color-primary);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            margin-bottom: var(--space-8);
+        }
+        .region-marker {
+            padding: var(--space-8);
+            border-radius: var(--radius-base);
+            display: inline-block;
+            margin-right: var(--space-8);
+            color: #fff;
+            font-weight: bold;
+        }
+        .region-marker.low { background: var(--color-success);}
+        .region-marker.med { background: var(--color-warning);}
+        .region-marker.high { background: var(--color-error);}
+        .scenario-slider {
+            margin: var(--space-16) 0;
+            display: flex;
+            gap: var(--space-16);
+        }
+        .scenario-btn {
+            background: var(--color-surface-alt);
+            color: var(--color-primary);
+            border: 1px solid var(--color-primary);
+            border-radius: var(--radius-base);
+            padding: var(--space-8) var(--space-16);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .scenario-btn.active, .scenario-btn:hover {
+            background: var(--color-primary);
+            color: #fff;
+        }
+        .action-list {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: var(--space-16);
+        }
+        .action-card {
+            border-left: 4px solid var(--color-success);
+        }
+        .action-card.procurement { border-left-color: var(--color-warning);}
+        .action-card.sales { border-left-color: var(--color-primary);}
+        .action-card.operations { border-left-color: var(--color-success);}
+        .sales-box {
+            background: var(--color-warning);
+            color: #3f3f20;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: var(--radius-base);
+            padding: var(--space-8) var(--space-16);
+            margin-bottom: var(--space-24);
+        }
+        /* Responsive */
+        @media (max-width: 900px){
+            .container {padding: var(--space-8);}
+            .action-list {grid-template-columns: 1fr;}
+            .milestone-list {grid-template-columns: 1fr;}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <h1>📡 Features 5G Expansão Brasil</h1>
+            <p>Visualização executiva do rollout 5G: cobertura, milestones ANATEL, impacto em demanda/material, checklist prescritivo.</p>
+        </div>
+
+        <!-- Main Coverage Area Chart -->
+        <div class="area-card">
+            <div style="font-size:16px; color:var(--color-primary); font-weight:600; margin-bottom:10px;">
+                🗺️ Cobertura x Investimento - Brasil 5G (últimos 12 meses)
+            </div>
+            <canvas id="areaCoverage"></canvas>
+            <div style="margin-top:12px; font-size:13px; color:var(--color-warning);">A cada novo município +3.2% demanda nas torres e RF kits.</div>
+        </div>
+
+        <!-- Milestone Events Timeline -->
+        <div class="milestone-card">
+            <div style="font-size:16px; color:var(--color-primary); font-weight:600;">⏰ Timeline - Milestones ANATEL</div>
+            <div class="milestone-list" id="milestoneList"></div>
+        </div>
+
+        <!-- Impact Map Simulation (Cards for now) -->
+        <div class="map-card">
+            <div style="font-size:16px; color:var(--color-primary); font-weight:600;">📍 Mapa Interativo - Impacto Regional & Demanda</div>
+            <div id="regionMarkers"></div>
+            <div style="font-size:13px; color:var(--color-text-secondary); margin-top:8px;">
+                Marcadores coloridos: <span class="region-marker low">Baixo</span>
+                <span class="region-marker med">Médio</span>
+                <span class="region-marker high">Alto</span>
+            </div>
+        </div>
+
+        <!-- 90-Day Projection Cards & Slider -->
+        <div class="scenario-card">
+            <div style="font-size:16px; color:var(--color-primary); font-weight:600;">📈 Projeção Demandas 5G - Próximos 90 dias</div>
+            <div class="scenario-slider">
+                <button class="scenario-btn active" data-scenario="base">Base</button>
+                <button class="scenario-btn" data-scenario="adverse">Adverso</button>
+                <button class="scenario-btn" data-scenario="optimistic">Otimista</button>
+            </div>
+            <div id="projectionCards"></div>
+        </div>
+
+        <!-- Checklist de Ações -->
+        <div>
+            <div style="font-size:16px; color:var(--color-primary); font-weight:600;">📝 Ações Prescritivas</div>
+            <div class="action-list" id="actionList"></div>
+        </div>
+
+        <!-- Sales Narrative Box -->
+        <div class="sales-box" id="salesNarrative"></div>
+
+    </div>
+<script>
+const coverageData = {
+    months: ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],
+    municipalities: [600,630,670,700,740,760,790,810,830,870,880,900],
+    population: [45,48,51,53,55,56,57,59,60,63,65,67],
+    investment: [110,105,140,135,130,150,160,165,170,182,181,187]
+};
+const mockMilestones = [
+    {date:"2025-02-10",type:"coverage",description:"Novo rollout - Sudeste",region:"Sudeste",demand:7,materials:["RF Kit","Switch"],impact:"high"},
+    {date:"2025-03-22",type:"upgrade",description:"Upgrade Salvador Fase 2 (+150 kits RF)",region:"Nordeste",demand:4,materials:["RF Kit","Conn"],impact:"med"},
+    {date:"2025-05-08",type:"coverage",description:"Cobertura em 25 cidades",region:"Norte",demand:2,materials:["Antena","Fibra"],impact:"low"},
+    {date:"2025-06-03",type:"license",description:"Novas licenças 700MHz ANATEL",region:"Sul",demand:5,materials:["Licença","RF Kit"],impact:"med"},
+    {date:"2025-09-15",type:"upgrade",description:"Upgrade RF BRASIL",region:"Centro-Oeste",demand:3,materials:["RF Kit"],impact:"med"},
+];
+const regionDemand = [
+    {region:"Sudeste",demand:"Alto",level:"high",value:9},
+    {region:"Nordeste",demand:"Médio",level:"med",value:5},
+    {region:"Norte",demand:"Baixo",level:"low",value:2},
+    {region:"Sul",demand:"Médio",level:"med",value:6},
+    {region:"Centro-Oeste",demand:"Alto",level:"high",value:8},
+];
+const projections = {
+    base:[{period:"30 dias",volume:900,coverage:918,demandUplift:"+5%",desc:"Expansão moderada, estoques OK!"},{period:"60 dias",volume:1150,coverage:980,demandUplift:"+7%",desc:"Nova janela de upgrades em Salvador."},{period:"90 dias",volume:1380,coverage:1030,demandUplift:"+9%",desc:"Chave para antecipar compras de RF kits."}],
+    adverse:[{period:"30 dias",volume:750,coverage:900,demandUplift:"+3%",desc:"Expansão lenta por emissão ANATEL."},{period:"60 dias",volume:900,coverage:950,demandUplift:"+5%",desc:"Recomenda revisão estratégica."},{period:"90 dias",volume:1020,coverage:980,demandUplift:"+6%",desc:"Estoques apertados - rever logística."}],
+    optimistic:[{period:"30 dias",volume:1100,coverage:925,demandUplift:"+7%",desc:"Avanço acelerado, liberar caixa p/ compras."},{period:"60 dias",volume:1300,coverage:990,demandUplift:"+10%",desc:"Nova expansão - Sudeste/Sul."},{period:"90 dias",volume:1600,coverage:1050,demandUplift:"+14%",desc:"Otimizar giro de estoque para RF kits."}]
+};
+const actions = [
+    {title:"Financeiro: Contratar hedge importação RF",owner:"Financeiro",due:"2025-12-06",type:"finance"},
+    {title:"Procurement: Verificar estoque switch",owner:"Procurement",due:"2025-11-26",type:"procurement"},
+    {title:"Sales: Upsell IoT em regiões novas",owner:"Sales",due:"2025-12-10",type:"sales"},
+    {title:"Operações: Planejar manutenção torre",owner:"Operations",due:"2025-11-20",type:"operations"},
+    {title:"Procurement: Antecipar compra fibras",owner:"Procurement",due:"2025-12-05",type:"procurement"},
+    {title:"Operations: Revisar cronograma centro-oeste",owner:"Operations",due:"2025-12-15",type:"operations"},
+];
+const salesNarratives = [
+    "Upgrades Salvador e Centro-Oeste habilitam novas soluções IoT e segurança.",
+    "Regiões do Sudeste apresentaram crescimento +9% no último rollout.",
+    "Recomenda foco em antecipação de pedidos RF kits.",
+];
+
+function renderAreaCoverage() {
+    const ctx = document.getElementById('areaCoverage').getContext('2d');
+    new Chart(ctx, {
+        type:'line',
+        data:{
+            labels:coverageData.months,
+            datasets:[
+                {label:'Municípios cobertos',data:coverageData.municipalities, borderColor:'#4962f3',backgroundColor:'rgba(73,98,243,0.14)',borderWidth:2.5,pointRadius:2,tension:.35,fill:true},
+                {label:'População coberta (M)',data:coverageData.population, borderColor:'#22c55e',backgroundColor:'rgba(34,197,94,0.12)',borderWidth:2.2,pointRadius:2,tension:.35,fill:true},
+                {label:'Investimento (milhões R$)',data:coverageData.investment, borderColor:'#f97316',backgroundColor:'rgba(249,115,22,0.10)',borderWidth:2.2,pointRadius:2,tension:.35,fill:true}
+            ]
+        },
+        options:{
+            responsive:true,
+            maintainAspectRatio:false,
+            interaction:{intersect:false,mode:'index'},
+            plugins:{
+                legend:{labels:{color:'#a0aab8',font:{size:12}}},
+                tooltip:{backgroundColor:'rgba(23,31,50,0.95)',titleColor:'#e0e8f0',bodyColor:'#a0aab8',borderColor:'#4962f3',borderWidth:1,padding:12}
+            }, scales:{
+                x:{ticks:{color:'#a0aab8',maxTicksLimit:6},grid:{color:'rgba(255,255,255,0.05)'}},
+                y:{ticks:{color:'#a0aab8',maxTicksLimit:5},grid:{color:'rgba(255,255,255,0.05)'}}
+            }
+        }
+    });
+}
+function renderMilestones() {
+    const el = document.getElementById('milestoneList');
+    el.innerHTML = '';
+    mockMilestones.forEach(m =>
+        el.innerHTML += `<div class="milestone-event" style="border-left-color: ${m.impact==='high' ? '#ef4444' : m.impact==='med' ? '#fbbf24' : '#10b981'};">
+            <div style="font-size:13px;color:var(--color-primary);"><strong>${m.date}</strong> <span style="color:#a6b6ff;">(${m.type})</span> - ${m.region}</div>
+            <div style="margin:6px 0;font-size:15px;">${m.description}</div>
+            <div style="font-size:12px;color:var(--color-text-secondary);">Impacto: <span class="region-marker ${m.impact}">${m.impact[0].toUpperCase()+m.impact.slice(1)}</span> | +${m.demand}% demanda | Materiais: ${m.materials.join(', ')}</div>
+        </div>`
+    );
+}
+function renderMapCards() {
+    const el = document.getElementById('regionMarkers');
+    el.innerHTML = regionDemand.map(r => 
+        `<span class="region-marker ${r.level}">${r.region}: ${r.demand}</span>`
+    ).join('');
+}
+let scenario5g = "base";
+function renderProjectionCards() {
+    const el = document.getElementById('projectionCards');
+    el.innerHTML = '';
+    projections[scenario5g].forEach(pr=>
+        el.innerHTML+=`<div style="background:var(--color-surface-alt);padding:14px 18px;border-radius:10px;margin-bottom:8px;">
+            <div style="font-size:13px;color:var(--color-primary);font-weight:600;">${pr.period}</div>
+            <div style="font-size:15px;color:var(--color-success);margin:8px 0;">Volume: ${pr.volume} | Cobertura: ${pr.coverage}</div>
+            <div style="font-size:13px;color:var(--color-warning);">Demanda Uplift: ${pr.demandUplift}</div>
+            <div style="font-size:12px;color:#e0e8f0;margin-top:8px;">${pr.desc}</div>
+        </div>`
+    );
+}
+function setupScenarioSlider() {
+    document.querySelectorAll('.scenario-btn').forEach(btn => {
+        btn.addEventListener('click',() => {
+            document.querySelectorAll('.scenario-btn').forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+            scenario5g = btn.dataset.scenario;
+            renderProjectionCards();
+        });
+    });
+}
+function renderActionList() {
+    const el = document.getElementById('actionList');
+    el.innerHTML = '';
+    actions.forEach(ac=>
+        el.innerHTML += `<div class="action-card ${ac.type}">
+            <div style="font-size:15px;color:var(--color-primary);">${ac.title}</div>
+            <div style="font-size:13px;color:#e0e8f0;">Owner: ${ac.owner}</div>
+            <div style="font-size:13px;color:var(--color-warning);">${ac.due}</div>
+        </div>`
+    );
+}
+function renderSalesBox() {
+    document.getElementById('salesNarrative').textContent =
+        salesNarratives[Math.floor(Math.random()*salesNarratives.length)];
+}
+document.addEventListener("DOMContentLoaded",()=>{
+    renderAreaCoverage();
+    renderMilestones();
+    renderMapCards();
+    renderProjectionCards();
+    setupScenarioSlider();
+    renderActionList();
+    renderSalesBox();
+});
+</script>
+</body>
+</html>
