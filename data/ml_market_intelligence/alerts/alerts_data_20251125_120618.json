@@ -1,0 +1,353 @@
+{
+  "timestamp": "2025-11-25T12:06:18.520197",
+  "total_alerts": 31,
+  "alerts_by_severity": {
+    "critical": 5,
+    "high": 9,
+    "medium": 17,
+    "low": 0
+  },
+  "alerts": [
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "brazilian_operators_structured",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -0.02634491730760513,
+      "threshold": 0.5,
+      "message": "Low R² (-0.0263) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "unified_dataset_with_factors",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -5.4306769304923534,
+      "threshold": 0.5,
+      "message": "Low R² (-5.4307) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "kaggle_daily_demand",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -0.013004852900794672,
+      "threshold": 0.5,
+      "message": "Low R² (-0.0130) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "brazilian_demand_factors",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -1.1575342463070815,
+      "threshold": 0.5,
+      "message": "Low R² (-1.1575) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Performance",
+      "dataset": "brazilian_fiber_structured",
+      "model": "ARIMA",
+      "metric": "MAPE",
+      "value": 85.21356823118839,
+      "threshold": 30.0,
+      "message": "Critical MAPE (85.21%) exceeds threshold (30.0%)",
+      "recommendation": "Immediate model review and retraining required"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "brazilian_fiber_structured",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -0.06204307264032738,
+      "threshold": 0.5,
+      "message": "Low R² (-0.0620) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "brazilian_iot_structured",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -6.703965753062872,
+      "threshold": 0.5,
+      "message": "Low R² (-6.7040) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Performance",
+      "dataset": "kaggle_cloud_supply_chain",
+      "model": "ARIMA",
+      "metric": "MAPE",
+      "value": 36.11580048395853,
+      "threshold": 30.0,
+      "message": "Critical MAPE (36.12%) exceeds threshold (30.0%)",
+      "recommendation": "Immediate model review and retraining required"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "kaggle_cloud_supply_chain",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -0.015498412777303239,
+      "threshold": 0.5,
+      "message": "Low R² (-0.0155) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Performance",
+      "dataset": "kaggle_logistics_warehouse",
+      "model": "ARIMA",
+      "metric": "MAPE",
+      "value": 120.7765406299244,
+      "threshold": 30.0,
+      "message": "Critical MAPE (120.78%) exceeds threshold (30.0%)",
+      "recommendation": "Immediate model review and retraining required"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "kaggle_logistics_warehouse",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -0.027760725289367683,
+      "threshold": 0.5,
+      "message": "Low R² (-0.0278) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Performance",
+      "dataset": "kaggle_telecom_network",
+      "model": "ARIMA",
+      "metric": "MAPE",
+      "value": 91.05532240115824,
+      "threshold": 30.0,
+      "message": "Critical MAPE (91.06%) exceeds threshold (30.0%)",
+      "recommendation": "Immediate model review and retraining required"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "kaggle_telecom_network",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -0.003143805677303879,
+      "threshold": 0.5,
+      "message": "Low R² (-0.0031) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "zenodo_milan_telecom",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -5.4306769304923534,
+      "threshold": 0.5,
+      "message": "Low R² (-5.4307) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "brazilian_demand_factors",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -1.1575342463070815,
+      "threshold": 0.5,
+      "message": "Low R² (-1.1575) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "brazilian_iot_structured",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -0.25,
+      "threshold": 0.5,
+      "message": "Low R² (-0.2500) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "brazilian_operators_structured",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -5.0,
+      "threshold": 0.5,
+      "message": "Low R² (-5.0000) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "kaggle_cloud_supply_chain",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -0.012990061624496674,
+      "threshold": 0.5,
+      "message": "Low R² (-0.0130) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "kaggle_logistics_warehouse",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -0.07230599725915088,
+      "threshold": 0.5,
+      "message": "Low R² (-0.0723) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Performance",
+      "dataset": "test_dataset",
+      "model": "ARIMA",
+      "metric": "MAPE",
+      "value": 35.667679774381156,
+      "threshold": 30.0,
+      "message": "Critical MAPE (35.67%) exceeds threshold (30.0%)",
+      "recommendation": "Immediate model review and retraining required"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "test_dataset",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -0.009091925003303913,
+      "threshold": 0.5,
+      "message": "Low R² (-0.0091) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Performance",
+      "dataset": "zenodo_milan_telecom",
+      "model": "ARIMA",
+      "metric": "MAPE",
+      "value": 29.793577125318766,
+      "threshold": 20.0,
+      "message": "High MAPE (29.79%) exceeds threshold (20.0%)",
+      "recommendation": "Review model performance and consider alternative models"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "dataset": "zenodo_milan_telecom",
+      "model": "ARIMA",
+      "metric": "R²",
+      "value": -1.0489694116686223,
+      "threshold": 0.5,
+      "message": "Low R² (-1.0490) below threshold (0.5)",
+      "recommendation": "Model may not be capturing data patterns effectively"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Data Quality",
+      "dataset": "github_network_fault",
+      "model": "N/A",
+      "metric": "Processing Status",
+      "value": "SKIPPED",
+      "threshold": "SUCCESS",
+      "message": "Dataset processing failed with status: SKIPPED",
+      "recommendation": "Review data quality and preprocessing steps"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Data Quality",
+      "dataset": "kaggle_daily_demand",
+      "model": "N/A",
+      "metric": "Processing Status",
+      "value": "SKIPPED",
+      "threshold": "SUCCESS",
+      "message": "Dataset processing failed with status: SKIPPED",
+      "recommendation": "Review data quality and preprocessing steps"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Data Quality",
+      "dataset": "kaggle_equipment_failure",
+      "model": "N/A",
+      "metric": "Processing Status",
+      "value": "SKIPPED",
+      "threshold": "SUCCESS",
+      "message": "Dataset processing failed with status: SKIPPED",
+      "recommendation": "Review data quality and preprocessing steps"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Data Quality",
+      "dataset": "kaggle_retail_inventory",
+      "model": "N/A",
+      "metric": "Processing Status",
+      "value": "SKIPPED",
+      "threshold": "SUCCESS",
+      "message": "Dataset processing failed with status: SKIPPED",
+      "recommendation": "Review data quality and preprocessing steps"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Data Quality",
+      "dataset": "kaggle_smart_logistics",
+      "model": "N/A",
+      "metric": "Processing Status",
+      "value": "SKIPPED",
+      "threshold": "SUCCESS",
+      "message": "Dataset processing failed with status: SKIPPED",
+      "recommendation": "Review data quality and preprocessing steps"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Data Quality",
+      "dataset": "kaggle_supply_chain",
+      "model": "N/A",
+      "metric": "Processing Status",
+      "value": "SKIPPED",
+      "threshold": "SUCCESS",
+      "message": "Dataset processing failed with status: SKIPPED",
+      "recommendation": "Review data quality and preprocessing steps"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Data Quality",
+      "dataset": "olist_ecommerce",
+      "model": "N/A",
+      "metric": "Processing Status",
+      "value": "SKIPPED",
+      "threshold": "SUCCESS",
+      "message": "Dataset processing failed with status: SKIPPED",
+      "recommendation": "Review data quality and preprocessing steps"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Data Quality",
+      "dataset": "zenodo_broadband_brazil",
+      "model": "N/A",
+      "metric": "Processing Status",
+      "value": "SKIPPED",
+      "threshold": "SUCCESS",
+      "message": "Dataset processing failed with status: SKIPPED",
+      "recommendation": "Review data quality and preprocessing steps"
+    }
+  ]
+}

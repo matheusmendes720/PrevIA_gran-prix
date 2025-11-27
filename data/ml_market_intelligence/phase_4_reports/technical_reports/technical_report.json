@@ -1,0 +1,62 @@
+{
+  "report_date": "2025-11-25T12:04:32.909440",
+  "methodology": {
+    "models_used": [
+      "ARIMA",
+      "Prophet"
+    ],
+    "feature_engineering": "Basic time series features",
+    "evaluation_metrics": [
+      "MAPE",
+      "MAE",
+      "RMSE",
+      "R²"
+    ]
+  },
+  "dataset_analysis": {
+    "total_datasets": 34,
+    "successful_forecasts": 19,
+    "failed_forecasts": 6,
+    "arima_success_count": 19,
+    "prophet_success_count": 0
+  },
+  "model_performance": {
+    "mape": {
+      "mean": null,
+      "median": null,
+      "std": null,
+      "min": null,
+      "max": null
+    },
+    "mae": {
+      "mean": null,
+      "median": null,
+      "std": null,
+      "min": null,
+      "max": null
+    },
+    "rmse": {
+      "mean": null,
+      "median": null,
+      "std": null,
+      "min": null,
+      "max": null
+    },
+    "r2": {
+      "mean": null,
+      "median": null,
+      "std": null,
+      "min": null,
+      "max": null
+    }
+  },
+  "forecast_analysis": {},
+  "technical_details": {},
+  "reorder_point_analysis": {
+    "total_calculated": 20,
+    "mean_reorder_point": 2600.705440591341,
+    "median_reorder_point": 564.4367853932433,
+    "mean_safety_stock": 578.0813620643733,
+    "median_safety_stock": 124.52420226990876
+  }
+}

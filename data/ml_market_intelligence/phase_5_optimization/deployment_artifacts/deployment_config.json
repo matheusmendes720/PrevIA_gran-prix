@@ -1,0 +1,17 @@
+{
+  "model_settings": {
+    "arima_order": "(1, 1, 1)",
+    "forecast_periods": 30,
+    "confidence_interval": 0.95
+  },
+  "data_settings": {
+    "date_column": "date",
+    "value_column": "value",
+    "min_observations": 10
+  },
+  "performance_settings": {
+    "max_processing_time": 300,
+    "enable_caching": true,
+    "parallel_processing": false
+  }
+}

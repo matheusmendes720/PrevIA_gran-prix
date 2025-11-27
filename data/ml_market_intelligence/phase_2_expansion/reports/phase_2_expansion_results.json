@@ -1,0 +1,219 @@
+{
+  "phase": "phase_2_expansion",
+  "start_time": "2025-11-25T12:04:08.141723",
+  "datasets": {
+    "brazilian_fiber_structured": {
+      "status": "SUCCESS",
+      "rows_total": 100,
+      "rows_train": 80,
+      "rows_test": 20,
+      "value_column": "quantity",
+      "value_mean": 25.0292,
+      "value_std": 16.18616117227768,
+      "arima_metrics": {
+        "mae": 17.286344091240444,
+        "rmse": 19.4133555058578,
+        "mape": 85.21356823118839,
+        "r2": -0.06204307264032738
+      },
+      "arima_forecast_path": "data\\ml_market_intelligence\\phase_2_expansion\\forecasts\\brazilian_fiber_structured_arima_forecast.csv",
+      "arima_status": "SUCCESS",
+      "arima_forecast_periods": 20,
+      "reorder_point": {
+        "reorder_point": 479.65001455951494,
+        "expected_demand_lt": 350.4088,
+        "safety_stock": 129.241214559515,
+        "z_score": 1.6448536269514722,
+        "service_level": 0.95
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_2_expansion\\processed_data\\brazilian_fiber_structured_processed.csv"
+    },
+    "brazilian_iot_structured": {
+      "status": "SUCCESS",
+      "rows_total": 60,
+      "rows_train": 48,
+      "rows_test": 12,
+      "value_column": "quantity",
+      "value_mean": 37.1,
+      "value_std": 6.671316796301174,
+      "arima_metrics": {
+        "mae": 4.880526685900156,
+        "rmse": 5.235098754482554,
+        "mape": 10.414816154132769,
+        "r2": -6.703965753062872
+      },
+      "arima_forecast_path": "data\\ml_market_intelligence\\phase_2_expansion\\forecasts\\brazilian_iot_structured_arima_forecast.csv",
+      "arima_status": "SUCCESS",
+      "arima_forecast_periods": 12,
+      "reorder_point": {
+        "reorder_point": 648.1693551244792,
+        "expected_demand_lt": 519.4,
+        "safety_stock": 128.76935512447923,
+        "z_score": 1.6448536269514722,
+        "service_level": 0.95
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_2_expansion\\processed_data\\brazilian_iot_structured_processed.csv"
+    },
+    "kaggle_cloud_supply_chain": {
+      "status": "SUCCESS",
+      "rows_total": 1530,
+      "rows_train": 1224,
+      "rows_test": 306,
+      "value_column": "quantity",
+      "value_mean": 62.43333333333333,
+      "value_std": 33.22783096769224,
+      "arima_metrics": {
+        "mae": 19.25004778280031,
+        "rmse": 25.417290412416012,
+        "mape": 36.11580048395853,
+        "r2": -0.015498412777303239
+      },
+      "arima_forecast_path": "data\\ml_market_intelligence\\phase_2_expansion\\forecasts\\kaggle_cloud_supply_chain_arima_forecast.csv",
+      "arima_status": "SUCCESS",
+      "arima_forecast_periods": 30,
+      "reorder_point": {
+        "reorder_point": 1163.9014835575888,
+        "expected_demand_lt": 874.0666666666666,
+        "safety_stock": 289.8348168909221,
+        "z_score": 1.6448536269514722,
+        "service_level": 0.95
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_2_expansion\\processed_data\\kaggle_cloud_supply_chain_processed.csv"
+    },
+    "kaggle_logistics_warehouse": {
+      "status": "SUCCESS",
+      "rows_total": 3204,
+      "rows_train": 2563,
+      "rows_test": 641,
+      "value_column": "quantity",
+      "value_mean": 25.43586766541823,
+      "value_std": 14.038860942912255,
+      "arima_metrics": {
+        "mae": 11.07395245433,
+        "rmse": 13.025970444902143,
+        "mape": 120.7765406299244,
+        "r2": -0.027760725289367683
+      },
+      "arima_forecast_path": "data\\ml_market_intelligence\\phase_2_expansion\\forecasts\\kaggle_logistics_warehouse_arima_forecast.csv",
+      "arima_status": "SUCCESS",
+      "arima_forecast_periods": 30,
+      "reorder_point": {
+        "reorder_point": 476.3811967311934,
+        "expected_demand_lt": 356.1021473158552,
+        "safety_stock": 120.27904941533828,
+        "z_score": 1.6448536269514722,
+        "service_level": 0.95
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_2_expansion\\processed_data\\kaggle_logistics_warehouse_processed.csv"
+    },
+    "kaggle_retail_inventory": {
+      "status": "SUCCESS",
+      "rows_total": 731,
+      "rows_train": 584,
+      "rows_test": 147,
+      "value_column": "quantity",
+      "value_mean": 0.0,
+      "value_std": 0.0,
+      "reorder_point": {
+        "reorder_point": 0.0,
+        "expected_demand_lt": 0.0,
+        "safety_stock": 0.0,
+        "z_score": 1.6448536269514722,
+        "service_level": 0.95
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_2_expansion\\processed_data\\kaggle_retail_inventory_processed.csv"
+    },
+    "kaggle_supply_chain": {
+      "status": "SUCCESS",
+      "rows_total": 365,
+      "rows_train": 292,
+      "rows_test": 73,
+      "value_column": "quantity",
+      "value_mean": 0.0,
+      "value_std": 0.0,
+      "reorder_point": {
+        "reorder_point": 0.0,
+        "expected_demand_lt": 0.0,
+        "safety_stock": 0.0,
+        "z_score": 1.6448536269514722,
+        "service_level": 0.95
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_2_expansion\\processed_data\\kaggle_supply_chain_processed.csv"
+    },
+    "kaggle_telecom_network": {
+      "status": "SUCCESS",
+      "rows_total": 3605,
+      "rows_train": 2884,
+      "rows_test": 721,
+      "value_column": "quantity",
+      "value_mean": 531.0918169209432,
+      "value_std": 275.72293664787657,
+      "arima_metrics": {
+        "mae": 239.04250623791475,
+        "rmse": 283.9674448456936,
+        "mape": 91.05532240115824,
+        "r2": -0.003143805677303879
+      },
+      "arima_forecast_path": "data\\ml_market_intelligence\\phase_2_expansion\\forecasts\\kaggle_telecom_network_arima_forecast.csv",
+      "arima_status": "SUCCESS",
+      "arima_forecast_periods": 30,
+      "reorder_point": {
+        "reorder_point": 9870.867697388188,
+        "expected_demand_lt": 7435.285436893205,
+        "safety_stock": 2435.582260494984,
+        "z_score": 1.6448536269514722,
+        "service_level": 0.95
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_2_expansion\\processed_data\\kaggle_telecom_network_processed.csv"
+    },
+    "zenodo_milan_telecom": {
+      "status": "SUCCESS",
+      "rows_total": 5000,
+      "rows_train": 4000,
+      "rows_test": 1000,
+      "value_column": "quantity",
+      "value_mean": 10.6968881728716,
+      "value_std": 4.842785340424206,
+      "arima_metrics": {
+        "mae": 2.1663268370430533,
+        "rmse": 2.3574093973437615,
+        "mape": 17.883618655371883,
+        "r2": -5.4306769304923534
+      },
+      "arima_forecast_path": "data\\ml_market_intelligence\\phase_2_expansion\\forecasts\\zenodo_milan_telecom_arima_forecast.csv",
+      "arima_status": "SUCCESS",
+      "arima_forecast_periods": 30,
+      "reorder_point": {
+        "reorder_point": 195.8719129367027,
+        "expected_demand_lt": 149.7564344202024,
+        "safety_stock": 46.115478516500296,
+        "z_score": 1.6448536269514722,
+        "service_level": 0.95
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_2_expansion\\processed_data\\zenodo_milan_telecom_processed.csv"
+    },
+    "olist_ecommerce": {
+      "status": "SUCCESS",
+      "rows_total": 5000,
+      "rows_train": 4000,
+      "rows_test": 1000,
+      "value_column": "quantity",
+      "value_mean": 0.0,
+      "value_std": 0.0,
+      "reorder_point": {
+        "reorder_point": 0.0,
+        "expected_demand_lt": 0.0,
+        "safety_stock": 0.0,
+        "z_score": 1.6448536269514722,
+        "service_level": 0.95
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_2_expansion\\processed_data\\olist_ecommerce_processed.csv"
+    }
+  },
+  "summary": {
+    "total_datasets": 9,
+    "successful": 9,
+    "success_rate": 1.0
+  },
+  "end_time": "2025-11-25T12:04:10.166066"
+}

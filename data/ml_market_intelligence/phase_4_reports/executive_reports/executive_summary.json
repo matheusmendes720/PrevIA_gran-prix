@@ -1,0 +1,41 @@
+{
+  "report_date": "2025-11-25T12:04:32.908660",
+  "overview": {
+    "total_datasets_processed": 34,
+    "total_forecasts_generated": 19,
+    "average_mape": 27.81919643647434,
+    "models_used": [
+      "ARIMA",
+      "Prophet"
+    ],
+    "key_insights": [
+      "Forecast accuracy needs improvement (Average MAPE > 20%)",
+      "Median MAPE: 17.88% (indicates consistent performance)",
+      "Successfully processed 34 datasets across all phases",
+      "Generated 19 forecasts (19 successful)"
+    ],
+    "successful_forecasts": 19,
+    "median_mape": 17.883618655371883,
+    "min_mape": 0.0,
+    "max_mape": 120.7765406299244,
+    "forecast_success_rate": "55.9%"
+  },
+  "performance_metrics": {
+    "mae": {
+      "mean": 20.017177927104314,
+      "median": 2.869822801206804
+    },
+    "rmse": {
+      "mean": 23.8178835434489,
+      "median": 3.4634263923235733
+    }
+  },
+  "market_intelligence": {},
+  "recommendations": [
+    "Continue monitoring forecast accuracy and retrain models monthly",
+    "Expand dataset coverage to include more market segments",
+    "Implement automated model retraining pipeline",
+    "Create real-time dashboard for forecast monitoring",
+    "Integrate forecasts into inventory management system"
+  ]
+}

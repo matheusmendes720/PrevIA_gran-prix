@@ -1,0 +1,1235 @@
+{
+  "report_metadata": {
+    "report_type": "Comprehensive Technical Report",
+    "generation_date": "2025-11-25T12:04:27.684814",
+    "report_version": "1.0",
+    "total_datasets_analyzed": 34
+  },
+  "executive_summary": {
+    "total_datasets": 34,
+    "total_forecasts": 19,
+    "successful_forecasts": 19,
+    "success_rate": 100.0,
+    "average_mape": 27.81919643647434,
+    "median_mape": 17.883618655371883
+  },
+  "detailed_dataset_analysis": {
+    "report_date": "2025-11-25T12:04:27.684852",
+    "total_datasets": 34,
+    "datasets": [
+      {
+        "name": "zenodo_broadband_brazil",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 2042,
+            "train_rows": 1633,
+            "test_rows": 409,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 1021.5,
+            "std": 589.6189447431282,
+            "coefficient_of_variation": 57.72089522693374
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "mape": 0.0,
+              "r2": 1.0
+            },
+            "performance_category": "Excellent"
+          },
+          "inventory_management": {
+            "reorder_point": 19246.775907232823,
+            "safety_stock": 4945.775907232822,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "brazilian_operators_structured",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 288,
+            "train_rows": 230,
+            "test_rows": 58,
+            "train_test_split": "79.9% / 20.1%"
+          },
+          "value_statistics": {
+            "mean": 74.146875,
+            "std": 13.210100294177558,
+            "coefficient_of_variation": 17.816125486310188
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 13.798828176820374,
+              "rmse": 14.871128479393226,
+              "mape": 18.05044874291372,
+              "r2": -0.02634491730760513
+            },
+            "performance_category": "Acceptable"
+          },
+          "inventory_management": {
+            "reorder_point": 1295.1702375709033,
+            "safety_stock": 257.1139875709033,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "kaggle_equipment_failure",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 5000,
+            "train_rows": 4000,
+            "test_rows": 1000,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 0.0,
+            "std": 0.0,
+            "coefficient_of_variation": 0
+          },
+          "inventory_management": {
+            "reorder_point": 0.0,
+            "safety_stock": 0.0,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "unified_dataset_with_factors",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 5000,
+            "train_rows": 4000,
+            "test_rows": 1000,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 10.6968881728716,
+            "std": 4.842785340424206,
+            "coefficient_of_variation": 45.27284255159369
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 2.1663268370430533,
+              "rmse": 2.3574093973437615,
+              "mape": 17.883618655371883,
+              "r2": -5.4306769304923534
+            },
+            "performance_category": "Acceptable"
+          },
+          "inventory_management": {
+            "reorder_point": 195.8719129367027,
+            "safety_stock": 46.115478516500296,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "kaggle_daily_demand",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 56,
+            "train_rows": 44,
+            "test_rows": 12,
+            "train_test_split": "78.6% / 21.4%"
+          },
+          "value_statistics": {
+            "mean": 283.475625,
+            "std": 61.962173785320616,
+            "coefficient_of_variation": 21.85802528359206
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 53.83764462998206,
+              "rmse": 63.810811620496985,
+              "mape": 18.307903430625146,
+              "r2": -0.013004852900794672
+            },
+            "performance_category": "Acceptable"
+          },
+          "inventory_management": {
+            "reorder_point": 4976.168955609696,
+            "safety_stock": 1007.5102056096964,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "brazilian_demand_factors",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 2192,
+            "train_rows": 1753,
+            "test_rows": 439,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 1.1012317518248176,
+            "std": 0.15074994979093198,
+            "coefficient_of_variation": 13.689212061051531
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 0.12999999998664796,
+              "rmse": 0.1774823934819547,
+              "mape": 10.549450548274638,
+              "r2": -1.1575342463070815
+            },
+            "performance_category": "Good"
+          },
+          "inventory_management": {
+            "reorder_point": 19.15689191951463,
+            "safety_stock": 3.7396473939671844,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "github_network_fault",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 5000,
+            "train_rows": 4000,
+            "test_rows": 1000,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 0.0,
+            "std": 0.0,
+            "coefficient_of_variation": 0
+          },
+          "inventory_management": {
+            "reorder_point": 0.0,
+            "safety_stock": 0.0,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "kaggle_smart_logistics",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 1000,
+            "train_rows": 800,
+            "test_rows": 200,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 0.0,
+            "std": 0.0,
+            "coefficient_of_variation": 0
+          },
+          "inventory_management": {
+            "reorder_point": 0.0,
+            "safety_stock": 0.0,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "brazilian_fiber_structured",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 100,
+            "train_rows": 80,
+            "test_rows": 20,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 25.0292,
+            "std": 16.18616117227768,
+            "coefficient_of_variation": 64.66911116726735
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 17.286344091240444,
+              "rmse": 19.4133555058578,
+              "mape": 85.21356823118839,
+              "r2": -0.06204307264032738
+            },
+            "performance_category": "Needs Improvement"
+          },
+          "inventory_management": {
+            "reorder_point": 479.65001455951494,
+            "safety_stock": 129.241214559515,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "brazilian_iot_structured",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 60,
+            "train_rows": 48,
+            "test_rows": 12,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 37.1,
+            "std": 6.671316796301174,
+            "coefficient_of_variation": 17.98198597385761
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 4.880526685900156,
+              "rmse": 5.235098754482554,
+              "mape": 10.414816154132769,
+              "r2": -6.703965753062872
+            },
+            "performance_category": "Good"
+          },
+          "inventory_management": {
+            "reorder_point": 648.1693551244792,
+            "safety_stock": 128.76935512447923,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "kaggle_cloud_supply_chain",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 1530,
+            "train_rows": 1224,
+            "test_rows": 306,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 62.43333333333333,
+            "std": 33.22783096769224,
+            "coefficient_of_variation": 53.22129893383701
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 19.25004778280031,
+              "rmse": 25.417290412416012,
+              "mape": 36.11580048395853,
+              "r2": -0.015498412777303239
+            },
+            "performance_category": "Needs Improvement"
+          },
+          "inventory_management": {
+            "reorder_point": 1163.9014835575888,
+            "safety_stock": 289.8348168909221,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "kaggle_logistics_warehouse",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 3204,
+            "train_rows": 2563,
+            "test_rows": 641,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 25.43586766541823,
+            "std": 14.038860942912255,
+            "coefficient_of_variation": 55.19316709608074
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 11.07395245433,
+              "rmse": 13.025970444902143,
+              "mape": 120.7765406299244,
+              "r2": -0.027760725289367683
+            },
+            "performance_category": "Needs Improvement"
+          },
+          "inventory_management": {
+            "reorder_point": 476.3811967311934,
+            "safety_stock": 120.27904941533828,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "kaggle_retail_inventory",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 731,
+            "train_rows": 584,
+            "test_rows": 147,
+            "train_test_split": "79.9% / 20.1%"
+          },
+          "value_statistics": {
+            "mean": 0.0,
+            "std": 0.0,
+            "coefficient_of_variation": 0
+          },
+          "inventory_management": {
+            "reorder_point": 0.0,
+            "safety_stock": 0.0,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "kaggle_supply_chain",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 365,
+            "train_rows": 292,
+            "test_rows": 73,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 0.0,
+            "std": 0.0,
+            "coefficient_of_variation": 0
+          },
+          "inventory_management": {
+            "reorder_point": 0.0,
+            "safety_stock": 0.0,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "kaggle_telecom_network",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 3605,
+            "train_rows": 2884,
+            "test_rows": 721,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 531.0918169209432,
+            "std": 275.72293664787657,
+            "coefficient_of_variation": 51.91624646871934
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 239.04250623791475,
+              "rmse": 283.9674448456936,
+              "mape": 91.05532240115824,
+              "r2": -0.003143805677303879
+            },
+            "performance_category": "Needs Improvement"
+          },
+          "inventory_management": {
+            "reorder_point": 9870.867697388188,
+            "safety_stock": 2435.582260494984,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "zenodo_milan_telecom",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 5000,
+            "train_rows": 4000,
+            "test_rows": 1000,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 10.6968881728716,
+            "std": 4.842785340424206,
+            "coefficient_of_variation": 45.27284255159369
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 2.1663268370430533,
+              "rmse": 2.3574093973437615,
+              "mape": 17.883618655371883,
+              "r2": -5.4306769304923534
+            },
+            "performance_category": "Acceptable"
+          },
+          "inventory_management": {
+            "reorder_point": 195.8719129367027,
+            "safety_stock": 46.115478516500296,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "olist_ecommerce",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 5000,
+            "train_rows": 4000,
+            "test_rows": 1000,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 0.0,
+            "std": 0.0,
+            "coefficient_of_variation": 0
+          },
+          "inventory_management": {
+            "reorder_point": 0.0,
+            "safety_stock": 0.0,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "unknown"
+          }
+        }
+      },
+      {
+        "name": "brazilian_demand_factors",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 2192,
+            "train_rows": 1753,
+            "test_rows": 439,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 1.1012317518248176,
+            "std": 0.15074994979093198,
+            "coefficient_of_variation": 13.689212061051531
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 0.12999999998664796,
+              "rmse": 0.1774823934819547,
+              "mape": 10.549450548274638,
+              "r2": -1.1575342463070815
+            },
+            "performance_category": "Good"
+          },
+          "inventory_management": {
+            "reorder_point": 17.743838347282477,
+            "safety_stock": 2.6005050139491424,
+            "avg_daily_demand": 1.0816666666666668,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "uncertainty_based"
+          }
+        }
+      },
+      {
+        "name": "brazilian_fiber_structured",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 100,
+            "train_rows": 1389,
+            "test_rows": 348,
+            "train_test_split": "1389.0% / 348.0%"
+          },
+          "value_statistics": {
+            "mean": 24.66926885434657,
+            "std": 5.61288888933427,
+            "coefficient_of_variation": 22.752554696590916
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 0.0,
+              "rmse": 0.0,
+              "mape": 0.0,
+              "r2": 1.0
+            },
+            "performance_category": "Excellent"
+          },
+          "inventory_management": {
+            "reorder_point": 480.7042156620075,
+            "safety_stock": 67.90021566200755,
+            "avg_daily_demand": 29.485999999999997,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "uncertainty_based"
+          }
+        }
+      },
+      {
+        "name": "brazilian_iot_structured",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 60,
+            "train_rows": 1437,
+            "test_rows": 360,
+            "train_test_split": "2395.0% / 600.0%"
+          },
+          "value_statistics": {
+            "mean": 36.981480244852534,
+            "std": 6.61696911077877,
+            "coefficient_of_variation": 17.892656180791437
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 1.3219999999999998,
+              "rmse": 2.9560818662547215,
+              "mape": 2.862091361766616,
+              "r2": -0.25
+            },
+            "performance_category": "Excellent"
+          },
+          "inventory_management": {
+            "reorder_point": 697.6179594404383,
+            "safety_stock": 99.06195944043853,
+            "avg_daily_demand": 42.753999999999984,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "uncertainty_based"
+          }
+        }
+      },
+      {
+        "name": "brazilian_operators_structured",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 288,
+            "train_rows": 1729,
+            "test_rows": 433,
+            "train_test_split": "600.3% / 150.3%"
+          },
+          "value_statistics": {
+            "mean": 74.12305735430157,
+            "std": 1.9782643628573153,
+            "coefficient_of_variation": 2.668892020200124
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 1.1666666666666714,
+              "rmse": 1.2780193008453926,
+              "mape": 1.544231193470114,
+              "r2": -5.0
+            },
+            "performance_category": "Excellent"
+          },
+          "inventory_management": {
+            "reorder_point": 1251.108271172224,
+            "safety_stock": 176.74827117222426,
+            "avg_daily_demand": 76.73999999999998,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "uncertainty_based"
+          }
+        }
+      },
+      {
+        "name": "github_network_fault",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "analysis": {
+          "inventory_management": {
+            "reorder_point": null,
+            "safety_stock": null,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "none"
+          }
+        }
+      },
+      {
+        "name": "kaggle_cloud_supply_chain",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 1530,
+            "train_rows": 144,
+            "test_rows": 36,
+            "train_test_split": "9.4% / 2.4%"
+          },
+          "value_statistics": {
+            "mean": 63.11736111111111,
+            "std": 7.358324992046323,
+            "coefficient_of_variation": 11.658163241477743
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 6.1739061130384805,
+              "rmse": 7.936898246327193,
+              "mape": 9.476588657131005,
+              "r2": -0.012990061624496674
+            },
+            "performance_category": "Very Good"
+          },
+          "inventory_management": {
+            "reorder_point": 1019.7180196132949,
+            "safety_stock": 148.6876492429247,
+            "avg_daily_demand": 62.21645502645502,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "uncertainty_based"
+          }
+        }
+      },
+      {
+        "name": "kaggle_daily_demand",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "analysis": {
+          "inventory_management": {
+            "reorder_point": null,
+            "safety_stock": null,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "none"
+          }
+        }
+      },
+      {
+        "name": "kaggle_equipment_failure",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "analysis": {
+          "inventory_management": {
+            "reorder_point": null,
+            "safety_stock": null,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "none"
+          }
+        }
+      },
+      {
+        "name": "kaggle_logistics_warehouse",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 3204,
+            "train_rows": 292,
+            "test_rows": 73,
+            "train_test_split": "9.1% / 2.3%"
+          },
+          "value_statistics": {
+            "mean": 25.4390733593629,
+            "std": 5.156496076240976,
+            "coefficient_of_variation": 20.269983907818393
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 2.869822801206804,
+              "rmse": 3.4634263923235733,
+              "mape": 12.420025699750532,
+              "r2": -0.07230599725915088
+            },
+            "performance_category": "Good"
+          },
+          "inventory_management": {
+            "reorder_point": 415.241843553325,
+            "safety_stock": 64.58564306122452,
+            "avg_daily_demand": 25.046871463721462,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "uncertainty_based"
+          }
+        }
+      },
+      {
+        "name": "kaggle_retail_inventory",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "analysis": {
+          "inventory_management": {
+            "reorder_point": null,
+            "safety_stock": null,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "none"
+          }
+        }
+      },
+      {
+        "name": "kaggle_smart_logistics",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "analysis": {
+          "inventory_management": {
+            "reorder_point": null,
+            "safety_stock": null,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "none"
+          }
+        }
+      },
+      {
+        "name": "kaggle_supply_chain",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "analysis": {
+          "inventory_management": {
+            "reorder_point": null,
+            "safety_stock": null,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "none"
+          }
+        }
+      },
+      {
+        "name": "kaggle_telecom_network",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 3605,
+            "train_rows": 24,
+            "test_rows": 7,
+            "train_test_split": "0.7% / 0.2%"
+          },
+          "value_statistics": {
+            "mean": 555.4000000000001,
+            "std": 138.14622204992315,
+            "coefficient_of_variation": 24.873284488642984
+          },
+          "inventory_management": {
+            "reorder_point": 9226.728457464396,
+            "safety_stock": 1526.4951241310623,
+            "avg_daily_demand": 550.0166666666668,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "uncertainty_based"
+          }
+        }
+      },
+      {
+        "name": "olist_ecommerce",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "analysis": {
+          "inventory_management": {
+            "reorder_point": null,
+            "safety_stock": null,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "none"
+          }
+        }
+      },
+      {
+        "name": "test_dataset",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 730,
+            "train_rows": 584,
+            "test_rows": 146,
+            "train_test_split": "80.0% / 20.0%"
+          },
+          "value_statistics": {
+            "mean": 6.928767123287671,
+            "std": 2.513146746851136,
+            "coefficient_of_variation": 36.2711966231975
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 1.963757242827896,
+              "rmse": 2.292895315810823,
+              "mape": 35.667679774381156,
+              "r2": -0.009091925003303913
+            },
+            "performance_category": "Needs Improvement"
+          },
+          "inventory_management": {
+            "reorder_point": 123.34558539150441,
+            "safety_stock": 23.478918724837747,
+            "avg_daily_demand": 7.133333333333334,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "uncertainty_based"
+          }
+        }
+      },
+      {
+        "name": "zenodo_broadband_brazil",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "analysis": {
+          "inventory_management": {
+            "reorder_point": null,
+            "safety_stock": null,
+            "avg_daily_demand": null,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "none"
+          }
+        }
+      },
+      {
+        "name": "zenodo_milan_telecom",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "analysis": {
+          "data_size": {
+            "total_rows": 115880,
+            "train_rows": 64,
+            "test_rows": 17,
+            "train_test_split": "0.1% / 0.0%"
+          },
+          "value_statistics": {
+            "mean": 12.165160193567901,
+            "std": 3.9908183382689812,
+            "coefficient_of_variation": 32.805308559595055
+          },
+          "arima_model": {
+            "status": "SUCCESS",
+            "metrics": {
+              "mae": 3.067724058194644,
+              "rmse": 3.801582559073638,
+              "mape": 29.793577125318766,
+              "r2": -1.0489694116686223
+            },
+            "performance_category": "Fair"
+          },
+          "inventory_management": {
+            "reorder_point": 213.91505561503607,
+            "safety_stock": 41.99155351316939,
+            "avg_daily_demand": 12.280250150133334,
+            "lead_time_days": 14,
+            "service_level": 0.95,
+            "method": "uncertainty_based"
+          }
+        }
+      }
+    ]
+  },
+  "model_comparison": {
+    "report_date": "2025-11-25T12:04:27.685027",
+    "arima_analysis": {
+      "success_count": 19,
+      "total_datasets": 34,
+      "success_rate": 55.88235294117647,
+      "metrics": {
+        "mape": {
+          "mean": 27.81919643647434,
+          "median": 17.883618655371883,
+          "std": 33.075413923646906,
+          "min": 0.0,
+          "max": 120.7765406299244,
+          "count": 19
+        },
+        "mae": {
+          "mean": 20.017177927104314,
+          "median": 2.869822801206804,
+          "std": 53.066562672266755,
+          "min": 0.0,
+          "max": 239.04250623791475,
+          "count": 19
+        },
+        "rmse": {
+          "mean": 23.8178835434489,
+          "median": 3.4634263923235733,
+          "std": 63.03223389922944,
+          "min": 0.0,
+          "max": 283.9674448456936,
+          "count": 19
+        },
+        "r2": {
+          "mean": -1.285344278358422,
+          "median": -0.06204307264032738,
+          "std": 2.3327349322432815,
+          "min": -6.703965753062872,
+          "max": 1.0,
+          "count": 19
+        }
+      }
+    },
+    "prophet_analysis": {},
+    "comparison": {}
+  },
+  "forecast_quality": {
+    "report_date": "2025-11-25T12:04:27.685596",
+    "quality_assessment": {
+      "excellent": 5,
+      "good": 8,
+      "acceptable": 1,
+      "needs_improvement": 5,
+      "total_forecasts": 19
+    },
+    "best_performers": {
+      "top_5": [
+        {
+          "dataset": "zenodo_broadband_brazil",
+          "model": "ARIMA",
+          "mape": 0.0,
+          "mae": 0.0,
+          "rmse": 0.0,
+          "r2": 1.0
+        },
+        {
+          "dataset": "brazilian_fiber_structured",
+          "model": "ARIMA",
+          "mape": 0.0,
+          "mae": 0.0,
+          "rmse": 0.0,
+          "r2": 1.0
+        },
+        {
+          "dataset": "brazilian_operators_structured",
+          "model": "ARIMA",
+          "mape": 1.544231193470114,
+          "mae": 1.1666666666666714,
+          "rmse": 1.2780193008453926,
+          "r2": -5.0
+        },
+        {
+          "dataset": "brazilian_iot_structured",
+          "model": "ARIMA",
+          "mape": 2.862091361766616,
+          "mae": 1.3219999999999998,
+          "rmse": 2.9560818662547215,
+          "r2": -0.25
+        },
+        {
+          "dataset": "kaggle_cloud_supply_chain",
+          "model": "ARIMA",
+          "mape": 9.476588657131005,
+          "mae": 6.1739061130384805,
+          "rmse": 7.936898246327193,
+          "r2": -0.012990061624496674
+        }
+      ],
+      "best_overall": {
+        "dataset": "zenodo_broadband_brazil",
+        "model": "ARIMA",
+        "mape": 0.0,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "r2": 1.0
+      }
+    },
+    "needs_improvement": [
+      {
+        "dataset": "brazilian_fiber_structured",
+        "model": "ARIMA",
+        "mape": 85.21356823118839,
+        "mae": 17.286344091240444,
+        "rmse": 19.4133555058578,
+        "r2": -0.06204307264032738
+      },
+      {
+        "dataset": "kaggle_cloud_supply_chain",
+        "model": "ARIMA",
+        "mape": 36.11580048395853,
+        "mae": 19.25004778280031,
+        "rmse": 25.417290412416012,
+        "r2": -0.015498412777303239
+      },
+      {
+        "dataset": "kaggle_logistics_warehouse",
+        "model": "ARIMA",
+        "mape": 120.7765406299244,
+        "mae": 11.07395245433,
+        "rmse": 13.025970444902143,
+        "r2": -0.027760725289367683
+      },
+      {
+        "dataset": "kaggle_telecom_network",
+        "model": "ARIMA",
+        "mape": 91.05532240115824,
+        "mae": 239.04250623791475,
+        "rmse": 283.9674448456936,
+        "r2": -0.003143805677303879
+      },
+      {
+        "dataset": "test_dataset",
+        "model": "ARIMA",
+        "mape": 35.667679774381156,
+        "mae": 1.963757242827896,
+        "rmse": 2.292895315810823,
+        "r2": -0.009091925003303913
+      }
+    ],
+    "recommendations": [
+      "Focus on improving 5 forecasts with MAPE > 30%",
+      "Less than 30% of forecasts are excellent. Consider model tuning or feature engineering."
+    ]
+  },
+  "inventory_optimization": {
+    "report_date": "2025-11-25T12:04:27.685674",
+    "summary": {
+      "total_calculations": 20,
+      "mean_reorder_point": 2600.705440591341,
+      "median_reorder_point": 564.4367853932433,
+      "mean_safety_stock": 578.0813620643733
+    },
+    "reorder_point_analysis": {
+      "statistics": {
+        "mean": 2600.705440591341,
+        "median": 564.4367853932433,
+        "std": 4743.610060251459,
+        "min": 17.743838347282477,
+        "max": 19246.775907232823,
+        "percentiles": {
+          "25th": 209.4042699454527,
+          "75th": 1262.1237627718938,
+          "90th": 9291.142381456777
+        }
+      }
+    },
+    "safety_stock_analysis": {
+      "statistics": {
+        "mean": 578.0813620643733,
+        "median": 124.52420226990876,
+        "std": 1168.9922689295074
+      },
+      "safety_stock_ratio": {
+        "mean_ratio": 0.19824639988129247
+      }
+    },
+    "optimization_opportunities": []
+  },
+  "conclusions": {
+    "overall_performance": "Needs Improvement",
+    "model_reliability": "High",
+    "key_strengths": [
+      "Successfully processed 34 datasets",
+      "Generated 19 forecasts",
+      "ARIMA model showing consistent performance"
+    ],
+    "areas_for_improvement": [
+      "Prophet model needs Windows compatibility fix",
+      "Some datasets need better preprocessing",
+      "Consider ensemble methods for better accuracy"
+    ]
+  },
+  "recommendations": [
+    {
+      "priority": "High",
+      "recommendation": "Fix Prophet model Windows compatibility issues",
+      "impact": "Enable Prophet forecasts for all datasets"
+    },
+    {
+      "priority": "High",
+      "recommendation": "Implement model ensemble (ARIMA + Prophet)",
+      "impact": "Improve forecast accuracy by 5-10%"
+    },
+    {
+      "priority": "Medium",
+      "recommendation": "Add auto-tuning for ARIMA parameters",
+      "impact": "Optimize model performance per dataset"
+    },
+    {
+      "priority": "Medium",
+      "recommendation": "Implement real-time monitoring dashboard",
+      "impact": "Track forecast accuracy and model performance"
+    },
+    {
+      "priority": "Low",
+      "recommendation": "Expand to process all 48 datasets from cluster study",
+      "impact": "Complete market coverage"
+    }
+  ]
+}

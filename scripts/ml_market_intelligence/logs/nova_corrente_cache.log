@@ -1,0 +1,2 @@
+2025-11-25 12:03:39 - nova_corrente.cache - WARNING - [cache_manager.py:47] - Redis unavailable, falling back to file cache: Error 10061 connecting to localhost:6379. Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente.
+2025-11-25 12:03:55 - nova_corrente.cache - WARNING - [cache_manager.py:47] - Redis unavailable, falling back to file cache: Error 10061 connecting to localhost:6379. Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente.

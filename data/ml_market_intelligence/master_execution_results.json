@@ -1,0 +1,91 @@
+{
+  "execution_timestamp": "2025-11-25T12:03:13.544735",
+  "phases": {
+    "phase_0": {
+      "status": "FAILED",
+      "error": "e \"D:\\codex\\datamaster\\senai\\gran_prix\\scripts\\ml_market_intelligence\\phase_0_setup.py\", line 256, in run_validation\n    'classes': self.validate_existing_classes(),\n               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"D:\\codex\\datamaster\\senai\\gran_prix\\scripts\\ml_market_intelligence\\phase_0_setup.py\", line 105, in validate_existing_classes\n    missing_classes.append('backend.services.ml_models.prophet_model.ProphetModel')\n    ^^^^^^^^^^^^^^^\nNameError: name 'missing_classes' is not defined\n"
+    },
+    "phase_1": {
+      "status": "FAILED",
+      "error": "m backend.services.integration_service import integration_service\n  File \"D:\\codex\\datamaster\\senai\\gran_prix\\backend\\services\\integration_service.py\", line 12, in <module>\n    from backend.services.external_data_service import external_data_service\nImportError: cannot import name 'external_data_service' from partially initialized module 'backend.services.external_data_service' (most likely due to a circular import) (D:\\codex\\datamaster\\senai\\gran_prix\\backend\\services\\external_data_service.py)\n"
+    },
+    "phase_2": {
+      "status": "SUCCESS",
+      "output": "fety Stock: 0.00\n\n  [OK] olist_ecommerce completed successfully\n\n================================================================================\nPHASE 2 EXPANSION COMPLETED\n================================================================================\n[OK] Processed 9 datasets\n[OK] Successful: 9/9 (100.0%)\n[OK] Results saved to: data\\ml_market_intelligence\\phase_2_expansion\\reports\\phase_2_expansion_results.json\n================================================================================\n"
+    },
+    "phase_3": {
+      "status": "SUCCESS",
+      "output": "il_inventory: Value column has no variation\n  - kaggle_smart_logistics: Value column has no variation\n  - kaggle_supply_chain: Value column has no variation\n  - olist_ecommerce: Value column has no variation\n  - zenodo_broadband_brazil: Insufficient data after TS prep: 1 rows\n[OK] Results saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\reports\\phase_3_complete_results.json\n================================================================================\n"
+    },
+    "phase_4": {
+      "status": "SUCCESS",
+      "output": "\nPhase 4 reports complete. Results saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_4_reports\n"
+    },
+    "phase_5": {
+      "status": "SUCCESS",
+      "output": "\nPhase 5 optimization complete. Results saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_5_optimization\n"
+    }
+  },
+  "reports": {
+    "generate_custom_technical_report.py": {
+      "status": "SUCCESS",
+      "output": "\n✅ Custom technical report generated successfully!\n📁 Location: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\custom_reports\n📄 Files: comprehensive_technical_report.json, comprehensive_technical_report.md\n"
+    },
+    "generate_phase_specific_reports.py": {
+      "status": "SUCCESS",
+      "output": " to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\custom_reports\\phase_specific\n\nGenerated Reports:\n  - phase_0: phase_0__setup_and_validation_report_20251125.md\n  - phase_1: phase_1__mvp_-_critical_datasets_report_20251125.md\n  - phase_2: phase_2__expansion_report_20251125.md\n  - phase_3: phase_3__complete_processing_report_20251125.md\n  - phase_4: phase_4__reports_and_market_intelligence_report_20251125.md\n  - phase_5: phase_5__optimization_and_deployment_report_20251125.md\n"
+    },
+    "phase_4_reports.py": {
+      "status": "SUCCESS",
+      "output": "\nPhase 4 reports complete. Results saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_4_reports\n"
+    },
+    "generate_data_storytelling.py": {
+      "status": "SUCCESS",
+      "output": "ster storytelling report...\n✅ Master story saved: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\data_storytelling\\master_data_story_20251125.md\n\n================================================================================\nDATA STORYTELLING GENERATION COMPLETE\n================================================================================\n✓ Generated 7 storytelling reports\n✓ Reports saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\data_storytelling\n"
+    },
+    "enhance_all_reports_with_visualizations.py": {
+      "status": "SUCCESS",
+      "output": "_report_20251125_enhanced.md\n  ⚠ No relevant visualizations found\n\n📝 Enhancing: inventory_optimization_analysis_report_20251125_enhanced.md\n  ⚠ No relevant visualizations found\n\n================================================================================\nREPORT ENHANCEMENT COMPLETE\n================================================================================\n✓ Enhanced 21 reports\n✓ Enhanced reports saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\enhanced_reports\n"
+    },
+    "index": {
+      "status": "SUCCESS",
+      "output": "================================================================================\nGENERATING COMPREHENSIVE INDEX\n================================================================================\n\n✅ Comprehensive index generated: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\COMPREHENSIVE_INDEX.md\n✓ Indexed 57 reports\n"
+    }
+  },
+  "analyses": {
+    "generate_deep_phase_analysis.py": {
+      "status": "SUCCESS",
+      "output": "alysis_20251125.md\n\n================================================================================\nDEEP ANALYSIS GENERATION COMPLETE\n================================================================================\n✓ Generated 5 deep analysis reports\n✓ Reports saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\custom_reports\\deep_analysis\n✓ Visualizations saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\custom_reports\\deep_analysis\\visualizations\n"
+    },
+    "generate_advanced_analysis.py": {
+      "status": "SUCCESS",
+      "output": "ed\n\n================================================================================\nADVANCED ANALYSIS GENERATION COMPLETE\n================================================================================\n✓ Generated 3 advanced analysis reports\n✓ Reports saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\custom_reports\\advanced_analysis\n✓ Visualizations saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\custom_reports\\advanced_analysis\\visualizations\n"
+    },
+    "generate_model_benchmarking.py": {
+      "status": "SUCCESS",
+      "output": "===============================================\n🔬 MODEL BENCHMARKING SYSTEM\n================================================================================\n📊 Loading results from all phases...\n📈 Extracting model metrics...\n🏆 Calculating model rankings...\n📊 Creating visualizations...\n📝 Generating benchmarking report...\n✅ Benchmarking report saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\benchmarking\\model_benchmarking_report_20251125.md\n\n✅ Model benchmarking complete!\n"
+    },
+    "generate_strategic_recommendations.py": {
+      "status": "SUCCESS",
+      "output": " SYSTEM\n================================================================================\n📊 Loading data from all phases...\n📈 Analyzing performance trends...\n🔍 Identifying opportunities and risks...\n💡 Generating recommendations...\n📝 Generating strategic recommendations report...\n✅ Strategic recommendations report saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\strategic_recommendations\\strategic_recommendations_20251125.md\n\n✅ Strategic recommendations analysis complete!\n"
+    }
+  },
+  "expansions": {
+    "generate_interactive_dashboard.py": {
+      "status": "SUCCESS",
+      "output": "D GENERATOR\n================================================================================\n📊 Loading data from all phases...\n📈 Calculating statistics...\n📊 Creating visualizations...\n🌐 Generating HTML dashboard...\n✅ Interactive dashboard saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\dashboard\\dashboard.html\n\n✅ Interactive dashboard generation complete!\n📁 Open in browser: file:///D:/codex/datamaster/senai/gran_prix/data/ml_market_intelligence/dashboard/dashboard.html\n"
+    },
+    "generate_alerts_system.py": {
+      "status": "SUCCESS",
+      "output": "\n================================================================================\n🚨 ALERTS AND MONITORING SYSTEM\n================================================================================\n📊 Loading data from all phases...\n🔍 Detecting alerts...\n📝 Generating alerts report...\n✅ Alerts report saved to: D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\alerts\\alerts_report_20251125_120618.md\n\n✅ Alerts analysis complete!\n⚠️  5 critical and 9 high priority alerts detected!\n"
+    }
+  },
+  "status": "COMPLETED_WITH_ERRORS",
+  "summary": {
+    "total_tasks": 18,
+    "successful": 16,
+    "failed": 2,
+    "skipped": 0,
+    "success_rate": "88.9%"
+  }
+}

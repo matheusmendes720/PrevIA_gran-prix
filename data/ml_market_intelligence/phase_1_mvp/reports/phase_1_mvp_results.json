@@ -1,0 +1,48 @@
+{
+  "phase": "phase_1_mvp",
+  "start_time": "2025-11-25T03:59:38.989286",
+  "datasets": {
+    "zenodo_broadband_brazil": {
+      "status": "SUCCESS",
+      "rows_processed": 2042,
+      "demand_mean": 1021.5,
+      "demand_std": 589.62,
+      "safety_stock": 4324.06,
+      "reorder_point": 18625.06,
+      "output_path": "data\\ml_market_intelligence\\phase_1_mvp\\processed_data\\zenodo_broadband_brazil_processed.csv"
+    },
+    "brazilian_operators_structured": {
+      "status": "SUCCESS",
+      "rows_processed": 288,
+      "demand_mean": 74.15,
+      "demand_std": 13.21,
+      "safety_stock": 96.88,
+      "reorder_point": 1134.93,
+      "output_path": "data\\ml_market_intelligence\\phase_1_mvp\\processed_data\\brazilian_operators_structured_processed.csv"
+    },
+    "kaggle_equipment_failure": {
+      "status": "SUCCESS",
+      "rows_processed": 9661,
+      "demand_mean": 5012.88,
+      "demand_std": 2902.38,
+      "safety_stock": 21285.06,
+      "reorder_point": 91465.37,
+      "output_path": "data\\ml_market_intelligence\\phase_1_mvp\\processed_data\\kaggle_equipment_failure_processed.csv"
+    },
+    "unified_dataset_with_factors": {
+      "status": "SUCCESS",
+      "rows_processed": 10000,
+      "demand_mean": 10.95,
+      "demand_std": 4.35,
+      "safety_stock": 31.89,
+      "reorder_point": 185.14,
+      "output_path": "data\\ml_market_intelligence\\phase_1_mvp\\processed_data\\unified_dataset_with_factors_processed.csv"
+    }
+  },
+  "summary": {
+    "total_datasets": 4,
+    "successful": 4,
+    "success_rate": 1.0
+  },
+  "end_time": "2025-11-25T03:59:39.162578"
+}

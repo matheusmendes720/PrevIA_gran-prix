@@ -1,0 +1,69 @@
+2025-11-25 02:49:34 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:34 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:35 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:35 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:35 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:35 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:36 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:36 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:36 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:36 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:37 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:37 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:37 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:37 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:58 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:58 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:58 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:58 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:58 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:58 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:58 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:58 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:58 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:58 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:59 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:59 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:59 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:59 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:59 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:59 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:49:59 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:49:59 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:50:00 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:50:00 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:50:01 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:50:01 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:57] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'values'
+2025-11-25 02:52:00 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:00 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:63] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'iloc'
+2025-11-25 02:52:00 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:00 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:63] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'iloc'
+2025-11-25 02:52:00 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:00 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:63] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'iloc'
+2025-11-25 02:52:00 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:00 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:63] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'iloc'
+2025-11-25 02:52:00 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:00 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:63] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'iloc'
+2025-11-25 02:52:01 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:01 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:63] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'iloc'
+2025-11-25 02:52:01 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:01 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:63] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'iloc'
+2025-11-25 02:52:01 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:01 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:63] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'iloc'
+2025-11-25 02:52:01 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:01 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:63] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'iloc'
+2025-11-25 02:52:02 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:02 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:63] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'iloc'
+2025-11-25 02:52:02 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:02 - nova_corrente.ml_models.arima - ERROR - [arima_model.py:63] - Error generating ARIMA predictions: 'numpy.ndarray' object has no attribute 'iloc'
+2025-11-25 02:52:31 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:31 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:31 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:31 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:32 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:32 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:32 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:33 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:33 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:33 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully
+2025-11-25 02:52:34 - nova_corrente.ml_models.arima - INFO - [arima_model.py:34] - ARIMA model trained successfully

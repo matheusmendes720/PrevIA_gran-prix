@@ -1,0 +1,58 @@
+{
+  "generation_timestamp": "2025-11-25T15:04:20.477893",
+  "basic_metrics_summary": {},
+  "advanced_metrics_summary": {
+    "lead_time_optimization": {
+      "current_lead_time_days": 14.0,
+      "current_safety_stock": 239.06109332909313,
+      "optimization_scenarios": [
+        {
+          "reduction_percent": 10,
+          "new_lead_time_days": 12.6,
+          "estimated_safety_stock_reduction": 12.267826874087376,
+          "safety_stock_reduction_percent": 5.1316701949486205
+        },
+        {
+          "reduction_percent": 20,
+          "new_lead_time_days": 11.200000000000001,
+          "estimated_safety_stock_reduction": 25.238351145383632,
+          "safety_stock_reduction_percent": 10.557280900008411
+        },
+        {
+          "reduction_percent": 30,
+          "new_lead_time_days": 9.799999999999999,
+          "estimated_safety_stock_reduction": 39.04823264110897,
+          "safety_stock_reduction_percent": 16.33399734659245
+        }
+      ],
+      "recommended_reduction": 20
+    },
+    "cost_impact": {
+      "current_annual_holding_cost_brl": 5976.527333227328,
+      "avg_safety_stock": 239.06109332909313,
+      "cost_savings_scenarios": {
+        "10%_reduction": {
+          "annual_cost_savings_brl": 306.69567185218443,
+          "safety_stock_reduction": 12.267826874087376
+        },
+        "20%_reduction": {
+          "annual_cost_savings_brl": 630.9587786345908,
+          "safety_stock_reduction": 25.238351145383632
+        },
+        "30%_reduction": {
+          "annual_cost_savings_brl": 976.2058160277242,
+          "safety_stock_reduction": 39.04823264110897
+        }
+      }
+    },
+    "inventory_efficiency": {
+      "avg_safety_stock_pct_of_rp": 15.828076701869142,
+      "safety_stock_efficiency_score": 84.17192329813086,
+      "inventory_turnover_estimate": {
+        "estimated_turnover": 43.79934028776093,
+        "avg_inventory": 747.0068470144172,
+        "annual_demand_estimate": 32718.407089671826
+      }
+    }
+  }
+}

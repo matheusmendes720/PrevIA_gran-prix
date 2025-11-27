@@ -38,3 +38,16 @@
 (Background on this error at: https://sqlalche.me/e/20/e3q8)
 2025-11-05 18:24:23 - nova_corrente.database - ERROR - [database_service.py:268] - Database connection test failed: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente)")
 (Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-11-24 15:16:26 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully
+2025-11-24 15:18:00 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully
+2025-11-24 15:18:21 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully
+2025-11-24 15:18:23 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully
+2025-11-25 02:17:41 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully
+2025-11-25 02:17:57 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully
+2025-11-25 02:19:20 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully
+2025-11-25 02:19:32 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully
+2025-11-25 02:52:16 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully
+2025-11-25 03:17:49 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully
+2025-11-25 03:18:05 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully
+2025-11-25 05:18:52 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully
+2025-11-25 05:19:01 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully

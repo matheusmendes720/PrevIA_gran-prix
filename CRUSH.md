@@ -4,10 +4,10 @@
 
 ### Backend (Python)
 ```bash
-# Install dependencies
-pip install -r backend/requirements_deployment.txt  # Production (no ML)
-pip install -r backend/requirements_ml.txt         # ML processing only
-pip install -r backend/requirements.txt           # Full dev (includes ML)
+# Install dependencies (CRITICAL: Use correct requirements file)
+pip install -r backend/requirements_deployment.txt  # Production (NO ML - mandatory for deployment)
+pip install -r backend/requirements_ml.txt         # ML processing only (offline)
+pip install -r backend/requirements.txt           # Full dev (includes ML - local only)
 
 # Type checking and linting
 mypy backend/                                      # Type checking
@@ -15,9 +15,9 @@ ruff check backend/                                 # Linting
 ruff format backend/                                # Auto-formatting
 black backend/                                      # Alternative formatter
 
-# Testing
-pytest backend/tests/                               # Run all tests
-pytest backend/tests/test_basic.py                  # Single test file
+# Testing (CRITICAL: Single test command)
+pytest backend/tests/test_basic.py                  # Run single test file
+pytest backend/tests/ -k "test_name"               # Run specific test by name
 pytest backend/tests/ -v                            # Verbose output
 pytest backend/tests/ --cov=backend                 # With coverage
 
@@ -35,7 +35,7 @@ alembic revision --autogenerate -m "message"        # Create migration
 ```bash
 cd frontend
 npm install                                         # Install deps
-npm run dev                                        # Dev server (localhost:3000)
+npm run dev                                        # Dev server (localhost:3001)
 npm run build                                      # Production build
 npm run start                                      # Production server
 npm run lint                                       # ESLint
@@ -65,7 +65,7 @@ python scripts/run_training_pipeline.py            # Alternative training
 - **Naming**: snake_case for variables/functions, PascalCase for classes
 - **Error Handling**: Specific exceptions, meaningful messages, proper logging
 - **Docstrings**: Triple quotes for all modules, classes, and public functions
-- **Security**: No ML dependencies in deployment (see requirements_deployment.txt)
+- **Security**: NO ML dependencies in deployment (requirements_deployment.txt only)
 - **Database**: SQLAlchemy 2.0+ with async support, Alembic for migrations
 
 ### TypeScript/React
@@ -84,6 +84,11 @@ python scripts/run_training_pipeline.py            # Alternative training
 - **Validation**: Metrics in `backend/tests/`, backtesting required
 - **Persistence**: Joblib for model storage, versioned by timestamp
 
+## ByteRover MCP Integration (MANDATORY)
+When working in this codebase:
+- **MUST** use `byterover-store-knowledge` after learning patterns/fixing errors
+- **MUST** use `byterover-retrieve-knowledge` before starting new tasks/debugging
+
 ## Key Dependencies
 - **Backend**: FastAPI, SQLAlchemy, Pandas, Pydantic, Redis, PostgreSQL
 - **Frontend**: Next.js 14, TypeScript, Tailwind CSS, Recharts, React-KaTeX
@@ -92,7 +97,7 @@ python scripts/run_training_pipeline.py            # Alternative training
 - **Infrastructure**: Docker, PostgreSQL 14+, Redis
 
 ## Project Constraints
-- **ML Ops Constraint**: Zero ML dependencies in deployment container
+- **ML Ops Constraint**: Zero ML dependencies in deployment container (ENFORCED)
 - **Security**: JWT authentication, RBAC roles (ADMIN/ANALYST/VIEWER)
 - **Performance**: Redis caching, PostgreSQL partitioning, materialized views
 - **Validation**: Pre-commit hooks enforce ML constraints and code quality
@@ -103,10 +108,3 @@ python scripts/run_training_pipeline.py            # Alternative training
 - Error responses follow consistent JSON format
 - Frontend API calls through centralized client
 - ML models served via pre-computed results in PostgreSQL
-
-## Testing Strategy
-- Unit tests for all business logic
-- Integration tests for API endpoints
-- ML model validation with backtesting
-- Frontend component tests with Jest
-- Pre-commit validation prevents ML dependencies in deployment

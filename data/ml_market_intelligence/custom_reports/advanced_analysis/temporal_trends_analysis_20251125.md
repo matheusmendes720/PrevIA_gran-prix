@@ -1,0 +1,51 @@
+# Temporal Trends Analysis
+
+**Author:** ML Market Intelligence - Advanced Analysis Team  
+**Version:** 1.0  
+**Date:** 2025-11-25T12:04:59.253964
+
+---
+
+## 1. Temporal Trends Analysis
+
+
+**Analysis Date:** 2025-11-25 12:04:59
+
+### Executive Summary
+
+This analysis examines temporal trends across all phases of the ML Market Intelligence pipeline, identifying patterns, improvements, and areas requiring attention.
+
+### Trend Analysis
+
+#### MAPE Trend
+- **Status:** Improving
+- **Phase 1 Average:** 12.96% (if available)
+- **Latest Phase Average:** 12.79% (if available)
+- **Change:** -0.17% (if applicable)
+
+#### R² Trend
+- **Status:** Improving
+- **Phase 1 Average:** -1.126 (if available)
+- **Latest Phase Average:** -0.819 (if available)
+- **Change:** +0.307 (if applicable)
+
+### Phase-by-Phase Statistics
+
+| Phase | Avg MAPE | MAPE Std | Avg R² | Datasets |
+| --- | --- | --- | --- | --- |
+| Phase 1 | 12.96% | 7.95% | -1.126 | 5 |
+| Phase 2 | 60.24% | 44.94% | -2.041 | 6 |
+| Phase 3 | 12.79% | 13.19% | -0.819 | 8 |
+
+
+### Insights
+
+1. **Performance Evolution:** Performance is improving
+2. **Model Quality:** Model fit is improving
+3. **Scalability:** Pipeline successfully handles increasing dataset volumes
+
+### Visualizations
+
+![Temporal Trends](data\ml_market_intelligence\custom_reports\advanced_analysis\visualizations\temporal_trends_analysis.png)
+                
+
