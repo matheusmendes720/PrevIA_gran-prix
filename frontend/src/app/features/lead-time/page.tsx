@@ -112,18 +112,18 @@ export default function LeadTimeFeaturesPage() {
         (window as any).Chart.defaults.color = '#e0e8f0';
         (window as any).Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.2)';
         (window as any).Chart.defaults.backgroundColor = 'rgba(32, 160, 132, 0.15)';
-        (window as any).Chart.defaults.font.size = 18;
+        (window as any).Chart.defaults.font.size = 16;
         (window as any).Chart.defaults.font.family = 'system-ui, -apple-system, sans-serif';
         (window as any).Chart.defaults.font.weight = '500';
         (window as any).Chart.defaults.plugins = (window as any).Chart.defaults.plugins || {};
         (window as any).Chart.defaults.plugins.legend = (window as any).Chart.defaults.plugins.legend || {};
         (window as any).Chart.defaults.plugins.legend.labels = (window as any).Chart.defaults.plugins.legend.labels || {};
         (window as any).Chart.defaults.plugins.legend.labels.font = (window as any).Chart.defaults.plugins.legend.labels.font || {};
-        (window as any).Chart.defaults.plugins.legend.labels.font.size = 18;
+        (window as any).Chart.defaults.plugins.legend.labels.font.size = 16;
         (window as any).Chart.defaults.plugins.legend.labels.font.weight = '500';
         (window as any).Chart.defaults.plugins.tooltip = (window as any).Chart.defaults.plugins.tooltip || {};
-        (window as any).Chart.defaults.plugins.tooltip.titleFont = { size: 20, weight: '600' };
-        (window as any).Chart.defaults.plugins.tooltip.bodyFont = { size: 18, weight: '500' };
+        (window as any).Chart.defaults.plugins.tooltip.titleFont = { size: 18, weight: '600' };
+        (window as any).Chart.defaults.plugins.tooltip.bodyFont = { size: 16, weight: '500' };
         (window as any).Chart.defaults.plugins.tooltip.padding = 16;
         (window as any).Chart.defaults.elements = (window as any).Chart.defaults.elements || {};
         (window as any).Chart.defaults.elements.bar = (window as any).Chart.defaults.elements.bar || {};
@@ -1208,7 +1208,7 @@ export default function LeadTimeFeaturesPage() {
 
           .leadtime-header h1 {
             margin: 0 0 var(--space-8) 0;
-            font-size: 40px;
+            font-size: 28px;
             font-weight: 600;
             color: var(--color-text);
           }
@@ -1216,7 +1216,7 @@ export default function LeadTimeFeaturesPage() {
           .leadtime-header p {
             margin: 0;
             color: var(--color-text-secondary);
-            font-size: 20px;
+            font-size: 18px;
             line-height: 1.6;
           }
 
@@ -1249,7 +1249,7 @@ export default function LeadTimeFeaturesPage() {
             border: 1px solid var(--color-border);
             border-radius: var(--radius-base);
             color: var(--color-text);
-            font-size: 20px;
+            font-size: 18px;
           }
 
           .summary-banner {
@@ -1284,7 +1284,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .metric-card .value {
-            font-size: 36px;
+            font-size: 28px;
             font-weight: 600;
             color: var(--color-primary);
             margin-bottom: var(--space-8);
@@ -1341,7 +1341,7 @@ export default function LeadTimeFeaturesPage() {
           .risk-low { color: var(--color-green-500); }
 
           .section-title {
-            font-size: 28px;
+            font-size: 20px;
             font-weight: 600;
             margin: var(--space-32) 0 var(--space-16) 0;
             color: var(--color-text);
@@ -1359,7 +1359,7 @@ export default function LeadTimeFeaturesPage() {
           }
           
           .explainer-card h3 {
-            font-size: 26px;
+            font-size: 20px;
             font-weight: 600;
             color: var(--color-primary);
             margin-bottom: var(--space-16);
@@ -1370,11 +1370,11 @@ export default function LeadTimeFeaturesPage() {
           
           .explainer-card h3::before {
             content: "📊";
-            font-size: 28px;
+            font-size: 22px;
           }
           
           .explainer-card p {
-            font-size: 20px;
+            font-size: 18px;
             line-height: 1.8;
             color: var(--color-text);
             margin-bottom: var(--space-16);
@@ -1386,7 +1386,7 @@ export default function LeadTimeFeaturesPage() {
             padding: var(--space-16);
             border-radius: var(--radius-base);
             margin: var(--space-16) 0;
-            font-size: 20px;
+            font-size: 18px;
             font-family: 'Courier New', monospace;
             color: var(--color-primary);
           }
@@ -1416,7 +1416,7 @@ export default function LeadTimeFeaturesPage() {
           }
           
           .explainer-card .impact-list li {
-            font-size: 20px;
+            font-size: 18px;
             line-height: 1.8;
             padding: var(--space-12) 0;
             padding-left: var(--space-32);
@@ -1429,7 +1429,7 @@ export default function LeadTimeFeaturesPage() {
             left: 0;
             color: var(--color-primary);
             font-weight: bold;
-            font-size: 24px;
+            font-size: 18px;
           }
 
           .alerts-container {
@@ -1499,14 +1499,14 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .alert-message {
-            font-size: 20px;
+            font-size: 18px;
             color: var(--color-text);
             margin: var(--space-12) 0;
             line-height: 1.8;
           }
 
           .alert-action {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 500;
             padding: var(--space-8) var(--space-12);
             background: rgba(32, 160, 132, 0.2);
@@ -1545,7 +1545,7 @@ export default function LeadTimeFeaturesPage() {
           .table th {
             padding: var(--space-16) var(--space-20);
             text-align: left;
-            font-size: 18px;
+            font-size: 14px;
             font-weight: 600;
             text-transform: uppercase;
             color: var(--color-primary);
@@ -1555,7 +1555,7 @@ export default function LeadTimeFeaturesPage() {
           .table td {
             padding: var(--space-16) var(--space-20);
             border-bottom: 1px solid var(--color-border);
-            font-size: 20px;
+            font-size: 18px;
           }
 
           .table tbody tr:hover {
@@ -1610,7 +1610,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .chart-title {
-            font-size: 22px;
+            font-size: 18px;
             font-weight: 600;
             margin-bottom: var(--space-20);
             color: var(--color-text);
@@ -1657,14 +1657,14 @@ export default function LeadTimeFeaturesPage() {
             font-weight: 600;
             color: var(--color-primary);
             margin-bottom: var(--space-12);
-            font-size: 20px;
+            font-size: 18px;
           }
 
           .eta-row {
             display: flex;
             justify-content: space-between;
             margin-bottom: var(--space-8);
-            font-size: 20px;
+            font-size: 18px;
           }
 
           .eta-label {
@@ -1683,7 +1683,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .eta-action {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 600;
             padding: var(--space-8) var(--space-12);
             background: rgba(32, 160, 132, 0.2);
@@ -1731,14 +1731,14 @@ export default function LeadTimeFeaturesPage() {
           .narrative-box h3 {
             margin: 0 0 var(--space-12) 0;
             color: var(--color-primary);
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 600;
           }
 
           .narrative-box p {
             margin: 0 0 var(--space-12) 0;
             color: var(--color-text);
-            font-size: 20px;
+            font-size: 18px;
             line-height: 1.8;
           }
 
@@ -1755,7 +1755,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .simulator-title {
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 600;
             margin-bottom: var(--space-16);
             color: var(--color-text);
@@ -1768,7 +1768,7 @@ export default function LeadTimeFeaturesPage() {
           .slider-label {
             display: flex;
             justify-content: space-between;
-            font-size: 20px;
+            font-size: 18px;
             margin-bottom: var(--space-8);
             color: var(--color-text-secondary);
           }
@@ -1818,7 +1818,7 @@ export default function LeadTimeFeaturesPage() {
             display: flex;
             justify-content: space-between;
             margin-bottom: var(--space-8);
-            font-size: 20px;
+            font-size: 18px;
           }
 
           .result-row:last-child {
@@ -1835,7 +1835,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .prescriptive-card h3 {
-            font-size: 22px;
+            font-size: 18px;
             font-weight: 600;
             margin-bottom: var(--space-16);
             color: var(--color-text);
@@ -1905,7 +1905,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .action-priority {
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 600;
             text-transform: uppercase;
             padding: var(--space-4) var(--space-8);
@@ -1926,7 +1926,7 @@ export default function LeadTimeFeaturesPage() {
 
           .action-text {
             flex: 1;
-            font-size: 20px;
+            font-size: 18px;
             color: var(--color-text);
             line-height: 1.5;
           }
@@ -1962,7 +1962,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .recommendation-type {
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 600;
             text-transform: uppercase;
             padding: var(--space-4) var(--space-8);
@@ -1980,13 +1980,13 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .recommendation-impact {
-            font-size: 18px;
+            font-size: 16px;
             color: var(--color-text-secondary);
             font-style: italic;
           }
 
           .recommendation-text {
-            font-size: 13px;
+            font-size: 18px;
             color: var(--color-text);
             line-height: 1.5;
           }
@@ -2011,7 +2011,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .impact-value {
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 600;
           }
 
@@ -2066,7 +2066,7 @@ export default function LeadTimeFeaturesPage() {
         <div className="leadtime-header">
           <h1>🚦 Features de Lead Time</h1>
           <p>Tempos de entrega, confiabilidade de fornecedores e previsões de ETA para otimização de estoque</p>
-        </div>
+      </div>
 
         {/* FILTERS */}
         <div className="filters">
@@ -2084,8 +2084,8 @@ export default function LeadTimeFeaturesPage() {
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-            />
-          </div>
+              />
+            </div>
           <div className="filter-group">
             <label>Fornecedor (Opcional)</label>
             <select
@@ -2103,7 +2103,7 @@ export default function LeadTimeFeaturesPage() {
                 );
               })}
             </select>
-          </div>
+            </div>
           <div className="filter-group">
             <label>Família</label>
             <select
@@ -2129,7 +2129,7 @@ export default function LeadTimeFeaturesPage() {
               <option value="variance">Variância</option>
               <option value="name">Nome</option>
             </select>
-          </div>
+        </div>
           <div className="filter-group">
             <label>Filtrar Risco</label>
             <select
@@ -2164,8 +2164,8 @@ export default function LeadTimeFeaturesPage() {
           </p>
           <p id="recommendationNarrative">
             <strong>Recomendação Imediata:</strong> Carregando recomendações...
-          </p>
-        </div>
+              </p>
+            </div>
 
         {/* ALERT CENTER */}
         <div className="section-title">🚨 Centro de Alertas - Priorize Ações Agora</div>
@@ -2405,8 +2405,8 @@ export default function LeadTimeFeaturesPage() {
           </p>
           <p id="financeActions">
             <strong>Financeiro (Até 15/11):</strong> Carregando ações...
-          </p>
-        </div>
+              </p>
+            </div>
 
         {/* TECHNICAL EXPLAINER CARD - MOVED TO BOTTOM */}
         <div className="explainer-card">
@@ -2433,7 +2433,7 @@ export default function LeadTimeFeaturesPage() {
             • D<sub>daily</sub> = Demanda diária média (do forecast de IA)<br/>
             • LT = Lead time em dias (tempo de entrega do fornecedor)<br/>
             • SS = Estoque de segurança (buffer para variabilidade)
-          </div>
+        </div>
           
           <div className="flow-diagram">
             <div className="step"><strong>1.</strong> Equipe Nova Corrente identifica necessidade de manutenção</div>
@@ -2442,7 +2442,7 @@ export default function LeadTimeFeaturesPage() {
             <div className="step"><strong>4.</strong> Fornecedor recebe pedido e entrega em X dias (LEAD TIME)</div>
             <div className="step"><strong>5.</strong> Insumos chegam no estoque</div>
             <div className="step"><strong>6.</strong> Equipe Nova Corrente realiza manutenção nas torres</div>
-          </div>
+    </div>
           
           <h4 style={{ fontSize: '22px', color: 'var(--color-primary)', marginTop: 'var(--space-24)', marginBottom: 'var(--space-16)' }}>
             📈 Tipos de Lead Time por Fornecedor
