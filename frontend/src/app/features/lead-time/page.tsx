@@ -107,6 +107,34 @@ export default function LeadTimeFeaturesPage() {
       if (initRef.current) return;
       initRef.current = true;
 
+      // Configure Chart.js defaults for better visibility in presentations
+      if (typeof (window as any).Chart !== 'undefined') {
+        (window as any).Chart.defaults.color = '#e0e8f0';
+        (window as any).Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.2)';
+        (window as any).Chart.defaults.backgroundColor = 'rgba(32, 160, 132, 0.15)';
+        (window as any).Chart.defaults.font.size = 18;
+        (window as any).Chart.defaults.font.family = 'system-ui, -apple-system, sans-serif';
+        (window as any).Chart.defaults.font.weight = '500';
+        (window as any).Chart.defaults.plugins = (window as any).Chart.defaults.plugins || {};
+        (window as any).Chart.defaults.plugins.legend = (window as any).Chart.defaults.plugins.legend || {};
+        (window as any).Chart.defaults.plugins.legend.labels = (window as any).Chart.defaults.plugins.legend.labels || {};
+        (window as any).Chart.defaults.plugins.legend.labels.font = (window as any).Chart.defaults.plugins.legend.labels.font || {};
+        (window as any).Chart.defaults.plugins.legend.labels.font.size = 18;
+        (window as any).Chart.defaults.plugins.legend.labels.font.weight = '500';
+        (window as any).Chart.defaults.plugins.tooltip = (window as any).Chart.defaults.plugins.tooltip || {};
+        (window as any).Chart.defaults.plugins.tooltip.titleFont = { size: 20, weight: '600' };
+        (window as any).Chart.defaults.plugins.tooltip.bodyFont = { size: 18, weight: '500' };
+        (window as any).Chart.defaults.plugins.tooltip.padding = 16;
+        (window as any).Chart.defaults.elements = (window as any).Chart.defaults.elements || {};
+        (window as any).Chart.defaults.elements.bar = (window as any).Chart.defaults.elements.bar || {};
+        (window as any).Chart.defaults.elements.bar.borderWidth = 2;
+        (window as any).Chart.defaults.elements.line = (window as any).Chart.defaults.elements.line || {};
+        (window as any).Chart.defaults.elements.line.borderWidth = 3;
+        (window as any).Chart.defaults.elements.point = (window as any).Chart.defaults.elements.point || {};
+        (window as any).Chart.defaults.elements.point.radius = 6;
+        (window as any).Chart.defaults.elements.point.hoverRadius = 8;
+      }
+
       // Real prescriptive analytics data from NOVA_CORRENTE_PRESCRIPTIVE_BRIEF.md
       const familyRiskData: Record<string, { riskScore: number; stockoutRisk: string; safetyStockDays: number; reorderMultiplier: number }> = {
         'EPI': { riskScore: 0.70, stockoutRisk: 'HIGH', safetyStockDays: 25, reorderMultiplier: 2.20 },
@@ -584,7 +612,7 @@ export default function LeadTimeFeaturesPage() {
             labels: families.map(([f]) => f),
             datasets: [
               {
-                label: 'Risk Score',
+                label: 'Pontuação de Risco',
                 data: families.map(([_, d]) => d.riskScore * 100),
                 backgroundColor: families.map(([_, d]) => 
                   d.stockoutRisk === 'HIGH' ? 'rgba(255, 84, 89, 0.7)' :
@@ -599,7 +627,7 @@ export default function LeadTimeFeaturesPage() {
                 borderWidth: 2
               },
               {
-                label: 'Safety Stock (Days)',
+                label: 'Estoque de Segurança (Dias)',
                 data: families.map(([_, d]) => d.safetyStockDays),
                 type: 'line',
                 borderColor: 'rgba(50, 184, 198, 1)',
@@ -613,13 +641,13 @@ export default function LeadTimeFeaturesPage() {
             maintainAspectRatio: true,
             plugins: {
               legend: { display: true, labels: { color: 'rgba(167, 169, 169, 1)' } },
-              title: { display: true, text: 'Family Risk Analysis', color: 'rgba(167, 169, 169, 1)' }
+              title: { display: true, text: 'Análise de Risco por Família', color: 'rgba(167, 169, 169, 1)' }
             },
             scales: {
               y: {
                 beginAtZero: true,
                 max: 100,
-                title: { display: true, text: 'Risk Score (%)', color: 'rgba(167, 169, 169, 1)' },
+                title: { display: true, text: 'Pontuação de Risco (%)', color: 'rgba(167, 169, 169, 1)' },
                 ticks: { color: 'rgba(167, 169, 169, 0.7)' },
                 grid: { color: 'rgba(119, 124, 124, 0.2)' }
               },
@@ -651,7 +679,7 @@ export default function LeadTimeFeaturesPage() {
           type: 'scatter',
           data: {
             datasets: [{
-              label: 'Suppliers',
+              label: 'Fornecedores',
               data: filteredSuppliers.map(s => ({
                 x: s.reliabilityScore * 100,
                 y: s.avgLeadTimeDays,
@@ -677,16 +705,16 @@ export default function LeadTimeFeaturesPage() {
             maintainAspectRatio: true,
             plugins: {
               legend: { display: false },
-              title: { display: true, text: 'Supplier Performance Matrix', color: 'rgba(167, 169, 169, 1)' },
+              title: { display: true, text: 'Matriz de Performance de Fornecedores', color: 'rgba(167, 169, 169, 1)' },
               tooltip: {
                 callbacks: {
                   label: (context: any) => {
                     const point = context.raw;
                     return [
                       `Supplier: ${point.supplier}`,
-                      `Reliability: ${point.x.toFixed(1)}%`,
-                      `Lead Time: ${point.y.toFixed(1)} days`,
-                      `Variance: ${point.variance}%`
+                      `Confiabilidade: ${point.x.toFixed(1)}%`,
+                      `Lead Time: ${point.y.toFixed(1)} dias`,
+                      `Variância: ${point.variance}%`
                     ];
                   }
                 }
@@ -694,14 +722,14 @@ export default function LeadTimeFeaturesPage() {
             },
             scales: {
               x: {
-                title: { display: true, text: 'Reliability (%)', color: 'rgba(167, 169, 169, 1)' },
+                title: { display: true, text: 'Confiabilidade (%)', color: 'rgba(167, 169, 169, 1)' },
                 ticks: { color: 'rgba(167, 169, 169, 0.7)' },
                 grid: { color: 'rgba(119, 124, 124, 0.2)' },
                 min: 50,
                 max: 100
               },
               y: {
-                title: { display: true, text: 'Lead Time (days)', color: 'rgba(167, 169, 169, 1)' },
+                title: { display: true, text: 'Lead Time (dias)', color: 'rgba(167, 169, 169, 1)' },
                 ticks: { color: 'rgba(167, 169, 169, 0.7)' },
                 grid: { color: 'rgba(119, 124, 124, 0.2)' },
                 beginAtZero: true
@@ -780,11 +808,11 @@ export default function LeadTimeFeaturesPage() {
             maintainAspectRatio: true,
             plugins: {
               legend: { display: true, labels: { color: 'rgba(167, 169, 169, 1)' } },
-              title: { display: true, text: 'Lead Time Distribution by Family', color: 'rgba(167, 169, 169, 1)' }
+              title: { display: true, text: 'Distribuição de Lead Time por Família', color: 'rgba(167, 169, 169, 1)' }
             },
             scales: {
               y: {
-                title: { display: true, text: 'Lead Time (days)', color: 'rgba(167, 169, 169, 1)' },
+                title: { display: true, text: 'Lead Time (dias)', color: 'rgba(167, 169, 169, 1)' },
                 ticks: { color: 'rgba(167, 169, 169, 0.7)' },
                 grid: { color: 'rgba(119, 124, 124, 0.2)' },
                 beginAtZero: true
@@ -812,14 +840,14 @@ export default function LeadTimeFeaturesPage() {
             labels: families.map(([f]) => f),
             datasets: [
               {
-                label: 'Current Safety Stock (Est.)',
+                label: 'Estoque de Segurança Atual (Est.)',
                 data: families.map(([_, d]) => d.safetyStockDays * 0.7), // Estimate current at 70% of recommended
                 backgroundColor: 'rgba(230, 129, 97, 0.7)',
                 borderColor: 'rgba(168, 75, 47, 1)',
                 borderWidth: 2
               },
               {
-                label: 'Recommended Safety Stock',
+                label: 'Estoque de Segurança Recomendado',
                 data: families.map(([_, d]) => d.safetyStockDays),
                 backgroundColor: 'rgba(34, 197, 94, 0.7)',
                 borderColor: 'rgba(21, 128, 61, 1)',
@@ -832,7 +860,7 @@ export default function LeadTimeFeaturesPage() {
             maintainAspectRatio: true,
             plugins: {
               legend: { display: true, labels: { color: 'rgba(167, 169, 169, 1)' } },
-              title: { display: true, text: 'Safety Stock: Current vs Recommended', color: 'rgba(167, 169, 169, 1)' }
+              title: { display: true, text: 'Estoque de Segurança: Atual vs Recomendado', color: 'rgba(167, 169, 169, 1)' }
             },
             scales: {
               y: {
@@ -885,12 +913,12 @@ export default function LeadTimeFeaturesPage() {
             maintainAspectRatio: true,
             plugins: {
               legend: { display: true, labels: { color: 'rgba(167, 169, 169, 1)' } },
-              title: { display: true, text: 'Lead Time Trends (Last 6 Months)', color: 'rgba(167, 169, 169, 1)' }
+              title: { display: true, text: 'Tendências de Lead Time (Últimos 6 Meses)', color: 'rgba(167, 169, 169, 1)' }
             },
             scales: {
               y: {
                 beginAtZero: true,
-                title: { display: true, text: 'Lead Time (days)', color: 'rgba(167, 169, 169, 1)' },
+                title: { display: true, text: 'Lead Time (dias)', color: 'rgba(167, 169, 169, 1)' },
                 ticks: { color: 'rgba(167, 169, 169, 0.7)' },
                 grid: { color: 'rgba(119, 124, 124, 0.2)' }
               },
@@ -956,7 +984,7 @@ export default function LeadTimeFeaturesPage() {
             type: 'scatter',
             data: {
               datasets: [{
-                label: 'Reliability vs Lead Time',
+                label: 'Confiabilidade vs Lead Time',
                 data: filteredSuppliers.map(s => ({ x: s.avgLeadTimeDays, y: s.reliabilityScore * 100 })),
                 backgroundColor: 'rgba(50, 184, 198, 0.6)',
                 borderColor: 'rgba(50, 184, 198, 1)',
@@ -1180,7 +1208,7 @@ export default function LeadTimeFeaturesPage() {
 
           .leadtime-header h1 {
             margin: 0 0 var(--space-8) 0;
-            font-size: 32px;
+            font-size: 40px;
             font-weight: 600;
             color: var(--color-text);
           }
@@ -1188,7 +1216,8 @@ export default function LeadTimeFeaturesPage() {
           .leadtime-header p {
             margin: 0;
             color: var(--color-text-secondary);
-            font-size: 14px;
+            font-size: 20px;
+            line-height: 1.6;
           }
 
           .filters {
@@ -1204,7 +1233,7 @@ export default function LeadTimeFeaturesPage() {
 
           .filter-group label {
             display: block;
-            font-size: 12px;
+            font-size: 18px;
             font-weight: 500;
             margin-bottom: var(--space-8);
             color: var(--color-primary);
@@ -1215,12 +1244,12 @@ export default function LeadTimeFeaturesPage() {
           .filter-group input,
           .filter-group select {
             width: 100%;
-            padding: var(--space-8) var(--space-12);
+            padding: var(--space-12) var(--space-16);
             background: var(--color-surface);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-base);
             color: var(--color-text);
-            font-size: 13px;
+            font-size: 20px;
           }
 
           .summary-banner {
@@ -1246,7 +1275,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .metric-card .label {
-            font-size: 12px;
+            font-size: 18px;
             font-weight: 500;
             text-transform: uppercase;
             color: var(--color-text-secondary);
@@ -1255,14 +1284,14 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .metric-card .value {
-            font-size: 28px;
+            font-size: 36px;
             font-weight: 600;
             color: var(--color-primary);
             margin-bottom: var(--space-8);
           }
 
           .metric-card .unit {
-            font-size: 12px;
+            font-size: 18px;
             color: var(--color-text-secondary);
           }
 
@@ -1312,12 +1341,95 @@ export default function LeadTimeFeaturesPage() {
           .risk-low { color: var(--color-green-500); }
 
           .section-title {
-            font-size: 18px;
+            font-size: 28px;
             font-weight: 600;
             margin: var(--space-32) 0 var(--space-16) 0;
             color: var(--color-text);
             border-bottom: 2px solid var(--color-primary);
             padding-bottom: var(--space-12);
+          }
+          
+          .explainer-card {
+            background: linear-gradient(135deg, rgba(32, 160, 132, 0.1) 0%, rgba(32, 160, 132, 0.05) 100%);
+            border: 2px solid var(--color-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-32);
+            box-shadow: 0 4px 20px rgba(32, 160, 132, 0.15);
+          }
+          
+          .explainer-card h3 {
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--space-16);
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+          }
+          
+          .explainer-card h3::before {
+            content: "📊";
+            font-size: 28px;
+          }
+          
+          .explainer-card p {
+            font-size: 20px;
+            line-height: 1.8;
+            color: var(--color-text);
+            margin-bottom: var(--space-16);
+          }
+          
+          .explainer-card .formula {
+            background: var(--color-surface-alt);
+            border-left: 4px solid var(--color-primary);
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            margin: var(--space-16) 0;
+            font-size: 20px;
+            font-family: 'Courier New', monospace;
+            color: var(--color-primary);
+          }
+          
+          .explainer-card .flow-diagram {
+            background: var(--color-surface);
+            padding: var(--space-20);
+            border-radius: var(--radius-base);
+            margin: var(--space-16) 0;
+            font-size: 18px;
+            line-height: 2;
+          }
+          
+          .explainer-card .flow-diagram .step {
+            padding: var(--space-8) 0;
+            border-bottom: 1px dashed var(--color-border);
+          }
+          
+          .explainer-card .flow-diagram .step:last-child {
+            border-bottom: none;
+          }
+          
+          .explainer-card .impact-list {
+            list-style: none;
+            padding: 0;
+            margin: var(--space-16) 0;
+          }
+          
+          .explainer-card .impact-list li {
+            font-size: 20px;
+            line-height: 1.8;
+            padding: var(--space-12) 0;
+            padding-left: var(--space-32);
+            position: relative;
+          }
+          
+          .explainer-card .impact-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: bold;
+            font-size: 24px;
           }
 
           .alerts-container {
@@ -1387,14 +1499,14 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .alert-message {
-            font-size: 14px;
+            font-size: 20px;
             color: var(--color-text);
             margin: var(--space-12) 0;
-            line-height: 1.6;
+            line-height: 1.8;
           }
 
           .alert-action {
-            font-size: 13px;
+            font-size: 18px;
             font-weight: 500;
             padding: var(--space-8) var(--space-12);
             background: rgba(32, 160, 132, 0.2);
@@ -1431,9 +1543,9 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .table th {
-            padding: var(--space-12) var(--space-16);
+            padding: var(--space-16) var(--space-20);
             text-align: left;
-            font-size: 12px;
+            font-size: 18px;
             font-weight: 600;
             text-transform: uppercase;
             color: var(--color-primary);
@@ -1441,9 +1553,9 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .table td {
-            padding: var(--space-12) var(--space-16);
+            padding: var(--space-16) var(--space-20);
             border-bottom: 1px solid var(--color-border);
-            font-size: 13px;
+            font-size: 20px;
           }
 
           .table tbody tr:hover {
@@ -1469,29 +1581,56 @@ export default function LeadTimeFeaturesPage() {
 
           .charts-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-            gap: var(--space-24);
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-32);
             margin-bottom: var(--space-32);
+            width: 100%;
+            clear: both;
           }
 
           .chart-container {
             background: var(--color-surface);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-lg);
-            padding: var(--space-20);
+            padding: var(--space-24);
             position: relative;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+          }
+          
+          .chart-container:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(32, 160, 132, 0.3);
           }
 
           .chart-title {
-            font-size: 14px;
+            font-size: 22px;
             font-weight: 600;
-            margin-bottom: var(--space-16);
+            margin-bottom: var(--space-20);
             color: var(--color-text);
+            flex-shrink: 0;
           }
 
           .chart-canvas {
-            max-height: 300px;
+            width: 100% !important;
+            height: 380px !important;
             position: relative;
+            flex: 1;
+            min-height: 380px;
+            max-height: 380px;
+          }
+          
+          .chart-canvas canvas {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100%;
+            max-height: 100%;
           }
 
           .eta-grid {
@@ -1518,14 +1657,14 @@ export default function LeadTimeFeaturesPage() {
             font-weight: 600;
             color: var(--color-primary);
             margin-bottom: var(--space-12);
-            font-size: 14px;
+            font-size: 20px;
           }
 
           .eta-row {
             display: flex;
             justify-content: space-between;
             margin-bottom: var(--space-8);
-            font-size: 13px;
+            font-size: 20px;
           }
 
           .eta-label {
@@ -1544,7 +1683,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .eta-action {
-            font-size: 12px;
+            font-size: 18px;
             font-weight: 600;
             padding: var(--space-8) var(--space-12);
             background: rgba(32, 160, 132, 0.2);
@@ -1592,14 +1731,15 @@ export default function LeadTimeFeaturesPage() {
           .narrative-box h3 {
             margin: 0 0 var(--space-12) 0;
             color: var(--color-primary);
-            font-size: 15px;
+            font-size: 24px;
             font-weight: 600;
           }
 
           .narrative-box p {
             margin: 0 0 var(--space-12) 0;
             color: var(--color-text);
-            font-size: 13px;
+            font-size: 20px;
+            line-height: 1.8;
           }
 
           .narrative-box p:last-child {
@@ -1615,7 +1755,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .simulator-title {
-            font-size: 16px;
+            font-size: 24px;
             font-weight: 600;
             margin-bottom: var(--space-16);
             color: var(--color-text);
@@ -1628,7 +1768,7 @@ export default function LeadTimeFeaturesPage() {
           .slider-label {
             display: flex;
             justify-content: space-between;
-            font-size: 13px;
+            font-size: 20px;
             margin-bottom: var(--space-8);
             color: var(--color-text-secondary);
           }
@@ -1678,7 +1818,7 @@ export default function LeadTimeFeaturesPage() {
             display: flex;
             justify-content: space-between;
             margin-bottom: var(--space-8);
-            font-size: 13px;
+            font-size: 20px;
           }
 
           .result-row:last-child {
@@ -1695,7 +1835,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .prescriptive-card h3 {
-            font-size: 16px;
+            font-size: 22px;
             font-weight: 600;
             margin-bottom: var(--space-16);
             color: var(--color-text);
@@ -1725,11 +1865,11 @@ export default function LeadTimeFeaturesPage() {
             font-weight: 600;
             color: var(--color-primary);
             margin-bottom: var(--space-8);
-            font-size: 13px;
+            font-size: 18px;
           }
 
           .family-metrics {
-            font-size: 12px;
+            font-size: 18px;
             color: var(--color-text-secondary);
             line-height: 1.6;
           }
@@ -1765,7 +1905,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .action-priority {
-            font-size: 11px;
+            font-size: 16px;
             font-weight: 600;
             text-transform: uppercase;
             padding: var(--space-4) var(--space-8);
@@ -1786,7 +1926,7 @@ export default function LeadTimeFeaturesPage() {
 
           .action-text {
             flex: 1;
-            font-size: 13px;
+            font-size: 20px;
             color: var(--color-text);
             line-height: 1.5;
           }
@@ -1822,7 +1962,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .recommendation-type {
-            font-size: 11px;
+            font-size: 16px;
             font-weight: 600;
             text-transform: uppercase;
             padding: var(--space-4) var(--space-8);
@@ -1840,7 +1980,7 @@ export default function LeadTimeFeaturesPage() {
           }
 
           .recommendation-impact {
-            font-size: 11px;
+            font-size: 18px;
             color: var(--color-text-secondary);
             font-style: italic;
           }
@@ -1904,6 +2044,12 @@ export default function LeadTimeFeaturesPage() {
             line-height: 1.5;
           }
 
+          @media (max-width: 1200px) {
+            .charts-grid {
+              grid-template-columns: 1fr;
+            }
+          }
+          
           @media (max-width: 768px) {
             .charts-grid {
               grid-template-columns: 1fr;
@@ -1920,7 +2066,7 @@ export default function LeadTimeFeaturesPage() {
         <div className="leadtime-header">
           <h1>🚦 Features de Lead Time</h1>
           <p>Tempos de entrega, confiabilidade de fornecedores e previsões de ETA para otimização de estoque</p>
-      </div>
+        </div>
 
         {/* FILTERS */}
         <div className="filters">
@@ -2204,7 +2350,7 @@ export default function LeadTimeFeaturesPage() {
         {/* WHAT-IF SIMULATOR */}
         <div className="simulator-container">
           <div className="simulator-title">🎯 Simulador What-If: Impacto de Variáveis</div>
-          <p style={{ color: 'var(--color-text-secondary)', fontSize: '13px', marginBottom: 'var(--space-16)' }}>
+          <p style={{ color: 'var(--color-text-secondary)', fontSize: '20px', marginBottom: 'var(--space-16)' }}>
             Ajuste os sliders para simular cenários e visualizar impactos em estoque, SLA e capital bloqueado.
           </p>
 
@@ -2259,6 +2405,68 @@ export default function LeadTimeFeaturesPage() {
           </p>
           <p id="financeActions">
             <strong>Financeiro (Até 15/11):</strong> Carregando ações...
+          </p>
+        </div>
+
+        {/* TECHNICAL EXPLAINER CARD - MOVED TO BOTTOM */}
+        <div className="explainer-card">
+          <h3>O Que É Lead Time e Por Que Importa Estrategicamente?</h3>
+          <p>
+            <strong>Lead Time</strong> no contexto da Nova Corrente refere-se ao <strong>tempo que o fornecedor leva para entregar os insumos</strong>, 
+            calculado como a diferença entre a <strong>Data da Compra</strong> e a <strong>Data da Solicitação</strong>. 
+            Esta métrica é fundamental para calcular quando reordenar materiais e dimensionar estoques de segurança.
+          </p>
+          
+          <div className="formula">
+            <strong>Fórmula:</strong> Lead Time (dias) = Data da Compra - Data da Solicitação
+          </div>
+          
+          <h4 style={{ fontSize: '22px', color: 'var(--color-primary)', marginTop: 'var(--space-24)', marginBottom: 'var(--space-16)' }}>
+            🎯 Cálculo do Ponto de Reordenação (PP)
+          </h4>
+          <p>
+            O lead time do fornecedor é usado para calcular quando reabastecer, evitando stockout que impacta SLAs de manutenção:
+          </p>
+          <div className="formula">
+            <strong>PP = (D<sub>daily</sub> × LT) + SS</strong><br/>
+            Onde:<br/>
+            • D<sub>daily</sub> = Demanda diária média (do forecast de IA)<br/>
+            • LT = Lead time em dias (tempo de entrega do fornecedor)<br/>
+            • SS = Estoque de segurança (buffer para variabilidade)
+          </div>
+          
+          <div className="flow-diagram">
+            <div className="step"><strong>1.</strong> Equipe Nova Corrente identifica necessidade de manutenção</div>
+            <div className="step"><strong>2.</strong> Verifica estoque disponível</div>
+            <div className="step"><strong>3.</strong> Se estoque &lt; Ponto de Reordenação (PP): Gera alerta de compra</div>
+            <div className="step"><strong>4.</strong> Fornecedor recebe pedido e entrega em X dias (LEAD TIME)</div>
+            <div className="step"><strong>5.</strong> Insumos chegam no estoque</div>
+            <div className="step"><strong>6.</strong> Equipe Nova Corrente realiza manutenção nas torres</div>
+          </div>
+          
+          <h4 style={{ fontSize: '22px', color: 'var(--color-primary)', marginTop: 'var(--space-24)', marginBottom: 'var(--space-16)' }}>
+            📈 Tipos de Lead Time por Fornecedor
+          </h4>
+          <ul className="impact-list">
+            <li><strong>Armazém local:</strong> 1-2 dias de lead time</li>
+            <li><strong>Fornecedor regional:</strong> 7-10 dias</li>
+            <li><strong>Fabricantes internacionais:</strong> 21-45 dias</li>
+          </ul>
+          
+          <h4 style={{ fontSize: '22px', color: 'var(--color-primary)', marginTop: 'var(--space-24)', marginBottom: 'var(--space-16)' }}>
+            💼 Impacto no Negócio
+          </h4>
+          <ul className="impact-list">
+            <li>Se o lead time do fornecedor for <strong>alto (ex.: 30 dias)</strong>, é preciso reordenar antes para evitar stockout</li>
+            <li>Se o lead time for <strong>baixo (ex.: 2 dias)</strong>, pode-se manter menos estoque, liberando capital</li>
+            <li><strong>Variabilidade no lead time</strong> aumenta o risco de stockout e exige mais estoque de segurança</li>
+            <li>Lead time confiável permite <strong>redução de 15-25% em custos de inventário</strong> através de otimização</li>
+          </ul>
+          
+          <p style={{ marginTop: 'var(--space-24)', padding: 'var(--space-16)', background: 'rgba(32, 160, 132, 0.1)', borderRadius: 'var(--radius-base)', border: '1px solid var(--color-primary)' }}>
+            <strong>⚠️ Importante:</strong> O lead time mede o <strong>tempo de entrega do fornecedor</strong>, não o tempo de execução da manutenção. 
+            Ele é usado para calcular quando reordenar (PP), dimensionar estoque de segurança, avaliar confiabilidade de fornecedores, 
+            e reduzir risco de stockout que impacta SLAs de manutenção das torres.
           </p>
         </div>
     </div>
