@@ -173,12 +173,39 @@ export interface LeadTimeFeatures {
 }
 
 export interface SupplierLeadTime {
-  supplier_id: number;
-  supplier_name: string;
-  avg_lead_time_days: number;
-  std_lead_time_days: number;
-  material_count: number;
-  reliability: number;
+  fornecedor_id: number;
+  fornecedor_nome: string;
+  lead_time_medio: number;
+  lead_time_std: number;
+  lead_time_min: number;
+  lead_time_max: number;
+  total_pedidos: number;
+  reliability_score: number;
+  // Computed fields for frontend
+  supplier_id?: number;
+  supplier_name?: string;
+  avg_lead_time_days?: number;
+  std_lead_time_days?: number;
+  material_count?: number;
+  reliability?: number;
+}
+
+export interface MaterialLeadTime {
+  material_id: number;
+  material_name: string;
+  avg_lead_time: number;
+  min_lead_time: number;
+  max_lead_time: number;
+  supplier_count: number;
+}
+
+export interface LeadTimeRisk {
+  material_id: number;
+  material_name: string;
+  avg_lead_time: number;
+  lead_time_std: number;
+  risk_level: 'VERY_HIGH' | 'HIGH' | 'MEDIUM' | 'LOW';
+  is_high_variability: boolean;
 }
 
 export interface LeadTimeFeaturesResponse extends FeatureCategoryResponse<LeadTimeFeatures> {}

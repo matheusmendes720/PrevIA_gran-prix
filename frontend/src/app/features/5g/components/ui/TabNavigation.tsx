@@ -82,3 +82,6 @@ const TabNavigation: React.FC<TabNavigationProps> = ({
 
 export default React.memo(TabNavigation);
 
+
+
+

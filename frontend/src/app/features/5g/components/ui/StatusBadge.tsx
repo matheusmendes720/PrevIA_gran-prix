@@ -40,3 +40,6 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({ status, percentage, label }) 
 
 export default React.memo(StatusBadge);
 
+
+
+
