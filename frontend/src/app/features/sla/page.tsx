@@ -109,8 +109,12 @@ export default function SLAFeaturesPage() {
 
     const initPage = () => {
       if (typeof (window as any).Chart === 'undefined') {
+        console.warn('Chart.js not loaded yet');
         return;
       }
+
+      // Small delay to ensure DOM is ready
+      setTimeout(() => {
 
       // Allow re-initialization when data changes - charts will be destroyed and recreated
 
@@ -298,7 +302,7 @@ export default function SLAFeaturesPage() {
             },
             options: {
               responsive: true,
-              maintainAspectRatio: true,
+              maintainAspectRatio: false,
               cutout: '70%',
               plugins: {
                 legend: { 
@@ -329,7 +333,7 @@ export default function SLAFeaturesPage() {
       // Initialize Violation Forecast Chart
       try {
         const violationCanvas = document.getElementById('violationChart') as HTMLCanvasElement;
-        if (violationCanvas) {
+        if (violationCanvas && violationCanvas.parentElement) {
           // Destroy existing chart if it exists
           const existingViolationChart = (violationCanvas as any).chart;
           if (existingViolationChart) {
@@ -380,7 +384,7 @@ export default function SLAFeaturesPage() {
             },
             options: {
               responsive: true,
-              maintainAspectRatio: true,
+              maintainAspectRatio: false,
               plugins: {
                 legend: { display: true, labels: { color: 'rgba(167, 169, 169, 1)' } },
                 tooltip: {
@@ -416,7 +420,7 @@ export default function SLAFeaturesPage() {
       // Initialize Downtime Distribution Chart
       try {
         const downtimeCanvas = document.getElementById('downtimeChart') as HTMLCanvasElement;
-        if (downtimeCanvas) {
+        if (downtimeCanvas && downtimeCanvas.parentElement) {
           // Destroy existing chart if it exists
           const existingDowntimeChart = (downtimeCanvas as any).chart;
           if (existingDowntimeChart) {
@@ -463,7 +467,7 @@ export default function SLAFeaturesPage() {
             options: {
               indexAxis: undefined,
               responsive: true,
-              maintainAspectRatio: true,
+              maintainAspectRatio: false,
               plugins: {
                 legend: { display: true, labels: { color: 'rgba(167, 169, 169, 1)' } },
                 tooltip: {
@@ -499,7 +503,7 @@ export default function SLAFeaturesPage() {
       // Initialize Availability Trend Chart
       try {
         const trendCanvas = document.getElementById('trendChart') as HTMLCanvasElement;
-        if (trendCanvas) {
+        if (trendCanvas && trendCanvas.parentElement) {
           // Destroy existing chart if it exists
           const existingTrendChart = (trendCanvas as any).chart;
           if (existingTrendChart) {
@@ -546,7 +550,7 @@ export default function SLAFeaturesPage() {
             },
             options: {
               responsive: true,
-              maintainAspectRatio: true,
+              maintainAspectRatio: false,
               plugins: {
                 legend: { display: true, labels: { color: 'rgba(167, 169, 169, 1)' } },
                 tooltip: {
@@ -582,7 +586,7 @@ export default function SLAFeaturesPage() {
       // Initialize Penalty Risk Heatmap
       try {
         const heatmapCanvas = document.getElementById('heatmapChart') as HTMLCanvasElement;
-        if (heatmapCanvas) {
+        if (heatmapCanvas && heatmapCanvas.parentElement) {
           // Destroy existing chart if it exists
           const existingHeatmapChart = (heatmapCanvas as any).chart;
           if (existingHeatmapChart) {
@@ -633,7 +637,7 @@ export default function SLAFeaturesPage() {
             options: {
               indexAxis: 'y',
               responsive: true,
-              maintainAspectRatio: true,
+              maintainAspectRatio: false,
               plugins: {
                 legend: { display: false },
                 tooltip: {
@@ -665,6 +669,7 @@ export default function SLAFeaturesPage() {
       }
 
       setIsInitialized(true);
+      }, 100);
     };
 
     initPage();
@@ -970,6 +975,173 @@ export default function SLAFeaturesPage() {
             margin-bottom: var(--space-8);
           }
 
+          /* Enhanced tooltip styles for all elements */
+          .tooltip-wrapper {
+            position: relative;
+            cursor: help;
+          }
+
+          .tooltip-wrapper:hover .tooltip-content {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+          }
+
+          .tooltip-content {
+            visibility: hidden;
+            opacity: 0;
+            background: var(--color-surface-alt);
+            color: var(--color-text);
+            text-align: left;
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            position: absolute;
+            z-index: 1000;
+            bottom: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-5px);
+            width: 320px;
+            max-width: 90vw;
+            font-size: 16px;
+            border: 1px solid var(--color-primary);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+            line-height: 1.6;
+            pointer-events: none;
+          }
+
+          .tooltip-content::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -8px;
+            border-width: 8px;
+            border-style: solid;
+            border-color: var(--color-primary) transparent transparent transparent;
+          }
+
+          .tooltip-content strong {
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: var(--space-8);
+            font-size: 17px;
+          }
+
+          .tooltip-content ul {
+            margin: var(--space-8) 0;
+            padding-left: var(--space-20);
+          }
+
+          .tooltip-content li {
+            margin-bottom: var(--space-4);
+          }
+
+          /* Section title tooltips */
+          .section-title.tooltip-wrapper {
+            display: block;
+          }
+
+          /* Table cell tooltips */
+          .table td.tooltip-wrapper {
+            display: table-cell;
+          }
+
+          .table th.tooltip-wrapper {
+            display: table-cell;
+          }
+
+          /* Chart container tooltips - positioned closer */
+          .chart-container.tooltip-wrapper {
+            position: relative;
+          }
+
+          .chart-container .tooltip-content {
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-5px);
+          }
+
+          .chart-title.tooltip-wrapper {
+            display: inline-block;
+          }
+
+          /* Gauge container tooltips */
+          .gauge-container.tooltip-wrapper {
+            position: relative;
+          }
+
+          .gauge-container .tooltip-content {
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-5px);
+          }
+
+          .gauge-title.tooltip-wrapper {
+            display: inline-block;
+          }
+
+          /* Filter tooltips */
+          .filter-group label.tooltip-wrapper {
+            display: block;
+          }
+
+          /* Status badge tooltips */
+          .status-badge.tooltip-wrapper {
+            display: inline-block;
+          }
+
+          /* Penalty card tooltips - positioned above */
+          .penalty-card.tooltip-wrapper {
+            position: relative;
+          }
+
+          .penalty-card .tooltip-content {
+            width: 350px;
+            max-width: 90vw;
+            bottom: calc(100% + 12px);
+            top: auto;
+          }
+
+          .penalty-card .tooltip-content::after {
+            top: 100%;
+            border-color: var(--color-primary) transparent transparent transparent;
+          }
+
+          /* Violation card tooltips - positioned above */
+          .violation-card.tooltip-wrapper {
+            position: relative;
+          }
+
+          .violation-card .tooltip-content {
+            width: 340px;
+            max-width: 90vw;
+            bottom: calc(100% + 12px);
+            top: auto;
+          }
+
+          .violation-card .tooltip-content::after {
+            top: 100%;
+            border-color: var(--color-primary) transparent transparent transparent;
+          }
+
+          /* Action card tooltips - positioned above */
+          .action-card.tooltip-wrapper {
+            position: relative;
+          }
+
+          .action-card .tooltip-content {
+            width: 360px;
+            max-width: 90vw;
+            bottom: calc(100% + 12px);
+            top: auto;
+          }
+
+          .action-card .tooltip-content::after {
+            top: 100%;
+            border-color: var(--color-primary) transparent transparent transparent;
+          }
+
           .status-badge {
             display: inline-block;
             padding: var(--space-6) var(--space-12);
@@ -1019,6 +1191,7 @@ export default function SLAFeaturesPage() {
             padding: var(--space-24);
             margin-bottom: var(--space-32);
             text-align: center;
+            position: relative;
           }
 
           .gauge-title {
@@ -1032,6 +1205,12 @@ export default function SLAFeaturesPage() {
             max-width: 300px;
             margin: 0 auto;
             height: 300px;
+            position: relative;
+          }
+
+          .gauge-canvas canvas {
+            width: 100% !important;
+            height: 100% !important;
           }
 
           .table-container {
@@ -1079,8 +1258,8 @@ export default function SLAFeaturesPage() {
 
           .penalty-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: var(--space-16);
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-20);
             margin-bottom: var(--space-32);
           }
 
@@ -1272,7 +1451,7 @@ export default function SLAFeaturesPage() {
           .charts-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: var(--space-32);
+            gap: var(--space-24);
             margin-bottom: var(--space-32);
           }
 
@@ -1282,20 +1461,29 @@ export default function SLAFeaturesPage() {
             border-radius: var(--radius-lg);
             padding: var(--space-20);
             position: relative;
-            min-height: 450px;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
           }
 
           .chart-title {
             font-size: 18px;
             font-weight: 600;
-            margin-bottom: var(--space-20);
+            margin-bottom: var(--space-16);
             color: var(--color-text);
             flex-shrink: 0;
           }
 
           .chart-canvas {
-            height: 380px;
+            flex: 1;
+            min-height: 360px;
             position: relative;
+            width: 100%;
+          }
+
+          .chart-canvas canvas {
+            width: 100% !important;
+            height: 100% !important;
           }
 
           .narrative-box {
@@ -1367,9 +1555,21 @@ export default function SLAFeaturesPage() {
             color: var(--color-primary);
           }
 
+          /* Ensure charts are visible and properly sized */
+          .chart-container canvas {
+            display: block !important;
+            max-width: 100%;
+          }
+
           @media (max-width: 1200px) {
             .charts-grid {
               grid-template-columns: 1fr;
+            }
+            .chart-container {
+              min-height: 400px;
+            }
+            .chart-canvas {
+              min-height: 340px;
             }
           }
           
@@ -1386,6 +1586,16 @@ export default function SLAFeaturesPage() {
             .action-board {
               grid-template-columns: 1fr;
             }
+            .chart-container {
+              min-height: 350px;
+            }
+            .chart-canvas {
+              min-height: 300px;
+            }
+            .tooltip-content {
+              width: 280px;
+              max-width: 85vw;
+            }
           }
         `}</style>
 
@@ -1397,7 +1607,15 @@ export default function SLAFeaturesPage() {
         {/* FILTERS */}
         <div className="filters">
           <div className="filter-group">
-            <label>Data Inicial</label>
+            <label className="tooltip-wrapper">
+              Data Inicial
+              <div className="tooltip-content">
+                <strong>📅 Filtro de Data Inicial</strong>
+                Selecione a data inicial do período de análise. Use para focar em períodos específicos ou comparar performance entre meses.
+                <br/><br/>
+                <strong>Dica:</strong> Períodos de 30-90 dias oferecem melhor visibilidade de tendências sem ruído de curto prazo.
+              </div>
+            </label>
             <input
               type="date"
               value={startDate}
@@ -1405,7 +1623,15 @@ export default function SLAFeaturesPage() {
             />
           </div>
           <div className="filter-group">
-            <label>Data Final</label>
+            <label className="tooltip-wrapper">
+              Data Final
+              <div className="tooltip-content">
+                <strong>📅 Filtro de Data Final</strong>
+                Selecione a data final do período de análise. Combine com data inicial para criar janelas de análise customizadas.
+                <br/><br/>
+                <strong>Uso:</strong> Analise períodos de alta demanda (verão, Black Friday) ou eventos climáticos específicos.
+              </div>
+            </label>
             <input
               type="date"
               value={endDate}
@@ -1413,7 +1639,19 @@ export default function SLAFeaturesPage() {
             />
           </div>
           <div className="filter-group">
-            <label>Camada (Tier)</label>
+            <label className="tooltip-wrapper">
+              Camada (Tier)
+              <div className="tooltip-content">
+                <strong>🏢 Filtro por Camada de Cliente</strong>
+                Filtre por tier de cliente para análise segmentada:
+                <ul>
+                  <li><strong>Tier 1:</strong> Clientes premium (99%+ target). Penalidades mais altas.</li>
+                  <li><strong>Tier 2:</strong> Clientes padrão (99% target). Penalidades moderadas.</li>
+                  <li><strong>Tier 3:</strong> Clientes menores (99% target). Impacto reputacional.</li>
+                </ul>
+                <strong>Estratégia:</strong> Foque em Tier 1 para proteger receita, Tier 3 para reduzir custos operacionais.
+              </div>
+            </label>
             <select
               value={selectedTier}
               onChange={(e) => setSelectedTier(e.target.value)}
@@ -1425,7 +1663,19 @@ export default function SLAFeaturesPage() {
             </select>
           </div>
           <div className="filter-group">
-            <label>Nível de Risco</label>
+            <label className="tooltip-wrapper">
+              Nível de Risco
+              <div className="tooltip-content">
+                <strong>⚠️ Filtro por Nível de Risco</strong>
+                Filtre violações e penalidades por nível de criticidade:
+                <ul>
+                  <li><strong>Alto:</strong> Risco &gt;50%. Ação urgente necessária. Penalidades &gt;R$ 40K.</li>
+                  <li><strong>Médio:</strong> Risco 30-50%. Monitorar de perto. Penalidades R$ 20-40K.</li>
+                  <li><strong>Baixo:</strong> Risco &lt;30%. Manter vigilância. Penalidades &lt;R$ 20K.</li>
+                </ul>
+                <strong>Priorização:</strong> Sempre priorize ações de alto risco para maximizar ROI de mitigação.
+              </div>
+            </label>
             <select
               value={filterRisk}
               onChange={(e) => setFilterRisk(e.target.value)}
@@ -1512,15 +1762,42 @@ export default function SLAFeaturesPage() {
         </div>
 
         {/* GAUGE SECTION */}
-        <div className="gauge-container">
+        <div className="gauge-container tooltip-wrapper">
           <div className="gauge-title">📈 SLA Global vs. Target</div>
+          <div className="tooltip-content">
+            <strong>📊 Gauge de Disponibilidade Global</strong>
+            Visualização circular mostrando disponibilidade atual vs. meta de 99%. 
+            <br/><br/>
+            <strong>Interpretação:</strong>
+            <ul>
+              <li>Verde (≥99%): No alvo. Sem penalidades esperadas.</li>
+              <li>Laranja (98-99%): Atenção. Risco de penalidade baixo-moderado.</li>
+              <li>Vermelho (&lt;98%): Crítico. Penalidades ativas ou iminentes.</li>
+            </ul>
+            <strong>Ação:</strong> Se abaixo de 99%, revise estoque de segurança e lead times de fornecedores críticos.
+          </div>
           <div className="gauge-canvas">
             <canvas id="slaGauge"></canvas>
           </div>
         </div>
 
         {/* KEY POINT CARDS */}
-        <div className="section-title">💡 Insights Prescritivos - Por Que SLA Importa?</div>
+        <div className="section-title tooltip-wrapper">
+          💡 Insights Prescritivos - Por Que SLA Importa?
+          <div className="tooltip-content">
+            <strong>💡 Seção de Insights Prescritivos</strong>
+            Esta seção explica conceitos fundamentais de SLA e seu impacto financeiro direto no negócio.
+            <br/><br/>
+            <strong>Conteúdo:</strong>
+            <ul>
+              <li>Definição de SLA e penalidades contratuais</li>
+              <li>Fórmulas de cálculo de disponibilidade e penalidades</li>
+              <li>Trade-offs entre estoque e risco de violação</li>
+              <li>Impacto financeiro e estratégico</li>
+            </ul>
+            <strong>Uso:</strong> Use esta seção para educar stakeholders e justificar investimentos em prevenção.
+          </div>
+        </div>
         
         <div className="key-point-card">
           <h4>🎯 SLA e Impacto Financeiro Direto</h4>
@@ -1559,40 +1836,151 @@ export default function SLAFeaturesPage() {
         </div>
 
         {/* TIER METRICS TABLE */}
-        <div className="section-title">📋 Métricas por Camada (Tier) - Análise Detalhada</div>
+        <div className="section-title tooltip-wrapper">
+          📋 Métricas por Camada (Tier) - Análise Detalhada
+          <div className="tooltip-content">
+            <strong>📋 Tabela de Métricas por Tier</strong>
+            Visão comparativa de disponibilidade, downtime e penalidades por camada de cliente.
+            <br/><br/>
+            <strong>Métricas:</strong>
+            <ul>
+              <li><strong>Disponibilidade:</strong> % de uptime vs. meta contratual</li>
+              <li><strong>Downtime:</strong> Horas offline no período</li>
+              <li><strong>Penalidade em Risco:</strong> Valor estimado de multas se violações ocorrerem</li>
+            </ul>
+            <strong>Estratégia:</strong> Foque ações de mitigação em tiers com maior exposição financeira.
+          </div>
+        </div>
         <div className="table-container">
           <table className="table">
             <thead>
               <tr>
-                <th>Camada</th>
-                <th>Disponibilidade</th>
-                <th>Meta</th>
-                <th>Downtime (h)</th>
-                <th>Penalidade em Risco</th>
-                <th>Status</th>
+                <th className="tooltip-wrapper">
+                  Camada
+                  <div className="tooltip-content">
+                    <strong>🏢 Camada (Tier)</strong>
+                    Nível de cliente baseado em valor de contrato e criticidade. Tier 1 = premium, Tier 3 = padrão.
+                  </div>
+                </th>
+                <th className="tooltip-wrapper">
+                  Disponibilidade
+                  <div className="tooltip-content">
+                    <strong>📊 Disponibilidade Atual</strong>
+                    Percentual de tempo que torres permanecem operacionais. Calculado como (Uptime / Tempo Total) × 100.
+                  </div>
+                </th>
+                <th className="tooltip-wrapper">
+                  Meta
+                  <div className="tooltip-content">
+                    <strong>🎯 Meta Contratual</strong>
+                    Meta de disponibilidade definida no contrato SLA. Geralmente 99% para todos os tiers.
+                  </div>
+                </th>
+                <th className="tooltip-wrapper">
+                  Downtime (h)
+                  <div className="tooltip-content">
+                    <strong>⏱️ Horas de Downtime</strong>
+                    Total de horas que torres ficaram offline no período. Cada hora = R$ 500-1K em penalidades.
+                  </div>
+                </th>
+                <th className="tooltip-wrapper">
+                  Penalidade em Risco
+                  <div className="tooltip-content">
+                    <strong>💰 Penalidade Estimada</strong>
+                    Valor financeiro de multas se violações ocorrerem. Cálculo: (Target% - Atual%) × Taxa × Horas.
+                  </div>
+                </th>
+                <th className="tooltip-wrapper">
+                  Status
+                  <div className="tooltip-content">
+                    <strong>✅ Status de Risco</strong>
+                    Indicador visual: ✅ Seguro (≥99%), ⚠️ Alerta (98-99%), 🔴 Crítico (&lt;98%).
+                  </div>
+                </th>
               </tr>
             </thead>
             <tbody>
               {tierMetrics.map((tier) => {
                 const status = tier.availability >= tier.target ? 'good' : tier.availability >= 98 ? 'warning' : 'critical';
+                const gap = tier.target - tier.availability;
+                const estimatedPenalty = gap > 0 ? (gap / 100) * 750 * tier.downtime : 0;
                 return (
                   <tr key={tier.tier}>
-                    <td className="tier-name">{tier.tier}</td>
-                    <td>{tier.availability}%</td>
-                    <td>{tier.target}%</td>
-                    <td>{tier.downtime}h</td>
-                    <td style={{ 
+                    <td className="tier-name tooltip-wrapper">
+                      {tier.tier}
+                      <div className="tooltip-content">
+                        <strong>{tier.tier} - Detalhes</strong>
+                        {tier.tier === 'Tier 1' && 'Clientes premium com contratos de alto valor. Penalidades podem chegar a 10% do contrato anual.'}
+                        {tier.tier === 'Tier 2' && 'Clientes padrão com contratos de valor médio. Penalidades típicas de 5-7% do contrato.'}
+                        {tier.tier === 'Tier 3' && 'Clientes menores, mas violações ainda impactam reputação e renovação contratual.'}
+                      </div>
+                    </td>
+                    <td className="tooltip-wrapper">
+                      {tier.availability}%
+                      <div className="tooltip-content">
+                        <strong>Disponibilidade: {tier.availability}%</strong>
+                        Gap para meta: {gap.toFixed(1)}%. 
+                        {gap > 0 && ` Isso representa ${(gap / 100 * 720).toFixed(1)} horas de downtime permitidas vs. ${tier.downtime}h reais.`}
+                        {gap <= 0 && ' Acima da meta! Sem risco de penalidade por disponibilidade.'}
+                      </div>
+                    </td>
+                    <td className="tooltip-wrapper">
+                      {tier.target}%
+                      <div className="tooltip-content">
+                        <strong>Meta: {tier.target}%</strong>
+                        Meta contratual de disponibilidade. Manter acima desta meta evita penalidades financeiras.
+                      </div>
+                    </td>
+                    <td className="tooltip-wrapper">
+                      {tier.downtime}h
+                      <div className="tooltip-content">
+                        <strong>Downtime: {tier.downtime} horas</strong>
+                        {tier.downtime > 5.6 && ` Acima do limite ideal (5.6h para 99%). `}
+                        Impacto financeiro estimado: R$ {Math.round(tier.downtime * 750).toLocaleString('pt-BR')}.
+                      </div>
+                    </td>
+                    <td className="tooltip-wrapper" style={{ 
                       color: tier.penaltyRisk > 50000 ? 'var(--color-red-400)' : 
                              tier.penaltyRisk > 20000 ? 'var(--color-orange-400)' : 
                              'var(--color-green-500)', 
                       fontWeight: 600 
                     }}>
                       R$ {tier.penaltyRisk.toLocaleString('pt-BR')}
+                      <div className="tooltip-content">
+                        <strong>Penalidade em Risco: R$ {tier.penaltyRisk.toLocaleString('pt-BR')}</strong>
+                        {tier.penaltyRisk > 0 
+                          ? `Valor estimado de multas se violações ocorrerem. Baseado em gap de disponibilidade e horas de downtime. Ações preventivas podem reduzir este valor em 60-80%.`
+                          : 'Sem risco de penalidade. Disponibilidade acima da meta.'}
+                      </div>
                     </td>
                     <td>
-                      {status === 'good' && <span className="status-badge status-good">✅ Seguro</span>}
-                      {status === 'warning' && <span className="status-badge status-warning">⚠️ Alerta</span>}
-                      {status === 'critical' && <span className="status-badge status-critical">🔴 Crítico</span>}
+                      {status === 'good' && (
+                        <span className="status-badge status-good tooltip-wrapper">
+                          ✅ Seguro
+                          <div className="tooltip-content">
+                            <strong>✅ Status: Seguro</strong>
+                            Disponibilidade acima ou igual à meta. Sem risco imediato de penalidades. Continue monitorando.
+                          </div>
+                        </span>
+                      )}
+                      {status === 'warning' && (
+                        <span className="status-badge status-warning tooltip-wrapper">
+                          ⚠️ Alerta
+                          <div className="tooltip-content">
+                            <strong>⚠️ Status: Alerta</strong>
+                            Disponibilidade próxima da meta. Risco moderado de violação. Revise estoque e lead times.
+                          </div>
+                        </span>
+                      )}
+                      {status === 'critical' && (
+                        <span className="status-badge status-critical tooltip-wrapper">
+                          🔴 Crítico
+                          <div className="tooltip-content">
+                            <strong>🔴 Status: Crítico</strong>
+                            Disponibilidade abaixo da meta. Ação urgente necessária! Aumente estoque de segurança e ative fornecedores backup.
+                          </div>
+                        </span>
+                      )}
                     </td>
                   </tr>
                 );
@@ -1602,9 +1990,24 @@ export default function SLAFeaturesPage() {
         </div>
 
         {/* PENALTY EXPOSURE */}
-        <div className="section-title">💰 Exposição de Penalidades - Top Clientes/Materiais</div>
+        <div className="section-title tooltip-wrapper">
+          💰 Exposição de Penalidades - Top Clientes/Materiais
+          <div className="tooltip-content">
+            <strong>💰 Cards de Exposição de Penalidades</strong>
+            Materiais e clientes com maior risco financeiro de violação de SLA.
+            <br/><br/>
+            <strong>Informações:</strong>
+            <ul>
+              <li>Penalidade potencial estimada</li>
+              <li>Número de violações previstas</li>
+              <li>Motivo raiz do risco</li>
+              <li>Ações recomendadas com ROI</li>
+            </ul>
+            <strong>Priorização:</strong> Execute ações preventivas nos top 3 para maximizar impacto financeiro.
+          </div>
+        </div>
         <div className="penalty-grid">
-          <div className="penalty-card">
+          <div className="penalty-card tooltip-wrapper">
             <div className="penalty-client">American Tower (Claro)</div>
             <div className="penalty-row">
               <span className="penalty-label">Penalidade Potencial:</span>
@@ -1618,9 +2021,24 @@ export default function SLAFeaturesPage() {
               <strong>Motivo:</strong> Falta de conectores RF. Tempestade Nordeste +12d lead time. 
               <strong> Ação:</strong> Aumentar buffer stock 30% reduz risco para 18%.
             </div>
+            <div className="tooltip-content">
+              <strong>💰 American Tower (Claro) - Detalhes</strong>
+              <br/><br/>
+              <strong>Penalidade Potencial: R$ 50K</strong>
+              Valor estimado de multas se violações ocorrerem. Baseado em gap de disponibilidade projetado e taxa contratual.
+              <br/><br/>
+              <strong>Violações Previstas: 2 nos próximos 30 dias</strong>
+              Probabilidade alta (62%) de violação devido a:
+              <ul>
+                <li>Falta de conectores RF (estoque crítico)</li>
+                <li>Tempestades na região Nordeste (+12 dias lead time)</li>
+                <li>Lead time estendido de fornecedor principal</li>
+              </ul>
+              <strong>ROI da Ação:</strong> Investir R$ 125K em buffer stock reduz risco de 62% → 18% (redução de 71%). Evita R$ 400K em penalidades = ROI 3.2x.
+            </div>
           </div>
 
-          <div className="penalty-card">
+          <div className="penalty-card tooltip-wrapper">
             <div className="penalty-client">SBA Communications (Vivo)</div>
             <div className="penalty-row">
               <span className="penalty-label">Penalidade Potencial:</span>
@@ -1634,9 +2052,29 @@ export default function SLAFeaturesPage() {
               <strong>Motivo:</strong> Atraso kit refrigeração. Fornecedor D com variância 35%. 
               <strong> Ação:</strong> Diversificar fornecedores ou negociar SLA mais rígido.
             </div>
+            <div className="tooltip-content">
+              <strong>💰 SBA Communications (Vivo) - Detalhes</strong>
+              <br/><br/>
+              <strong>Penalidade Potencial: R$ 35K</strong>
+              Risco moderado-alto. Impacto em receita recorrente se violação ocorrer.
+              <br/><br/>
+              <strong>Violações Previstas: 1 nos próximos 30 dias</strong>
+              Probabilidade média (48%) devido a:
+              <ul>
+                <li>Atraso em kit de refrigeração</li>
+                <li>Fornecedor D com alta variabilidade (35% desvio padrão)</li>
+                <li>Backlog de 6 POs pendentes</li>
+              </ul>
+              <strong>Ações Recomendadas:</strong>
+              <ul>
+                <li>Diversificar fornecedores (reduz dependência única)</li>
+                <li>Renegociar SLA com Fornecedor D (penalidades por variância)</li>
+                <li>Auditar processo de Fornecedor D (identificar raiz causa)</li>
+              </ul>
+            </div>
           </div>
 
-          <div className="penalty-card">
+          <div className="penalty-card tooltip-wrapper">
             <div className="penalty-client">TIM Infrastructure</div>
             <div className="penalty-row">
               <span className="penalty-label">Penalidade Potencial:</span>
@@ -1650,14 +2088,49 @@ export default function SLAFeaturesPage() {
               <strong>Motivo:</strong> PPE (cabos de fibra). Upgrade 5G antecipa consumo em 40%. 
               <strong> Ação:</strong> Ajustar forecast para incluir expansão 5G.
             </div>
+            <div className="tooltip-content">
+              <strong>💰 TIM Infrastructure - Detalhes</strong>
+              <br/><br/>
+              <strong>Penalidade Potencial: R$ 40K</strong>
+              Risco moderado. Impacto em relacionamento comercial se violação ocorrer.
+              <br/><br/>
+              <strong>Violações Previstas: 1 nos próximos 30 dias</strong>
+              Probabilidade média-baixa (28%) devido a:
+              <ul>
+                <li>PPE (cabos de fibra óptica) em estoque crítico</li>
+                <li>Upgrade 5G em Salvador antecipa consumo em 40%</li>
+                <li>Forecast não capturou expansão 5G planejada</li>
+              </ul>
+              <strong>Ações Recomendadas:</strong>
+              <ul>
+                <li>Ajustar forecast para incluir expansão 5G (modelo de demanda)</li>
+                <li>Aumentar estoque de segurança para materiais 5G</li>
+                <li>Monitorar rollout 5G em outras cidades (preparar estoque)</li>
+              </ul>
+            </div>
           </div>
         </div>
 
         {/* VIOLATION FORECAST */}
-        <div className="section-title">⚡ Previsão de Violações - Próximos 30 Dias</div>
+        <div className="section-title tooltip-wrapper">
+          ⚡ Previsão de Violações - Próximos 30 Dias
+          <div className="tooltip-content">
+            <strong>⚡ Previsão de Violações</strong>
+            Materiais com maior probabilidade de violação de SLA nos próximos 30 dias, baseado em modelos preditivos.
+            <br/><br/>
+            <strong>Componentes da Previsão:</strong>
+            <ul>
+              <li>Forecast de demanda (tendência + sazonalidade)</li>
+              <li>Lead time de fornecedores (média + variabilidade)</li>
+              <li>Estoque atual vs. ponto de reordem</li>
+              <li>Fatores externos (clima, eventos, etc.)</li>
+            </ul>
+            <strong>Ação:</strong> Revise estoque de segurança e ative fornecedores backup para itens de alto risco.
+          </div>
+        </div>
         
         {violations.map((violation, idx) => (
-          <div key={idx} className={`violation-card ${violation.level}`}>
+          <div key={idx} className={`violation-card ${violation.level} tooltip-wrapper`}>
             <div className="violation-header">
               <span className="violation-material">
                 {violation.level === 'high' && '🔌 '}
@@ -1686,21 +2159,93 @@ export default function SLAFeaturesPage() {
                 {violation.level === 'low' && ' Monitorar estoque'}
               </span>
             </div>
+            <div className="tooltip-content">
+              <strong>⚡ {violation.material} - Análise Detalhada</strong>
+              <br/><br/>
+              <strong>Probabilidade de Violação: {violation.risk}%</strong>
+              {violation.level === 'high' && ' Risco CRÍTICO. Ação urgente necessária!'}
+              {violation.level === 'medium' && ' Risco MODERADO. Monitorar de perto.'}
+              {violation.level === 'low' && ' Risco BAIXO. Manter vigilância.'}
+              <br/><br/>
+              <strong>Driver Principal:</strong> {violation.driver}
+              <br/><br/>
+              <strong>ETA Violação:</strong> {new Date(violation.eta).toLocaleDateString('pt-BR')}
+              <br/><br/>
+              <strong>Impacto Estimado:</strong>
+              <ul>
+                <li>Penalidade: R$ {Math.round(violation.penalty / 1000)}K</li>
+                <li>Torres afetadas: {violation.level === 'high' ? '2-3' : violation.level === 'medium' ? '1-2' : '0-1'}</li>
+                <li>Dias até violação: {Math.ceil((new Date(violation.eta).getTime() - Date.now()) / (1000 * 60 * 60 * 24))}</li>
+              </ul>
+              <strong>Ações Urgentes:</strong>
+              {violation.level === 'high' && (
+                <ul>
+                  <li>PO emergencial imediato (hoje)</li>
+                  <li>Aumentar buffer stock em 30-50%</li>
+                  <li>Ativar fornecedor backup</li>
+                  <li>Notificar cliente proativamente</li>
+                </ul>
+              )}
+              {violation.level === 'medium' && (
+                <ul>
+                  <li>Revisar estoque de segurança</li>
+                  <li>Diversificar fornecedores</li>
+                  <li>Monitorar lead times</li>
+                </ul>
+              )}
+              {violation.level === 'low' && (
+                <ul>
+                  <li>Monitorar estoque semanalmente</li>
+                  <li>Manter forecast atualizado</li>
+                </ul>
+              )}
+            </div>
           </div>
         ))}
 
         {/* ACTION BOARD */}
-        <div className="section-title">✅ Quadro de Ações - Mitigation Plan</div>
+        <div className="section-title tooltip-wrapper">
+          ✅ Quadro de Ações - Mitigation Plan
+          <div className="tooltip-content">
+            <strong>✅ Quadro de Ações (Kanban)</strong>
+            Sistema de gestão de ações preventivas organizado por status: A Fazer, Em Andamento, Concluído.
+            <br/><br/>
+            <strong>Estrutura:</strong>
+            <ul>
+              <li><strong>A Fazer:</strong> Ações prioritárias não iniciadas</li>
+              <li><strong>Em Andamento:</strong> Ações em execução com progresso</li>
+              <li><strong>Concluído:</strong> Ações finalizadas e resultados</li>
+            </ul>
+            <strong>Métricas:</strong> Cada ação inclui responsável, prazo, impacto esperado e ROI estimado.
+          </div>
+        </div>
         <div className="action-board">
           {/* TO DO */}
           <div className="action-column">
             <div className="action-column-title">📥 A Fazer (7)</div>
 
-            <div className="action-card">
+            <div className="action-card tooltip-wrapper">
               <div className="action-title">Aumentar Buffer Stock 30%</div>
               <span className="action-owner">Procurement</span>
               <div className="action-impact">Reduz risco de violação de 62% → 18%. Investimento: R$ 125K. ROI: 3.2x (evita R$ 400K em penalidades).</div>
               <div className="action-deadline">⏰ Até 12/11/2025</div>
+              <div className="tooltip-content">
+                <strong>✅ Ação: Aumentar Buffer Stock 30%</strong>
+                <br/><br/>
+                <strong>Impacto:</strong> Reduz risco de violação de 62% → 18% (redução de 71%).
+                <br/><br/>
+                <strong>Investimento:</strong> R$ 125K em estoque adicional.
+                <br/><br/>
+                <strong>ROI:</strong> 3.2x (evita R$ 400K em penalidades estimadas).
+                <br/><br/>
+                <strong>Materiais Afetados:</strong> Conectores RF, Kit Refrigeração, Cabos de Fibra.
+                <br/><br/>
+                <strong>Prazo:</strong> Até 12/11/2025 (7 dias).
+                <br/><br/>
+                <strong>Dependências:</strong> Aprovação financeira, disponibilidade de fornecedores.
+                <br/><br/>
+                <strong>Métricas de Sucesso:</strong> Risco de violação &lt;20%, estoque acima de ponto de reordem.
+              </div>
             </div>
 
             <div className="action-card">
@@ -1717,11 +2262,28 @@ export default function SLAFeaturesPage() {
               <div className="action-deadline">⏰ Até 15/11/2025</div>
             </div>
 
-            <div className="action-card">
+            <div className="action-card tooltip-wrapper">
               <div className="action-title">PO Emergencial - Conectores</div>
               <span className="action-owner">Procurement</span>
               <div className="action-impact">500 un. antecipação | R$ 125K. Evita violação de 62% → 8% (redução de 87%).</div>
               <div className="action-deadline">⏰ Hoje (05/12)</div>
+              <div className="tooltip-content">
+                <strong>🚨 Ação Urgente: PO Emergencial - Conectores</strong>
+                <br/><br/>
+                <strong>Prioridade:</strong> CRÍTICA - Executar HOJE.
+                <br/><br/>
+                <strong>Quantidade:</strong> 500 unidades de conectores RF.
+                <br/><br/>
+                <strong>Investimento:</strong> R$ 125K.
+                <br/><br/>
+                <strong>Impacto:</strong> Evita violação de 62% → 8% (redução de 87%).
+                <br/><br/>
+                <strong>Justificativa:</strong> Tempestade Nordeste +12 dias lead time. Estoque crítico.
+                <br/><br/>
+                <strong>Riscos de Não Executar:</strong> Violação SLA garantida, penalidade de R$ 50K, 2-3 torres offline.
+                <br/><br/>
+                <strong>Fornecedor:</strong> Ativar fornecedor backup se principal não atender prazo.
+              </div>
             </div>
 
             <div className="action-card">
@@ -1750,11 +2312,28 @@ export default function SLAFeaturesPage() {
           <div className="action-column">
             <div className="action-column-title">🔄 Em Andamento (3)</div>
 
-            <div className="action-card">
+            <div className="action-card tooltip-wrapper">
               <div className="action-title">Renegociar SLA com Fornecedor D</div>
               <span className="action-owner">Procurement</span>
               <div className="action-impact">Penalidades por variância | Incentivos. Reduz variabilidade de lead time em 20%.</div>
               <div className="action-deadline">⏰ 50% concluído</div>
+              <div className="tooltip-content">
+                <strong>🔄 Ação em Andamento: Renegociar SLA com Fornecedor D</strong>
+                <br/><br/>
+                <strong>Progresso:</strong> 50% concluído.
+                <br/><br/>
+                <strong>Objetivo:</strong> Estabelecer penalidades por variância alta e incentivos por performance.
+                <br/><br/>
+                <strong>Impacto Esperado:</strong> Reduz variabilidade de lead time em 20% (de 35% para 28%).
+                <br/><br/>
+                <strong>Benefícios:</strong>
+                <ul>
+                  <li>Reduz necessidade de estoque de segurança</li>
+                  <li>Melhora previsibilidade de supply chain</li>
+                  <li>Reduz risco de violação de SLA</li>
+                </ul>
+                <strong>Próximos Passos:</strong> Finalizar termos contratuais, aprovação jurídica, assinatura.
+              </div>
             </div>
 
             <div className="action-card">
@@ -1783,11 +2362,30 @@ export default function SLAFeaturesPage() {
               <div className="action-deadline">✓ Completado 01/12</div>
             </div>
 
-            <div className="action-card">
+            <div className="action-card tooltip-wrapper">
               <div className="action-title">Dashboard SLA MVP</div>
               <span className="action-owner">Operations</span>
               <div className="action-impact">Real-time visibility | Alertas 24/7. Reduz tempo de resposta a violações em 60%.</div>
               <div className="action-deadline">✓ Completado 03/12</div>
+              <div className="tooltip-content">
+                <strong>✅ Ação Concluída: Dashboard SLA MVP</strong>
+                <br/><br/>
+                <strong>Status:</strong> Completado em 03/12/2025.
+                <br/><br/>
+                <strong>Resultados:</strong>
+                <ul>
+                  <li>Visibilidade em tempo real de métricas de SLA</li>
+                  <li>Sistema de alertas 24/7</li>
+                  <li>Redução de tempo de resposta a violações de 4h → 1.6h (60%)</li>
+                </ul>
+                <strong>Benefícios Alcançados:</strong>
+                <ul>
+                  <li>Detecção proativa de riscos</li>
+                  <li>Melhor coordenação entre equipes</li>
+                  <li>Decisões mais rápidas e informadas</li>
+                </ul>
+                <strong>Próximos Passos:</strong> Expandir funcionalidades, adicionar mais métricas preditivas.
+              </div>
             </div>
 
             <div className="action-card">
@@ -1807,17 +2405,57 @@ export default function SLAFeaturesPage() {
         </div>
 
         {/* CHARTS */}
-        <div className="section-title">📊 Gráficos de Análise</div>
+        <div className="section-title tooltip-wrapper">
+          📊 Gráficos de Análise
+          <div className="tooltip-content">
+            <strong>📊 Visualizações de Análise</strong>
+            Gráficos interativos para análise temporal e distribuição de métricas de SLA.
+            <br/><br/>
+            <strong>Gráficos Disponíveis:</strong>
+            <ul>
+              <li><strong>Previsão de Violação:</strong> Tendência de probabilidade ao longo do tempo</li>
+              <li><strong>Distribuição de Downtime:</strong> Causas raiz por categoria</li>
+              <li><strong>Tendência de Disponibilidade:</strong> Evolução histórica vs. target</li>
+              <li><strong>Heatmap de Penalidades:</strong> Top materiais por risco financeiro</li>
+            </ul>
+            <strong>Uso:</strong> Passe o mouse sobre pontos/barras para detalhes. Use para identificar padrões e tendências.
+          </div>
+        </div>
         <div className="charts-grid">
-          <div className="chart-container">
+          <div className="chart-container tooltip-wrapper">
             <div className="chart-title">Previsão de Violação - 30 Dias</div>
+            <div className="tooltip-content">
+              <strong>📈 Gráfico: Previsão de Violação</strong>
+              Linha temporal mostrando probabilidade de violação de SLA ao longo dos próximos 30 dias para os top 3 materiais de risco.
+              <br/><br/>
+              <strong>Interpretação:</strong>
+              <ul>
+                <li>Linhas vermelhas: Risco alto (≥50%)</li>
+                <li>Linhas laranjas: Risco médio (30-50%)</li>
+                <li>Linhas azuis: Risco baixo (&lt;30%)</li>
+              </ul>
+              <strong>Uso:</strong> Identifique picos de risco e planeje ações preventivas antes que probabilidade aumente.
+            </div>
             <div className="chart-canvas">
               <canvas id="violationChart"></canvas>
             </div>
           </div>
 
-          <div className="chart-container">
+          <div className="chart-container tooltip-wrapper">
             <div className="chart-title">Distribuição de Downtime - Últimos 6 Meses</div>
+            <div className="tooltip-content">
+              <strong>📊 Gráfico: Distribuição de Downtime</strong>
+              Gráfico de barras empilhadas mostrando causas raiz de downtime por mês nos últimos 6 meses.
+              <br/><br/>
+              <strong>Categorias:</strong>
+              <ul>
+                <li><strong>Stockout:</strong> Falta de estoque (vermelho)</li>
+                <li><strong>Lead Time:</strong> Atrasos de fornecedores (laranja)</li>
+                <li><strong>Clima:</strong> Eventos climáticos (azul)</li>
+                <li><strong>Manutenção:</strong> Manutenção programada (verde)</li>
+              </ul>
+              <strong>Insight:</strong> Identifique padrões sazonais e foque ações na causa raiz dominante.
+            </div>
             <div className="chart-canvas">
               <canvas id="downtimeChart"></canvas>
             </div>
@@ -1826,15 +2464,40 @@ export default function SLAFeaturesPage() {
 
         {/* AVAILABILITY TREND */}
         <div className="charts-grid">
-          <div className="chart-container">
+          <div className="chart-container tooltip-wrapper">
             <div className="chart-title">Tendência de Disponibilidade - 12 Meses</div>
+            <div className="tooltip-content">
+              <strong>📈 Gráfico: Tendência de Disponibilidade</strong>
+              Evolução histórica de disponibilidade ao longo de 12 meses com linhas de referência para target (99%) e zona de risco (97.8%).
+              <br/><br/>
+              <strong>Linhas de Referência:</strong>
+              <ul>
+                <li><strong>Verde tracejada:</strong> Target de 99% (meta contratual)</li>
+                <li><strong>Vermelha tracejada:</strong> Zona de risco crítico (97.8%)</li>
+                <li><strong>Azul sólida:</strong> Disponibilidade real mensal</li>
+              </ul>
+              <strong>Análise:</strong> Identifique tendências de melhoria ou degradação. Valores consistentemente acima de 99% indicam operação saudável.
+            </div>
             <div className="chart-canvas">
               <canvas id="trendChart"></canvas>
             </div>
           </div>
 
-          <div className="chart-container">
+          <div className="chart-container tooltip-wrapper">
             <div className="chart-title">Risco de Penalidade Heatmap - Top 10 Materiais</div>
+            <div className="tooltip-content">
+              <strong>🔥 Gráfico: Heatmap de Risco de Penalidade</strong>
+              Gráfico de barras horizontais mostrando os top 10 materiais por risco financeiro de penalidade (em R$K).
+              <br/><br/>
+              <strong>Cores:</strong>
+              <ul>
+                <li><strong>Vermelho escuro:</strong> Risco muito alto (&gt;70% do máximo)</li>
+                <li><strong>Vermelho claro:</strong> Risco alto (50-70%)</li>
+                <li><strong>Laranja:</strong> Risco médio (20-50%)</li>
+                <li><strong>Azul:</strong> Risco baixo (&lt;20%)</li>
+              </ul>
+              <strong>Priorização:</strong> Foque ações de mitigação nos materiais com maior risco financeiro (top 3-5).
+            </div>
             <div className="chart-canvas">
               <canvas id="heatmapChart"></canvas>
             </div>
