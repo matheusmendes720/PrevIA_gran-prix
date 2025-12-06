@@ -1,0 +1,54 @@
+{
+  "total_towers": 18000,
+  "towers_by_region": {
+    "Southeast": 9420,
+    "South": 4567,
+    "Northeast": 2491,
+    "Central-West": 1522
+  },
+  "towers_by_state": {
+    "SP": 5544,
+    "MG": 2768,
+    "RJ": 1523,
+    "PR": 1246,
+    "RS": 1176,
+    "SC": 1107,
+    "BA": 1038,
+    "PE": 761,
+    "CE": 692,
+    "ES": 623,
+    "DF": 623,
+    "MS": 484,
+    "GO": 415
+  },
+  "towers_by_zone": {
+    "São Paulo Metro": 3123,
+    "Minas Gerais Centro": 1938,
+    "Rio de Janeiro": 1523,
+    "Paraná": 1246,
+    "Rio Grande do Sul": 1176,
+    "Santa Catarina": 1107,
+    "Bahia": 1038,
+    "São Paulo Sudoeste": 1038,
+    "São Paulo Interior": 830,
+    "Minas Gerais Sul": 830,
+    "Pernambuco": 761,
+    "Ceará": 692,
+    "Espírito Santo": 623,
+    "Brasília DF": 623,
+    "Santos Litoral": 553,
+    "Mato Grosso do Sul": 484,
+    "Goiás": 415
+  },
+  "towers_by_status": {
+    "maintenance": 12672,
+    "active": 4469,
+    "inactive": 859
+  },
+  "towers_by_priority": {
+    "High": 7863,
+    "Medium": 5955,
+    "Low": 4182
+  },
+  "extraction_date": "2025-12-06T00:42:11.356682"
+}

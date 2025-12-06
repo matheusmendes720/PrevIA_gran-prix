@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  tower-report-generator:
+    build: .
+    container_name: novacorrente-towers
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./.env:/app/.env
+    environment:
+      - ENV=production
+      - LOG_LEVEL=INFO
+    working_dir: /app
+    command: python main.py
+    # Uncomment for specific configuration
+    # environment:
+    #   - STATES=SP RJ BA
+    #   - OUTPUT_FORMAT=csv,geojson,pdf
+
+  # Optional: Add a simple web server to visualize results
+  # web-server:
+  #   image: nginx:alpine
+  #   ports:
+  #     - "8080:80"
+  #   volumes:
+  #     - ./data/outputs:/usr/share/nginx/html
+  #   depends_on:
+  #     - tower-report-generator

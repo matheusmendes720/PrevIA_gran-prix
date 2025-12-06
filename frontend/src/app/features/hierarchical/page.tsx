@@ -142,9 +142,9 @@ export default function HierarchicalFeaturesPage() {
     fetchData();
   }, []);
 
-  // Effect to initialize when Chart.js is loaded
-  useEffect(() => {
-    if (!isChartLoaded || !containerRef.current || initRef.current) return;
+      // Effect to initialize when Chart.js is loaded
+      useEffect(() => {
+        if (!isChartLoaded || !containerRef.current || initRef.current) return;
 
     const initPage = () => {
       if (typeof (window as any).Chart === 'undefined') {
@@ -898,6 +898,42 @@ export default function HierarchicalFeaturesPage() {
     };
   }, []);
 
+  // Effect to ensure only one tooltip shows at a time
+  useEffect(() => {
+    const handleMouseOver = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const tooltipWrapper = target.closest('.tooltip-wrapper');
+      
+      if (tooltipWrapper) {
+        // Hide all tooltips first
+        document.querySelectorAll('.tooltip-content').forEach((tooltip) => {
+          const tooltipEl = tooltip as HTMLElement;
+          tooltipEl.style.visibility = 'hidden';
+          tooltipEl.style.opacity = '0';
+        });
+        
+        // Show only the tooltip for the hovered wrapper
+        const tooltipContent = tooltipWrapper.querySelector('.tooltip-content') as HTMLElement;
+        if (tooltipContent) {
+          tooltipContent.style.visibility = 'visible';
+          tooltipContent.style.opacity = '1';
+        }
+      } else {
+        // Hide all tooltips if not hovering over a tooltip wrapper
+        document.querySelectorAll('.tooltip-content').forEach((tooltip) => {
+          const tooltipEl = tooltip as HTMLElement;
+          tooltipEl.style.visibility = 'hidden';
+          tooltipEl.style.opacity = '0';
+        });
+      }
+    };
+
+    document.addEventListener('mouseover', handleMouseOver);
+    return () => {
+      document.removeEventListener('mouseover', handleMouseOver);
+    };
+  }, []);
+
   const currentInsight = insights[currentInsightIdx] || insights[0];
   const levelLabels = {
     family: 'Família',
@@ -1091,27 +1127,43 @@ export default function HierarchicalFeaturesPage() {
             display: inline-block;
           }
 
+          /* Hide all tooltips by default, only show on direct hover */
           .tooltip-content {
             visibility: hidden;
             opacity: 0;
-            background: var(--color-charcoal-700);
+            background: rgba(31, 33, 33, 0.98);
+            backdrop-filter: blur(8px);
             color: var(--color-text);
             text-align: left;
             border-radius: var(--radius-base);
-            padding: var(--space-16);
+            padding: var(--space-20);
             position: absolute;
-            z-index: 1000;
+            z-index: 10000;
             bottom: calc(100% + 12px);
             left: 50%;
-            transform: translateX(-50%);
-            width: 320px;
+            transform: translateX(-50%) translateY(-5px);
+            width: 360px;
             max-width: 90vw;
             font-size: 16px;
-            line-height: 1.6;
-            border: 1px solid var(--color-primary);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+            line-height: 1.7;
+            border: 2px solid var(--color-primary);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(50, 184, 198, 0.2);
+            transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
             pointer-events: none;
+          }
+
+          .tooltip-content strong {
+            color: var(--color-primary);
+            font-weight: 600;
+          }
+
+          .tooltip-content ul {
+            margin: var(--space-8) 0;
+            padding-left: var(--space-20);
+          }
+
+          .tooltip-content li {
+            margin: var(--space-4) 0;
           }
 
           .tooltip-content::after {
@@ -1122,16 +1174,183 @@ export default function HierarchicalFeaturesPage() {
             transform: translateX(-50%);
             border: 6px solid;
             border-color: var(--color-primary) transparent transparent transparent;
+            pointer-events: none;
           }
 
-          .tooltip-wrapper:hover .tooltip-content {
+          /* Only show tooltip on direct hover, hide nested tooltips */
+          .tooltip-wrapper:hover > .tooltip-content {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+          }
+
+          /* Hide nested tooltips when parent is hovered */
+          .tooltip-wrapper:hover .tooltip-wrapper .tooltip-content,
+          .tooltip-wrapper .tooltip-wrapper:hover .tooltip-content {
+            visibility: hidden !important;
+            opacity: 0 !important;
+          }
+
+          /* Prevent tooltip from showing when hovering over tooltip content */
+          .tooltip-content:hover {
+            visibility: hidden !important;
+            opacity: 0 !important;
+          }
+
+          /* Ensure only direct child tooltip shows */
+          .tooltip-wrapper:hover > .tooltip-content:not(.tooltip-wrapper .tooltip-content) {
             visibility: visible;
             opacity: 1;
           }
 
+          /* Tab tooltips */
+          .tab-button.tooltip-wrapper {
+            position: relative;
+            display: inline-block;
+          }
+
+          .tab-button .tooltip-content {
+            bottom: calc(100% + 10px);
+            width: 300px;
+            z-index: 10001;
+          }
+
+          /* Table header tooltips */
+          .table th.tooltip-wrapper {
+            position: relative;
+            display: table-cell;
+          }
+
+          .table th .tooltip-content {
+            bottom: calc(100% + 10px);
+            width: 320px;
+            z-index: 10002;
+            left: 50%;
+            transform: translateX(-50%) translateY(-5px);
+          }
+
+          .table th:hover .tooltip-content {
+            transform: translateX(-50%) translateY(0);
+          }
+
+          /* Table row tooltips - hide row tooltips when hovering headers */
+          .table tbody tr.tooltip-wrapper {
+            position: relative;
+          }
+
+          .table tbody tr .tooltip-content {
+            bottom: calc(100% + 10px);
+            left: 50%;
+            width: 340px;
+            z-index: 10003;
+            transform: translateX(-50%) translateY(-5px);
+          }
+
+          .table tbody tr:hover .tooltip-content {
+            transform: translateX(-50%) translateY(0);
+          }
+
+          /* Hide row tooltips when hovering table headers */
+          .table thead:hover ~ tbody tr .tooltip-content {
+            visibility: hidden !important;
+            opacity: 0 !important;
+          }
+
+          /* Insight card tooltips */
+          .insight-card.tooltip-wrapper {
+            position: relative;
+          }
+
+          .insight-card .tooltip-content {
+            bottom: calc(100% + 10px);
+            width: 350px;
+            z-index: 10004;
+          }
+
+          /* Critical path tooltips */
+          .path-node.tooltip-wrapper {
+            position: relative;
+            display: inline-block;
+          }
+
+          .path-node .tooltip-content {
+            bottom: calc(100% + 10px);
+            width: 300px;
+            z-index: 10005;
+          }
+
+          /* Child card tooltips */
+          .child-card.tooltip-wrapper {
+            position: relative;
+          }
+
+          .child-card .tooltip-content {
+            bottom: calc(100% + 10px);
+            width: 320px;
+            z-index: 10006;
+          }
+
+          /* Section title tooltips */
+          .section-title.tooltip-wrapper {
+            position: relative;
+            display: inline-block;
+          }
+
+          .section-title .tooltip-content {
+            bottom: calc(100% + 10px);
+            width: 380px;
+            z-index: 10007;
+          }
+
+          /* Narrative box tooltips */
+          .narrative-box.tooltip-wrapper {
+            position: relative;
+          }
+
+          .narrative-box .tooltip-content {
+            bottom: calc(100% + 10px);
+            width: 400px;
+            z-index: 10008;
+          }
+
+          /* Chart title tooltips */
+          .chart-title.tooltip-wrapper {
+            position: relative;
+            display: inline-block;
+          }
+
+          .chart-title .tooltip-content {
+            bottom: calc(100% + 10px);
+            width: 360px;
+            z-index: 10009;
+          }
+
+          /* Carousel title tooltips */
+          .carousel-title.tooltip-wrapper {
+            position: relative;
+            display: inline-block;
+          }
+
+          .carousel-title .tooltip-content {
+            bottom: calc(100% + 10px);
+            width: 360px;
+            z-index: 10010;
+          }
+
+          /* CTA button tooltips */
+          .cta-button.tooltip-wrapper {
+            position: relative;
+          }
+
+          .cta-button .tooltip-content {
+            bottom: calc(100% + 10px);
+            width: 340px;
+            z-index: 10011;
+          }
+
           .charts-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
             gap: var(--space-24);
             margin-bottom: var(--space-32);
           }
@@ -1142,9 +1361,11 @@ export default function HierarchicalFeaturesPage() {
             border-radius: var(--radius-lg);
             padding: var(--space-20);
             position: relative;
-            min-height: 400px;
+            min-height: 420px;
             display: flex;
             flex-direction: column;
+            width: 100%;
+            box-sizing: border-box;
           }
 
           .chart-title {
@@ -1152,6 +1373,8 @@ export default function HierarchicalFeaturesPage() {
             font-weight: 600;
             margin-bottom: var(--space-16);
             color: var(--color-text);
+            width: 100%;
+            flex-shrink: 0;
           }
 
           .chart-canvas {
@@ -1172,6 +1395,8 @@ export default function HierarchicalFeaturesPage() {
             color: var(--color-text);
             border-bottom: 2px solid var(--color-primary);
             padding-bottom: var(--space-12);
+            width: 100%;
+            display: block;
           }
 
           .table-container {
@@ -1180,6 +1405,7 @@ export default function HierarchicalFeaturesPage() {
             border-radius: var(--radius-lg);
             overflow: hidden;
             margin-bottom: var(--space-32);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
           }
 
           .table {
@@ -1193,9 +1419,9 @@ export default function HierarchicalFeaturesPage() {
           }
 
           .table th {
-            padding: var(--space-12) var(--space-16);
+            padding: var(--space-16) var(--space-20);
             text-align: left;
-            font-size: 18px;
+            font-size: 14px;
             font-weight: 600;
             text-transform: uppercase;
             color: var(--color-primary);
@@ -1204,38 +1430,169 @@ export default function HierarchicalFeaturesPage() {
             user-select: none;
           }
 
+          .table th:nth-child(1) {
+            text-align: left;
+            min-width: 200px;
+          }
+
+          .table th:nth-child(2) {
+            text-align: left;
+            min-width: 120px;
+          }
+
+          .table th:nth-child(3),
+          .table th:nth-child(4) {
+            text-align: right;
+            min-width: 120px;
+          }
+
+          .table th:nth-child(5),
+          .table th:nth-child(6) {
+            text-align: right;
+            min-width: 140px;
+          }
+
+          .table th:nth-child(7) {
+            text-align: center;
+            min-width: 100px;
+          }
+
           .table th:hover {
             background: rgba(50, 184, 198, 0.15);
           }
 
           .table td {
-            padding: var(--space-12) var(--space-16);
+            padding: var(--space-16) var(--space-20);
             border-bottom: 1px solid var(--color-border);
             font-size: 18px;
           }
 
+          .table td:nth-child(1) {
+            text-align: left;
+            min-width: 200px;
+          }
+
+          .table td:nth-child(2) {
+            text-align: left;
+            min-width: 120px;
+          }
+
+          .table td:nth-child(3),
+          .table td:nth-child(4) {
+            text-align: right;
+            min-width: 120px;
+          }
+
+          .table td:nth-child(5),
+          .table td:nth-child(6) {
+            text-align: right;
+            min-width: 140px;
+          }
+
+          .table td:nth-child(7) {
+            text-align: center;
+            min-width: 100px;
+          }
+
+          .table tbody tr {
+            transition: all 0.2s ease;
+          }
+
           .table tbody tr:hover {
-            background: rgba(50, 184, 198, 0.05);
+            background: rgba(50, 184, 198, 0.08);
             cursor: pointer;
+            transform: translateX(2px);
+            box-shadow: -2px 0 0 var(--color-primary);
           }
 
           .table tbody tr.row-variance-high {
-            background: rgba(255, 84, 89, 0.05);
+            background: rgba(255, 84, 89, 0.08);
+            border-left: 3px solid rgba(255, 84, 89, 0.3);
           }
 
+          .table tbody tr.row-variance-high:hover {
+            background: rgba(255, 84, 89, 0.12);
+            border-left-color: var(--color-red-400);
+          }
+
+          /* Node name styling similar to tier-name */
+          .node-name {
+            font-weight: 500;
+            color: var(--color-primary);
+            transition: color 0.2s ease;
+          }
+
+          .table tbody tr:hover .node-name {
+            color: var(--color-primary);
+            font-weight: 600;
+          }
+
+          /* Variance styling with enhanced visual feedback */
           .variance-positive {
             color: var(--color-orange-400);
             font-weight: 600;
+            position: relative;
           }
 
           .variance-negative {
             color: var(--color-green-500);
             font-weight: 600;
+            position: relative;
           }
 
-          .risk-high { color: var(--color-red-400); }
-          .risk-medium { color: var(--color-orange-400); }
-          .risk-low { color: var(--color-green-500); }
+          /* Risk badges with enhanced styling */
+          .risk-high { 
+            color: var(--color-red-400);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-4);
+          }
+
+          .risk-medium { 
+            color: var(--color-orange-400);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-4);
+          }
+
+          .risk-low { 
+            color: var(--color-green-500);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-4);
+          }
+
+          /* Number formatting styles */
+          .table td:nth-child(3),
+          .table td:nth-child(4) {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.02em;
+          }
+
+          /* Enhanced header styling */
+          .table th {
+            transition: all 0.2s ease;
+            position: relative;
+          }
+
+          .table th:hover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--color-primary);
+            opacity: 0.6;
+          }
+
+          /* Smooth transitions for all table elements */
+          .table td {
+            transition: background-color 0.2s ease, color 0.2s ease;
+          }
 
           .insights-carousel {
             background: var(--color-surface);
@@ -1458,6 +1815,92 @@ export default function HierarchicalFeaturesPage() {
             margin-top: var(--space-8);
           }
 
+          .cta-button.tooltip-wrapper {
+            position: relative;
+          }
+
+          .cta-button .tooltip-content {
+            bottom: calc(100% + 8px);
+            width: 340px;
+          }
+
+          /* Educational Section */
+          .educational-section {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-32);
+            margin-bottom: var(--space-32);
+          }
+
+          .educational-content {
+            width: 100%;
+          }
+
+          .educational-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--space-24);
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: var(--space-12);
+          }
+
+          .educational-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-24);
+          }
+
+          .educational-card {
+            background: rgba(50, 184, 198, 0.05);
+            border: 1px solid var(--color-border);
+            border-left: 4px solid var(--color-primary);
+            border-radius: var(--radius-base);
+            padding: var(--space-20);
+            transition: all 0.3s ease;
+          }
+
+          .educational-card:hover {
+            background: rgba(50, 184, 198, 0.1);
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 12px rgba(50, 184, 198, 0.2);
+          }
+
+          .educational-card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--space-12);
+          }
+
+          .educational-text {
+            font-size: 18px;
+            color: var(--color-text);
+            line-height: 1.7;
+            margin-bottom: var(--space-12);
+          }
+
+          .educational-text:last-child {
+            margin-bottom: 0;
+          }
+
+          .educational-list {
+            font-size: 18px;
+            color: var(--color-text);
+            line-height: 1.8;
+            margin: var(--space-12) 0;
+            padding-left: var(--space-24);
+          }
+
+          .educational-list li {
+            margin-bottom: var(--space-8);
+          }
+
+          .educational-list li:last-child {
+            margin-bottom: 0;
+          }
+
           @media (max-width: 768px) {
             .charts-grid {
               grid-template-columns: 1fr;
@@ -1481,7 +1924,16 @@ export default function HierarchicalFeaturesPage() {
 
         {/* Narrative Box */}
         <div className="narrative-box">
-          <h3>📈 Situação Geral - Análise Hierárquica em Foco</h3>
+          <h3 className="tooltip-wrapper">
+            📈 Situação Geral - Análise Hierárquica em Foco
+            <div className="tooltip-content">
+              <strong>Visão Executiva da Análise Hierárquica</strong>
+              <br/><br/>
+              Esta seção fornece um resumo executivo da situação atual, destacando métricas-chave, hotspots identificados e caminho crítico de risco.
+              <br/><br/>
+              <strong>Uso:</strong> Use esta visão geral para entender rapidamente o estado da operação e identificar áreas que requerem atenção imediata.
+            </div>
+          </h3>
           <p>
             <strong>Demanda total agregada: {summary.totalDemand.toLocaleString('pt-BR')} un</strong>, com variância de{' '}
             <span className={summary.varianceTopLevel > 15 ? 'highlight-red' : 'highlight-green'}>
@@ -1601,7 +2053,7 @@ export default function HierarchicalFeaturesPage() {
       {/* Charts */}
         <div className="section-title">📊 Gráficos de Demanda vs. Previsão</div>
         <div className="charts-grid">
-          <div className="chart-container tooltip-wrapper">
+          <div className="chart-container">
             <div className="chart-title tooltip-wrapper">
               Demanda vs. Previsão por {levelLabels[activeLevel]}
               <div className="tooltip-content">
@@ -1621,7 +2073,7 @@ export default function HierarchicalFeaturesPage() {
             </div>
           </div>
 
-          <div className="chart-container tooltip-wrapper">
+          <div className="chart-container">
             <div className="chart-title tooltip-wrapper">
               Variância por {levelLabels[activeLevel]} (%)
               <div className="tooltip-content">
@@ -1646,18 +2098,99 @@ export default function HierarchicalFeaturesPage() {
         </div>
 
         {/* Variance Table */}
-        <div className="section-title">📋 Tabela de Variância e Impacto SLA</div>
+        <div className="section-title tooltip-wrapper">
+          📋 Tabela de Variância e Impacto SLA
+          <div className="tooltip-content">
+            <strong>Tabela Interativa de Análise Hierárquica</strong>
+            <br/><br/>
+            <strong>Funcionalidades:</strong>
+            <ul>
+              <li><strong>Clique nas colunas</strong> para ordenar (Nome, Nível, Demanda, Previsão, Variância, Impacto SLA)</li>
+              <li><strong>Clique nas linhas</strong> para fazer drill-down e ver nós filhos</li>
+              <li><strong>Linhas destacadas</strong> (vermelho claro) indicam variância &gt; ±15%</li>
+            </ul>
+            <br/>
+            <strong>Interpretação:</strong> Use esta tabela para identificar rapidamente os {levelLabels[activeLevel]}s que requerem ação imediata baseado em variância e impacto SLA.
+          </div>
+        </div>
         <div className="table-container">
           <table className="table">
             <thead>
               <tr>
-                <th onClick={() => sortTable(0)}>Nome</th>
-                <th onClick={() => sortTable(1)}>Nível</th>
-                <th onClick={() => sortTable(2)}>Demanda</th>
-                <th onClick={() => sortTable(3)}>Previsão</th>
-                <th onClick={() => sortTable(4)}>Variância %</th>
-                <th onClick={() => sortTable(5)}>Impacto SLA %</th>
-                <th>Risco</th>
+                <th className="tooltip-wrapper" onClick={() => sortTable(0)}>
+                  Nome
+                  <div className="tooltip-content">
+                    <strong>Nome do {levelLabels[activeLevel]}</strong>
+                    <br/><br/>
+                    Clique para ordenar alfabeticamente. Clique na linha para ver detalhes e fazer drill-down.
+                  </div>
+                </th>
+                <th className="tooltip-wrapper" onClick={() => sortTable(1)}>
+                  Nível
+                  <div className="tooltip-content">
+                    <strong>Nível Hierárquico</strong>
+                    <br/><br/>
+                    Indica se o item é uma Família, Site/Torre ou Fornecedor na hierarquia de análise.
+                  </div>
+                </th>
+                <th className="tooltip-wrapper" onClick={() => sortTable(2)}>
+                  Demanda
+                  <div className="tooltip-content">
+                    <strong>Demanda Real Observada</strong>
+                    <br/><br/>
+                    Quantidade total de movimentações/consumo real no período de 30 dias. Clique para ordenar por volume.
+                  </div>
+                </th>
+                <th className="tooltip-wrapper" onClick={() => sortTable(3)}>
+                  Previsão
+                  <div className="tooltip-content">
+                    <strong>Previsão de Demanda</strong>
+                    <br/><br/>
+                    Quantidade prevista pelo modelo de forecast. Comparar com Demanda Real para identificar gaps.
+                  </div>
+                </th>
+                <th className="tooltip-wrapper" onClick={() => sortTable(4)}>
+                  Variância %
+                  <div className="tooltip-content">
+                    <strong>Variância Percentual</strong>
+                    <br/><br/>
+                    <strong>Fórmula:</strong> ((Demanda Real - Previsão) / Previsão) × 100%
+                    <br/><br/>
+                    <strong>Interpretação:</strong>
+                    <ul>
+                      <li>Valores positivos: Demanda acima do previsto</li>
+                      <li>Valores negativos: Demanda abaixo do previsto</li>
+                      <li>&gt; ±15%: Requer investigação e ação</li>
+                    </ul>
+                  </div>
+                </th>
+                <th className="tooltip-wrapper" onClick={() => sortTable(5)}>
+                  Impacto SLA %
+                  <div className="tooltip-content">
+                    <strong>Impacto no Service Level Agreement</strong>
+                    <br/><br/>
+                    Percentual de risco de violação de SLA calculado combinando variância de demanda, lead time de fornecedores e histórico de violações.
+                    <br/><br/>
+                    <strong>Escala:</strong>
+                    <ul>
+                      <li>&gt;2.5%: Risco ALTO (ação urgente)</li>
+                      <li>1.5-2.5%: Risco MÉDIO (monitorar)</li>
+                      <li>&lt;1.5%: Risco BAIXO (controlado)</li>
+                    </ul>
+                  </div>
+                </th>
+                <th className="tooltip-wrapper">
+                  Risco
+                  <div className="tooltip-content">
+                    <strong>Classificação de Risco</strong>
+                    <br/><br/>
+                    <strong>🔴 Alto:</strong> Impacto SLA &gt; 2.5% - Requer ação imediata
+                    <br/>
+                    <strong>🟡 Médio:</strong> Impacto SLA entre 1.5% e 2.5% - Monitorar de perto
+                    <br/>
+                    <strong>🟢 Baixo:</strong> Impacto SLA &lt; 1.5% - Situação controlada
+                  </div>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -1673,17 +2206,34 @@ export default function HierarchicalFeaturesPage() {
                     className={isHighVariance ? 'row-variance-high' : ''}
                     onClick={() => handleDrilldown(node.id, node.name, node.level)}
                   >
-                    <td style={{ cursor: 'pointer', color: 'var(--color-primary)', fontWeight: 600 }}>
+                    <td className="node-name tooltip-wrapper" style={{ cursor: 'pointer' }}>
                       {node.name.length > 30 ? node.name.substring(0, 30) + '...' : node.name}
+                      <div className="tooltip-content">
+                        <strong>{node.name}</strong>
+                        <br/><br/>
+                        <strong>Demanda Real:</strong> {node.demand.toLocaleString('pt-BR')} unidades
+                        <br/>
+                        <strong>Previsão:</strong> {node.forecast.toLocaleString('pt-BR')} unidades
+                        <br/>
+                        <strong>Variância:</strong> {node.variancePct > 0 ? '+' : ''}{node.variancePct.toFixed(1)}%
+                        <br/>
+                        <strong>Impacto SLA:</strong> {node.slaImpact.toFixed(2)}%
+                        <br/><br/>
+                        <strong>Clique para:</strong> Ver detalhes e fazer drill-down para nós filhos (sites, fornecedores ou materiais relacionados).
+                      </div>
                     </td>
-                    <td>{levelLabels[node.level]}</td>
-                    <td>{node.demand.toLocaleString('pt-BR')}</td>
-                    <td>{node.forecast.toLocaleString('pt-BR')}</td>
+                    <td style={{ color: 'var(--color-text-secondary)', fontSize: '16px' }}>{levelLabels[node.level]}</td>
+                    <td style={{ fontVariantNumeric: 'tabular-nums' }}>{node.demand.toLocaleString('pt-BR')}</td>
+                    <td style={{ fontVariantNumeric: 'tabular-nums' }}>{node.forecast.toLocaleString('pt-BR')}</td>
                     <td className={varianceClass}>
                       {node.variancePct > 0 ? '+' : ''}{node.variancePct.toFixed(1)}%
                     </td>
-                    <td>{node.slaImpact.toFixed(2)}%</td>
-                    <td className={riskClass}>{riskLabel}</td>
+                    <td style={{ fontVariantNumeric: 'tabular-nums' }}>{node.slaImpact.toFixed(2)}%</td>
+                    <td className={riskClass}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        {riskLabel}
+                      </span>
+                    </td>
                   </tr>
                 );
               })}
@@ -1695,7 +2245,18 @@ export default function HierarchicalFeaturesPage() {
         {insights.length > 0 && (
           <div className="insights-carousel">
             <div className="carousel-controls">
-              <div className="carousel-title">💡 Insights Prescritivos (ML)</div>
+              <div className="carousel-title tooltip-wrapper">
+                💡 Insights Prescritivos (ML)
+                <div className="tooltip-content">
+                  <strong>Insights Gerados por Machine Learning</strong>
+                  <br/><br/>
+                  <strong>O que são:</strong> Recomendações prescritivas baseadas em análise de padrões históricos, variância de demanda, lead times e risco de SLA.
+                  <br/><br/>
+                  <strong>Fonte:</strong> Modelos ML processam dados hierárquicos e identificam padrões críticos que requerem ação.
+                  <br/><br/>
+                  <strong>Uso:</strong> Use as setas para navegar entre insights. Cada insight inclui descrição do problema e recomendação acionável.
+                </div>
+              </div>
               <div className="carousel-nav">
                 <button
                   className="carousel-btn"
@@ -1715,11 +2276,22 @@ export default function HierarchicalFeaturesPage() {
               </div>
             </div>
             {currentInsight && (
-              <div className="insight-card">
+              <div className="insight-card tooltip-wrapper">
                 <div className="insight-title">{currentInsight.title}</div>
                 <div className="insight-description">{currentInsight.description}</div>
                 <div className="insight-recommendation">
                   <strong>💡 Recomendação:</strong> {currentInsight.recommendation}
+                </div>
+                <div className="tooltip-content">
+                  <strong>Insight Prescritivo - {currentInsight.level.toUpperCase()}</strong>
+                  <br/><br/>
+                  <strong>Nível de Análise:</strong> {levelLabels[currentInsight.level]}
+                  <br/><br/>
+                  <strong>Descrição:</strong> {currentInsight.description}
+                  <br/><br/>
+                  <strong>Recomendação Acionável:</strong> {currentInsight.recommendation}
+                  <br/><br/>
+                  <strong>Próximos Passos:</strong> Use este insight para priorizar ações de mitigação. Considere integrar com sistema de gestão de estoque para implementação automática.
                 </div>
               </div>
             )}
@@ -1729,11 +2301,33 @@ export default function HierarchicalFeaturesPage() {
         {/* Critical Path */}
         {summary.criticalPath.length > 0 && (
           <div className="critical-path-container">
-            <div className="critical-path-title">🔗 Caminho Crítico - Propagação de Risco</div>
+            <div className="critical-path-title tooltip-wrapper">
+              🔗 Caminho Crítico - Propagação de Risco
+              <div className="tooltip-content">
+                <strong>Caminho Crítico de Propagação de Risco</strong>
+                <br/><br/>
+                <strong>O que é:</strong> Sequência hierárquica (Família → Site → Fornecedor) que apresenta maior variância e impacto SLA.
+                <br/><br/>
+                <strong>Interpretação:</strong> Este caminho representa a cadeia crítica onde pequenas variações se amplificam e causam maior impacto operacional.
+                <br/><br/>
+                <strong>Ação:</strong> Focar esforços de mitigação neste caminho específico para maximizar impacto na redução de risco.
+              </div>
+            </div>
             <div className="path-flow">
               {summary.criticalPath.map((node, idx) => (
                 <div key={idx} style={{ display: 'contents' }}>
-                  <div className="path-node">{node}</div>
+                  <div className="path-node tooltip-wrapper">
+                    {node}
+                    <div className="tooltip-content">
+                      <strong>Nó do Caminho Crítico</strong>
+                      <br/><br/>
+                      <strong>Nome:</strong> {node}
+                      <br/>
+                      <strong>Posição:</strong> {idx === 0 ? 'Família (Topo)' : idx === 1 ? 'Site/Torre (Meio)' : 'Fornecedor (Base)'}
+                      <br/><br/>
+                      Este nó faz parte do caminho crítico identificado pelo algoritmo de análise hierárquica como o de maior impacto.
+                    </div>
+                  </div>
                   {idx < summary.criticalPath.length - 1 && <div className="path-arrow">→</div>}
                 </div>
               ))}
@@ -1774,7 +2368,7 @@ export default function HierarchicalFeaturesPage() {
                 {childrenNodes.map((child) => (
                   <div
                     key={child.id}
-                    className="child-card"
+                    className="child-card tooltip-wrapper"
                     onClick={() => handleDrilldown(child.id, child.name, child.level)}
                   >
                     <div className="child-name">{child.name}</div>
@@ -1797,6 +2391,21 @@ export default function HierarchicalFeaturesPage() {
                         {child.variancePct > 0 ? '+' : ''}{child.variancePct.toFixed(1)}%
                       </span>
                     </div>
+                    <div className="tooltip-content">
+                      <strong>Nó Filho: {child.name}</strong>
+                      <br/><br/>
+                      <strong>Nível:</strong> {levelLabels[child.level]}
+                      <br/>
+                      <strong>Demanda:</strong> {child.demand.toLocaleString('pt-BR')} un
+                      <br/>
+                      <strong>Previsão:</strong> {child.forecast.toLocaleString('pt-BR')} un
+                      <br/>
+                      <strong>Variância:</strong> {child.variancePct > 0 ? '+' : ''}{child.variancePct.toFixed(1)}%
+                      <br/>
+                      <strong>Impacto SLA:</strong> {child.slaImpact.toFixed(2)}%
+                      <br/><br/>
+                      <strong>Clique para:</strong> Fazer drill-down adicional e ver mais detalhes deste nó.
+                    </div>
                   </div>
                 ))}
               </div>
@@ -1809,24 +2418,268 @@ export default function HierarchicalFeaturesPage() {
         )}
 
         {/* Navigation CTA */}
-        <div className="section-title">🔗 Explorar Relacionados</div>
+        <div className="section-title tooltip-wrapper">
+          🔗 Explorar Relacionados
+          <div className="tooltip-content">
+            <strong>Navegação para Páginas Relacionadas</strong>
+            <br/><br/>
+            Use estes botões para aprofundar a análise em aspectos específicos relacionados à análise hierárquica:
+            <br/><br/>
+            <strong>Lead Time:</strong> Análise detalhada de tempos de entrega por fornecedor
+            <br/>
+            <strong>SLA Dashboard:</strong> Monitoramento de risco de penalidades e violações contratuais
+            <br/>
+            <strong>Clustering:</strong> Segmentação de padrões de demanda para agrupamento estratégico
+          </div>
+        </div>
         <div className="navigation-cta">
-          <div className="cta-button" onClick={() => navigateTo('lead-time')}>
+          <div className="cta-button tooltip-wrapper" onClick={() => navigateTo('lead-time')}>
             <div className="cta-icon">⏱️</div>
             <div className="cta-text">Lead Time Analysis</div>
             <div className="cta-subtext">Investigar impacto de fornecedores no lead time</div>
+            <div className="tooltip-content">
+              <strong>Análise de Lead Time</strong>
+              <br/><br/>
+              Explore como os tempos de entrega dos fornecedores impactam a variância hierárquica e o risco de SLA.
+              <br/><br/>
+              <strong>Conteúdo:</strong> Distribuição de lead times, tendências, confiabilidade de fornecedores e recomendações de otimização.
+            </div>
           </div>
-          <div className="cta-button" onClick={() => navigateTo('sla')}>
+          <div className="cta-button tooltip-wrapper" onClick={() => navigateTo('sla')}>
             <div className="cta-icon">🎯</div>
             <div className="cta-text">SLA Dashboard</div>
             <div className="cta-subtext">Monitorar risco de penalidades contratuais</div>
+            <div className="tooltip-content">
+              <strong>Dashboard de SLA</strong>
+              <br/><br/>
+              Visualize o risco de violação de Service Level Agreements e penalidades financeiras associadas.
+              <br/><br/>
+              <strong>Conteúdo:</strong> Status de disponibilidade, previsão de violações, impacto financeiro e ações de mitigação.
+            </div>
           </div>
-          <div className="cta-button" onClick={() => router.push('/main/clustering')}>
+          <div className="cta-button tooltip-wrapper" onClick={() => router.push('/main/clustering')}>
             <div className="cta-icon">🗂️</div>
             <div className="cta-text">Clustering & Segmentação</div>
             <div className="cta-subtext">Agrupar padrões de demanda similares</div>
+            <div className="tooltip-content">
+              <strong>Clustering e Segmentação</strong>
+              <br/><br/>
+              Identifique grupos de materiais, sites ou fornecedores com padrões de demanda similares para estratégias de gestão unificadas.
+              <br/><br/>
+              <strong>Conteúdo:</strong> Agrupamentos por similaridade, perfis de demanda e recomendações de estratégia por cluster.
+            </div>
           </div>
         </div>
+
+        {/* Educational Explainer Section */}
+        <div className="section-title tooltip-wrapper">
+          📚 Guia Educacional - Análise Hierárquica
+          <div className="tooltip-content">
+            <strong>Seção Educacional</strong>
+            <br/><br/>
+            Esta seção fornece explicações detalhadas sobre os conceitos e metodologias de análise hierárquica, adaptadas ao nível de agregação selecionado.
+            <br/><br/>
+            <strong>Conteúdo:</strong> Conceitos fundamentais, interpretação de métricas, metodologias de análise e melhores práticas.
+          </div>
+        </div>
+        <div className="educational-section">
+      {activeLevel === 'family' && (
+            <div className="educational-content">
+              <h3 className="educational-title">📦 Análise Hierárquica por Família de Materiais</h3>
+              <div className="educational-grid">
+                <div className="educational-card">
+                  <h4 className="educational-card-title">O que é Análise por Família?</h4>
+                  <p className="educational-text">
+                    A análise por família agrupa materiais similares (EPI, Ferro e Aço, Material Elétrico, etc.) para identificar padrões de demanda agregada. 
+                    Isso permite planejamento estratégico de estoque e negociação de contratos por categoria.
+                  </p>
+                  <p className="educational-text">
+                    <strong>Benefício:</strong> Reduz complexidade ao trabalhar com grupos ao invés de milhares de SKUs individuais, mantendo precisão suficiente para decisões estratégicas.
+                  </p>
+                </div>
+                <div className="educational-card">
+                  <h4 className="educational-card-title">Como Interpretar Variância por Família?</h4>
+                  <p className="educational-text">
+                    <strong>Variância &gt; +15%:</strong> Família com demanda acima do esperado. Pode indicar crescimento de mercado, eventos sazonais ou problemas de forecast.
+                  </p>
+                  <p className="educational-text">
+                    <strong>Variância entre -15% e +15%:</strong> Variação normal esperada. Monitorar tendências.
+                  </p>
+                  <p className="educational-text">
+                    <strong>Variância &lt; -15%:</strong> Demanda abaixo do previsto. Pode indicar mudança de mercado, substituição de produtos ou oversupply.
+                  </p>
+                </div>
+                <div className="educational-card">
+                  <h4 className="educational-card-title">Ações Recomendadas</h4>
+                  <ul className="educational-list">
+                    <li><strong>Alta Variância Positiva:</strong> Aumentar estoque de segurança, revisar contratos com fornecedores, considerar diversificação</li>
+                    <li><strong>Alta Variância Negativa:</strong> Reduzir pedidos, negociar retorno de estoque, investigar mudanças de mercado</li>
+                    <li><strong>Variância Normal:</strong> Manter estratégia atual, monitorar tendências de longo prazo</li>
+                  </ul>
+                </div>
+                <div className="educational-card">
+                  <h4 className="educational-card-title">Metodologia de Cálculo</h4>
+                  <p className="educational-text">
+                    <strong>Demanda Agregada:</strong> Soma de todas as movimentações de materiais pertencentes à família no período de 30 dias.
+                  </p>
+                  <p className="educational-text">
+                    <strong>Previsão:</strong> Baseada em modelos de forecast (ARIMA, XGBoost) aplicados à série histórica da família.
+                  </p>
+                  <p className="educational-text">
+                    <strong>Variância:</strong> ((Demanda Real - Previsão) / Previsão) × 100%
+                  </p>
+                  <p className="educational-text">
+                    <strong>Impacto SLA:</strong> Combina variância, lead time médio dos fornecedores da família e histórico de violações.
+                  </p>
+                </div>
+              </div>
+            </div>
+      )}
+
+      {activeLevel === 'site' && (
+            <div className="educational-content">
+              <h3 className="educational-title">🏢 Análise Hierárquica por Site/Torre</h3>
+              <div className="educational-grid">
+                <div className="educational-card">
+                  <h4 className="educational-card-title">O que é Análise por Site/Torre?</h4>
+                  <p className="educational-text">
+                    A análise por site/torre agrega demanda por localização física (torres de telecomunicações, depósitos, bases operacionais). 
+                    Permite identificar hotspots geográficos e otimizar distribuição regional de estoque.
+                  </p>
+                  <p className="educational-text">
+                    <strong>Benefício:</strong> Facilita planejamento logístico, redistribuição estratégica de estoque e identificação de padrões regionais de demanda.
+                  </p>
+                </div>
+                <div className="educational-card">
+                  <h4 className="educational-card-title">Fatores que Influenciam Variância por Site</h4>
+                  <ul className="educational-list">
+                    <li><strong>Eventos Climáticos:</strong> Tempestades, enchentes aumentam demanda de reparos</li>
+                    <li><strong>Expansão de Infraestrutura:</strong> Instalação de novas torres 5G aumenta demanda</li>
+                    <li><strong>Padrões Sazonais:</strong> Alta temporada turística, eventos regionais</li>
+                    <li><strong>Manutenção Programada:</strong> Campanhas de manutenção preventiva</li>
+                    <li><strong>Fatores Geográficos:</strong> Acessibilidade, condições de transporte</li>
+                  </ul>
+                </div>
+                <div className="educational-card">
+                  <h4 className="educational-card-title">Estratégias de Mitigação por Site</h4>
+                  <p className="educational-text">
+                    <strong>Hotspots de Alta Variância:</strong>
+                  </p>
+                  <ul className="educational-list">
+                    <li>Aumentar buffer stock regional em 30-50%</li>
+                    <li>Estabelecer acordos de resposta rápida com fornecedores locais</li>
+                    <li>Implementar monitoramento climático e alertas proativos</li>
+                    <li>Considerar estoque compartilhado entre sites próximos</li>
+                  </ul>
+                </div>
+                <div className="educational-card">
+                  <h4 className="educational-card-title">Interpretação de Métricas</h4>
+                  <p className="educational-text">
+                    <strong>Demanda Total por Site:</strong> Soma de todas as movimentações de materiais no site no período.
+                  </p>
+                  <p className="educational-text">
+                    <strong>Frequência:</strong> Número de dias com movimentação no período. Alta frequência indica site ativo.
+                  </p>
+                  <p className="educational-text">
+                    <strong>Variância:</strong> Indica se o site está consumindo mais ou menos do que o previsto. Sites com variância &gt; ±15% requerem investigação.
+                  </p>
+                  <p className="educational-text">
+                    <strong>Impacto SLA:</strong> Considera lead time de entrega ao site, criticidade das torres e histórico de violações.
+                  </p>
+                </div>
+              </div>
+            </div>
+      )}
+
+      {activeLevel === 'supplier' && (
+            <div className="educational-content">
+              <h3 className="educational-title">🤝 Análise Hierárquica por Fornecedor</h3>
+              <div className="educational-grid">
+                <div className="educational-card">
+                  <h4 className="educational-card-title">O que é Análise por Fornecedor?</h4>
+                  <p className="educational-text">
+                    A análise por fornecedor agrega demanda, variância e impacto SLA por fornecedor individual. 
+                    Permite avaliar performance, confiabilidade e impacto estratégico de cada parceiro comercial.
+                  </p>
+                  <p className="educational-text">
+                    <strong>Benefício:</strong> Facilita renegociação de contratos, diversificação de fornecedores, otimização de relacionamento comercial e redução de risco de supply chain.
+                  </p>
+                </div>
+                <div className="educational-card">
+                  <h4 className="educational-card-title">Métricas-Chave por Fornecedor</h4>
+                  <ul className="educational-list">
+                    <li><strong>Demanda Total:</strong> Volume total de materiais fornecidos no período</li>
+                    <li><strong>Lead Time Médio:</strong> Tempo médio de entrega (dias). Valores altos aumentam risco</li>
+                    <li><strong>Variância de Lead Time:</strong> Consistência das entregas. Alta variância = baixa confiabilidade</li>
+                    <li><strong>Confiabilidade:</strong> Taxa de entregas no prazo. &lt;85% indica problemas</li>
+                    <li><strong>Impacto SLA:</strong> Risco de violação de SLA devido a atrasos ou variância</li>
+                  </ul>
+                </div>
+                <div className="educational-card">
+                  <h4 className="educational-card-title">Estratégias de Gestão de Fornecedores</h4>
+                  <p className="educational-text">
+                    <strong>Fornecedores de Alto Risco (Impacto SLA &gt; 2.5%):</strong>
+                  </p>
+                  <ul className="educational-list">
+                    <li>Renegociar SLAs com penalidades mais rígidas</li>
+                    <li>Diversificar: mover 30-50% do volume para fornecedor backup</li>
+                    <li>Ativar fornecedor terciário em 48h se necessário</li>
+                    <li>Revisar contratos e condições comerciais</li>
+                    <li>Implementar monitoramento proativo de pedidos</li>
+                  </ul>
+                  <p className="educational-text">
+                    <strong>Fornecedores Confiáveis:</strong> Considerar aumentar volume, negociar melhores condições, estabelecer parcerias estratégicas.
+                  </p>
+                </div>
+                <div className="educational-card">
+                  <h4 className="educational-card-title">Interpretação de Variância por Fornecedor</h4>
+                  <p className="educational-text">
+                    <strong>Variância Positiva Alta:</strong> Fornecedor está recebendo mais pedidos do que previsto. Pode indicar:
+                  </p>
+                  <ul className="educational-list">
+                    <li>Mudança de estratégia de sourcing (concentração de compras)</li>
+                    <li>Problemas com outros fornecedores (migração de volume)</li>
+                    <li>Crescimento de demanda não previsto</li>
+                  </ul>
+                  <p className="educational-text">
+                    <strong>Variância Negativa Alta:</strong> Fornecedor recebendo menos pedidos. Pode indicar:
+                  </p>
+                  <ul className="educational-list">
+                    <li>Diversificação de fornecedores</li>
+                    <li>Problemas de qualidade ou serviço</li>
+                    <li>Mudança estratégica de sourcing</li>
+                  </ul>
+                </div>
+                <div className="educational-card">
+                  <h4 className="educational-card-title">Cálculo de Impacto SLA</h4>
+                  <p className="educational-text">
+                    O impacto SLA por fornecedor combina múltiplos fatores:
+                  </p>
+                  <ul className="educational-list">
+                    <li><strong>Variância de Demanda:</strong> Quanto maior, maior o risco de stockout</li>
+                    <li><strong>Lead Time Médio:</strong> Lead times longos aumentam risco</li>
+                    <li><strong>Variância de Lead Time:</strong> Inconsistência aumenta incerteza</li>
+                    <li><strong>Histórico de Violações:</strong> Fornecedores com histórico ruim têm maior risco</li>
+                    <li><strong>Criticidade dos Materiais:</strong> Materiais críticos têm maior peso no cálculo</li>
+                  </ul>
+                  <p className="educational-text">
+                    <strong>Fórmula Simplificada:</strong> Impacto SLA = (Variância × 0.4) + (Lead Time Risk × 0.3) + (Histórico × 0.3)
+                  </p>
+                </div>
+                <div className="educational-card">
+                  <h4 className="educational-card-title">Melhores Práticas</h4>
+                  <ul className="educational-list">
+                    <li><strong>Diversificação:</strong> Nunca depender de um único fornecedor para materiais críticos</li>
+                    <li><strong>Monitoramento Contínuo:</strong> Revisar métricas mensalmente e ajustar estratégias</li>
+                    <li><strong>Comunicação:</strong> Compartilhar insights com fornecedores para melhoria contínua</li>
+                    <li><strong>Contratos Flexíveis:</strong> Incluir cláusulas de ajuste baseadas em performance</li>
+                    <li><strong>Backup Plans:</strong> Sempre ter fornecedores alternativos identificados e qualificados</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+      )}
+    </div>
       </div>
     </>
   );
