@@ -8,6 +8,7 @@ import logging
 import pandas as pd
 import json
 import time
+import os
 from pathlib import Path
 from datetime import datetime
 from typing import Dict, Optional
@@ -40,6 +41,14 @@ from notification_system import NotificationSystem
 from ml_predictive_analytics import PredictiveAnalytics
 from advanced_caching import AdvancedCache
 from cost_optimizer import CostOptimizer
+from performance_profiler import PerformanceProfiler
+from advanced_reporting import AdvancedReporter
+from backend_integration import integrate_with_backend, BackendAPIClient
+from tower_categorical_integration import TowerCategoricalIntegration
+from tower_route_planning import TowerRoutePlanner
+from tower_5g_integration import Tower5GIntegration
+from hierarchical_features_integration import HierarchicalFeaturesIntegration
+from frontend_integration_helper import FrontendIntegrationHelper
 
 # Import utilities
 sys.path.append(str(Path(__file__).parent))
@@ -331,6 +340,7 @@ def maximize_coverage(resume_from_checkpoint: bool = True) -> pd.DataFrame:
     notification_system = NotificationSystem()
     cache = AdvancedCache(OUTPUT_DIR / "cache", default_ttl=3600)
     cost_optimizer = CostOptimizer()
+    profiler = PerformanceProfiler()
     start_time = time.time()
     
     if resume_from_checkpoint:
@@ -619,6 +629,127 @@ def maximize_coverage(resume_from_checkpoint: bool = True) -> pd.DataFrame:
         logger.info(f"  Estimated total cost: ${cost_report['costs']['total_cost']:.4f}")
     except Exception as e:
         logger.warning(f"Cost optimization failed: {str(e)}")
+    
+    # Performance profiling
+    logger.info("\n[Bonus] Generating performance profile...")
+    try:
+        performance_report = profiler.generate_performance_report(
+            OUTPUT_DIR / f"performance_profile_{timestamp}.json"
+        )
+        bottlenecks = profiler.identify_bottlenecks(threshold_seconds=1.0)
+        if bottlenecks:
+            logger.info(f"  Found {len(bottlenecks)} performance bottlenecks")
+            for bottleneck in bottlenecks[:5]:  # Top 5
+                logger.info(f"    - {bottleneck['function']}: {bottleneck['average_time']:.2f}s avg")
+    except Exception as e:
+        logger.warning(f"Performance profiling failed: {str(e)}")
+    
+    # Advanced reporting
+    logger.info("\n[Bonus] Generating advanced comprehensive report...")
+    try:
+        reporter = AdvancedReporter(enhanced_df, OUTPUT_DIR / "reports")
+        comprehensive_report = reporter.generate_comprehensive_report("tower_location_comprehensive")
+        logger.info(f"✓ Comprehensive report saved: {comprehensive_report}")
+    except Exception as e:
+        logger.warning(f"Advanced reporting failed: {str(e)}")
+    
+    # Backend API Integration
+    logger.info("\n[Bonus] Integrating with backend API...")
+    try:
+        backend_url = os.getenv('BACKEND_URL', 'http://localhost:8000')
+        backend_client = BackendAPIClient(backend_url)
+        
+        # Check backend health
+        health = backend_client.health_check()
+        if health.get('status') == 'healthy':
+            logger.info("✓ Backend API is healthy")
+            
+            # Enrich with backend features
+            enhanced_df = backend_client.enrich_towers_with_backend_features(enhanced_df)
+            
+            # Submit to backend
+            submit_result = backend_client.submit_tower_data(enhanced_df)
+            if submit_result.get('success'):
+                logger.info(f"✓ Successfully submitted {submit_result.get('total_towers', 0)} towers to backend")
+            else:
+                logger.warning(f"Backend submission had issues: {submit_result.get('error', 'Unknown')}")
+        else:
+            logger.warning(f"Backend API not available: {health.get('error', 'Unknown')}")
+    except Exception as e:
+        logger.warning(f"Backend integration failed: {str(e)}")
+    
+    # Categorical Features Integration
+    logger.info("\n[Bonus] Generating categorical features integration...")
+    try:
+        categorical_integration = TowerCategoricalIntegration(enhanced_df)
+        enhanced_df = categorical_integration.generate_site_categorical_features()
+        categorical_payload = categorical_integration.generate_categorical_encodings_payload()
+        
+        categorical_file = OUTPUT_DIR / f"categorical_features_{timestamp}.json"
+        with open(categorical_file, 'w', encoding='utf-8') as f:
+            json.dump(categorical_payload, f, indent=2, ensure_ascii=False, default=str)
+        logger.info(f"✓ Categorical features saved: {categorical_file}")
+    except Exception as e:
+        logger.warning(f"Categorical integration failed: {str(e)}")
+    
+    # Route Planning Optimization
+    logger.info("\n[Bonus] Optimizing maintenance routes...")
+    try:
+        route_planner = TowerRoutePlanner(enhanced_df)
+        route_report = route_planner.generate_route_planning_report()
+        
+        route_file = OUTPUT_DIR / f"route_planning_{timestamp}.json"
+        with open(route_file, 'w', encoding='utf-8') as f:
+            json.dump(route_report, f, indent=2, ensure_ascii=False, default=str)
+        logger.info(f"✓ Route planning saved: {route_file}")
+        logger.info(f"  Total routes: {route_report['summary']['total_routes']}")
+        logger.info(f"  Total distance: {route_report['summary']['total_distance_km']:.2f} km")
+    except Exception as e:
+        logger.warning(f"Route planning failed: {str(e)}")
+    
+    # 5G Integration
+    logger.info("\n[Bonus] Generating 5G expansion features...")
+    try:
+        tower_5g = Tower5GIntegration(enhanced_df)
+        enhanced_df = tower_5g.identify_5g_expansion_candidates()
+        fiveg_payload = tower_5g.generate_5g_features_payload()
+        
+        fiveg_file = OUTPUT_DIR / f"5g_features_{timestamp}.json"
+        with open(fiveg_file, 'w', encoding='utf-8') as f:
+            json.dump(fiveg_payload, f, indent=2, ensure_ascii=False, default=str)
+        logger.info(f"✓ 5G features saved: {fiveg_file}")
+        logger.info(f"  Expansion candidates: {fiveg_payload['coverage_expansion_map']['expansion_candidates']}")
+    except Exception as e:
+        logger.warning(f"5G integration failed: {str(e)}")
+    
+    # Hierarchical Features Integration
+    logger.info("\n[Bonus] Generating hierarchical features...")
+    try:
+        hierarchical = HierarchicalFeaturesIntegration(enhanced_df)
+        enhanced_df = hierarchical.calculate_hierarchical_aggregations()
+        hierarchical_payload = hierarchical.generate_hierarchical_payload()
+        
+        hierarchical_file = OUTPUT_DIR / f"hierarchical_features_{timestamp}.json"
+        with open(hierarchical_file, 'w', encoding='utf-8') as f:
+            json.dump(hierarchical_payload, f, indent=2, ensure_ascii=False, default=str)
+        logger.info(f"✓ Hierarchical features saved: {hierarchical_file}")
+        logger.info(f"  Regions: {hierarchical_payload['summary']['total_regions']}")
+        logger.info(f"  Zones: {hierarchical_payload['summary']['total_zones']}")
+    except Exception as e:
+        logger.warning(f"Hierarchical integration failed: {str(e)}")
+    
+    # Frontend Integration
+    logger.info("\n[Bonus] Exporting frontend-ready data...")
+    try:
+        frontend_exports = FrontendIntegrationHelper.export_for_frontend(
+            enhanced_df, 
+            OUTPUT_DIR / "frontend"
+        )
+        logger.info(f"✓ Frontend exports complete: {len(frontend_exports)} files")
+        for export_type, export_path in frontend_exports.items():
+            logger.info(f"  {export_type}: {export_path.name}")
+    except Exception as e:
+        logger.warning(f"Frontend export failed: {str(e)}")
     
     # Enhanced quality check
     logger.info("\n[Bonus] Running enhanced quality check...")

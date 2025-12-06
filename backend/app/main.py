@@ -65,12 +65,14 @@ app.add_middleware(
 # API v1 prefix router
 api_v1_router = APIRouter(prefix="/api/v1")
 
-# Include routers
+# Include health router (no version prefix)
 app.include_router(health.router)
-app.include_router(forecasts.router, prefix="/api")
-app.include_router(inventory.router, prefix="/api")
-app.include_router(metrics.router, prefix="/api")
-app.include_router(items.router, prefix="/api")
+
+# Include core routers with /api/v1 prefix for consistency
+api_v1_router.include_router(forecasts.router)
+api_v1_router.include_router(inventory.router)
+api_v1_router.include_router(metrics.router)
+api_v1_router.include_router(items.router)
 
 # Include feature category routers with /api/v1 prefix
 api_v1_router.include_router(temporal_features.router)

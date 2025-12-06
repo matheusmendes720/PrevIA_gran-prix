@@ -9,6 +9,8 @@ import math
 import json
 
 from sqlalchemy import text
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
 from backend.services.database_service import db_service
 from app.api.v1.schemas.features import (
     TemporalFeatures,
@@ -512,6 +514,10 @@ async def get_temporal_summary(
         - forecast_slices: Actual vs predicted demand
         - summary: Summary statistics
     """
+    # Initialize date variables outside try block to ensure they're available in exception handler
+    start_dt = None
+    end_dt = None
+    
     try:
         # Set default date range
         if not start_date:
@@ -581,15 +587,20 @@ async def get_temporal_summary(
         print(f"Error getting temporal summary: {e}")
         import traceback
         traceback.print_exc()
-        # Fallback to mock data
+        # Fallback to mock data - use default dates if parsing failed
+        if start_dt is None or end_dt is None:
+            start_dt = (datetime.now() - timedelta(days=30)).date()
+            end_dt = (datetime.now() + timedelta(days=30)).date()
         return _generate_mock_temporal_summary(start_dt, end_dt)
 
 
 async def _get_brazilian_calendar_events(start_date: date, end_date: date) -> List[Dict]:
     """Get Brazilian calendar events for date range."""
     # Always use mock data for now (database not populated)
-    print(f"Getting calendar events for {start_date} to {end_date} - using mock data")
-    return _generate_mock_events(start_date, end_date)
+    # Since this is a simple synchronous operation that doesn't block, we can run it in executor
+    # to maintain async semantics and avoid any potential blocking
+    loop = asyncio.get_event_loop()
+    return await loop.run_in_executor(None, _generate_mock_events, start_date, end_date)
     
     # Database query code (commented out until database is populated)
     # Uncomment when database is ready:
@@ -674,13 +685,13 @@ async def _get_brazilian_calendar_events(start_date: date, end_date: date) -> Li
     #     return _generate_mock_events(start_date, end_date)
 
 
-async def _get_temporal_analysis(
+def _get_temporal_analysis_sync(
     item_id: Optional[int],
     site_id: Optional[int],
     start_date: date,
     end_date: date
 ) -> Optional[Dict]:
-    """Get temporal features analysis."""
+    """Synchronous helper function for temporal analysis database query."""
     try:
         with db_service.get_session() as session:
             # Try PostgreSQL schema first, fallback to MySQL
@@ -745,6 +756,24 @@ async def _get_temporal_analysis(
         return None
 
 
+async def _get_temporal_analysis(
+    item_id: Optional[int],
+    site_id: Optional[int],
+    start_date: date,
+    end_date: date
+) -> Optional[Dict]:
+    """Get temporal features analysis (async wrapper for sync database operation)."""
+    loop = asyncio.get_event_loop()
+    return await loop.run_in_executor(
+        None,
+        _get_temporal_analysis_sync,
+        item_id,
+        site_id,
+        start_date,
+        end_date
+    )
+
+
 def _build_seasonality_matrix(temporal_analysis: Optional[Dict]) -> List[List[float]]:
     """Build 12x7 seasonality matrix (months × weekdays)."""
     matrix = []
@@ -786,13 +815,13 @@ def _get_cyclical_samples(temporal_analysis: Optional[Dict]) -> List[Dict]:
     return samples
 
 
-async def _get_forecast_slices(
+def _get_forecast_slices_sync(
     item_id: Optional[int],
     site_id: Optional[int],
     start_date: date,
     end_date: date
 ) -> List[Dict]:
-    """Get forecast slices for comparison."""
+    """Synchronous helper function for forecast slices database query."""
     try:
         query = """
         SELECT 
@@ -838,6 +867,24 @@ async def _get_forecast_slices(
         print(f"Error fetching forecast slices: {e}")
         # Return empty list - will be handled by caller to generate mock data
         return []
+
+
+async def _get_forecast_slices(
+    item_id: Optional[int],
+    site_id: Optional[int],
+    start_date: date,
+    end_date: date
+) -> List[Dict]:
+    """Get forecast slices for comparison (async wrapper for sync database operation)."""
+    loop = asyncio.get_event_loop()
+    return await loop.run_in_executor(
+        None,
+        _get_forecast_slices_sync,
+        item_id,
+        site_id,
+        start_date,
+        end_date
+    )
 
 
 def _build_temporal_summary(events: List[Dict], temporal_analysis: Optional[Dict]) -> Dict:
