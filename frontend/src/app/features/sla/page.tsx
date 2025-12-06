@@ -1886,7 +1886,7 @@ export default function SLAFeaturesPage() {
         <div className="sla-header">
           <h1>🎯 Service Level Agreement (SLA) Dashboard</h1>
           <p>Monitoramento de disponibilidade, penalidades e previsão de violações de SLA para otimização de estoque e gestão de supply chain</p>
-        </div>
+      </div>
 
         {/* FILTERS */}
         <div className="filters">
@@ -1900,12 +1900,12 @@ export default function SLAFeaturesPage() {
                 <strong>Dica:</strong> Períodos de 30-90 dias oferecem melhor visibilidade de tendências sem ruído de curto prazo.
               </div>
             </label>
-            <input
-              type="date"
-              value={startDate}
-              onChange={(e) => setStartDate(e.target.value)}
-            />
-          </div>
+              <input
+                type="date"
+                value={startDate}
+                onChange={(e) => setStartDate(e.target.value)}
+              />
+            </div>
           <div className="filter-group">
             <label className="tooltip-wrapper">
               Data Final
@@ -1916,12 +1916,12 @@ export default function SLAFeaturesPage() {
                 <strong>Uso:</strong> Analise períodos de alta demanda (verão, Black Friday) ou eventos climáticos específicos.
               </div>
             </label>
-            <input
-              type="date"
-              value={endDate}
-              onChange={(e) => setEndDate(e.target.value)}
-            />
-          </div>
+              <input
+                type="date"
+                value={endDate}
+                onChange={(e) => setEndDate(e.target.value)}
+              />
+            </div>
           <div className="filter-group">
             <label className="tooltip-wrapper">
               Camada (Tier)
@@ -1934,7 +1934,7 @@ export default function SLAFeaturesPage() {
                   <li><strong>Tier 3:</strong> Clientes menores (99% target). Impacto reputacional.</li>
                 </ul>
                 <strong>Estratégia:</strong> Foque em Tier 1 para proteger receita, Tier 3 para reduzir custos operacionais.
-              </div>
+            </div>
             </label>
             <select
               value={selectedTier}
@@ -1958,7 +1958,7 @@ export default function SLAFeaturesPage() {
                   <li><strong>Baixo:</strong> Risco &lt;30%. Manter vigilância. Penalidades &lt;R$ 20K.</li>
                 </ul>
                 <strong>Priorização:</strong> Sempre priorize ações de alto risco para maximizar ROI de mitigação.
-              </div>
+        </div>
             </label>
             <select
               value={filterRisk}
@@ -1984,8 +1984,8 @@ export default function SLAFeaturesPage() {
           <p>
             <strong>Ação Urgente:</strong> Aumentar estoque de buffer em 30% reduz risco de violação em 75%. 
             Ativar fornecedor backup para materiais críticos. Implementar ações nos próximos 7 dias evita penalidades estimadas de R$ 250K.
-          </p>
-        </div>
+              </p>
+            </div>
 
         {/* SLA OVERVIEW BANNER */}
         <div className="summary-banner">
@@ -2161,13 +2161,13 @@ export default function SLAFeaturesPage() {
             <strong>Fórmula de Penalidade:</strong><br/>
             Penalidade = (Target% - Atual%) × Taxa por Hora × Horas Downtime<br/>
             Exemplo: (99% - 97.8%) × R$ 750/h × 16.1h = R$ 14.5K
-          </div>
+            </div>
           <p>
             <strong>Impacto no Negócio:</strong> Evitar violações de SLA via previsão e mitigation preserva 
             receita de R$ 450K-600K/ano e reputação com operadores. Cada 1% de melhoria em disponibilidade 
             reduz penalidades em ~R$ 80K/ano.
-          </p>
-        </div>
+              </p>
+            </div>
 
         <div className="key-point-card">
           <h4>📊 Cálculo de Disponibilidade</h4>
@@ -2200,7 +2200,7 @@ export default function SLAFeaturesPage() {
               <li><strong>Penalidade em Risco:</strong> Valor estimado de multas se violações ocorrerem</li>
             </ul>
             <strong>Estratégia:</strong> Foque ações de mitigação em tiers com maior exposição financeira.
-          </div>
+    </div>
         </div>
         <div className="table-container">
           <table className="table">
