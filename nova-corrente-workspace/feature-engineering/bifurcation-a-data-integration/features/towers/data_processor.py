@@ -288,7 +288,7 @@ class DataProcessor:
         
         logger.info(f"Saved GeoJSON: {filepath}")
         return filepath
-    
+
     def consolidate_multiple_sources(self, sources: List[pd.DataFrame]) -> pd.DataFrame:
         """
         Consolidate data from multiple sources

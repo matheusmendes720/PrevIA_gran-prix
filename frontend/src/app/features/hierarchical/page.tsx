@@ -1428,6 +1428,24 @@ export default function HierarchicalFeaturesPage() {
             letter-spacing: 0.5px;
             cursor: pointer;
             user-select: none;
+            position: relative;
+            white-space: nowrap;
+          }
+
+          .table th::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0;
+            background: var(--color-primary);
+            opacity: 0.1;
+            transition: width 0.2s ease;
+          }
+
+          .table th:hover::before {
+            width: 3px;
           }
 
           .table th:nth-child(1) {
@@ -1465,6 +1483,24 @@ export default function HierarchicalFeaturesPage() {
             padding: var(--space-16) var(--space-20);
             border-bottom: 1px solid var(--color-border);
             font-size: 18px;
+            position: relative;
+          }
+
+          .table td::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0;
+            background: var(--color-primary);
+            opacity: 0;
+            transition: all 0.2s ease;
+          }
+
+          .table tbody tr:hover td::before {
+            width: 3px;
+            opacity: 0.3;
           }
 
           .table td:nth-child(1) {
@@ -1532,12 +1568,30 @@ export default function HierarchicalFeaturesPage() {
             color: var(--color-orange-400);
             font-weight: 600;
             position: relative;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(230, 129, 97, 0.1);
+            display: inline-block;
+            min-width: 60px;
+            text-align: center;
           }
 
           .variance-negative {
             color: var(--color-green-500);
             font-weight: 600;
             position: relative;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(34, 197, 94, 0.1);
+            display: inline-block;
+            min-width: 60px;
+            text-align: center;
+          }
+
+          /* Highlight extreme variances - applied via inline styles in JSX */
+          .variance-extreme {
+            background: rgba(230, 129, 97, 0.2) !important;
+            border: 1px solid rgba(230, 129, 97, 0.4) !important;
           }
 
           /* Risk badges with enhanced styling */
@@ -1547,6 +1601,13 @@ export default function HierarchicalFeaturesPage() {
             display: inline-flex;
             align-items: center;
             gap: var(--space-4);
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(255, 84, 89, 0.15);
+            border: 1px solid rgba(255, 84, 89, 0.3);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
           }
 
           .risk-medium { 
@@ -1555,6 +1616,13 @@ export default function HierarchicalFeaturesPage() {
             display: inline-flex;
             align-items: center;
             gap: var(--space-4);
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(230, 129, 97, 0.15);
+            border: 1px solid rgba(230, 129, 97, 0.3);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
           }
 
           .risk-low { 
@@ -1563,6 +1631,13 @@ export default function HierarchicalFeaturesPage() {
             display: inline-flex;
             align-items: center;
             gap: var(--space-4);
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
           }
 
           /* Number formatting styles */
@@ -1589,9 +1664,85 @@ export default function HierarchicalFeaturesPage() {
             opacity: 0.6;
           }
 
+          /* Sort indicator */
+          .table th[data-sorted="asc"]::after {
+            content: ' ▲';
+            font-size: 10px;
+            opacity: 0.7;
+            margin-left: 4px;
+          }
+
+          .table th[data-sorted="desc"]::after {
+            content: ' ▼';
+            font-size: 10px;
+            opacity: 0.7;
+            margin-left: 4px;
+          }
+
           /* Smooth transitions for all table elements */
           .table td {
-            transition: background-color 0.2s ease, color 0.2s ease;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+          }
+
+          /* Enhanced number display */
+          .table td:nth-child(3),
+          .table td:nth-child(4),
+          .table td:nth-child(6) {
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+            font-weight: 500;
+          }
+
+          /* Loading state styling */
+          .table tbody tr.loading {
+            opacity: 0.6;
+            pointer-events: none;
+          }
+
+          /* Empty state styling */
+          .table tbody:empty::after {
+            content: 'Nenhum dado disponível';
+            display: block;
+            padding: var(--space-32);
+            text-align: center;
+            color: var(--color-text-secondary);
+            font-size: 18px;
+          }
+
+          /* Responsive adjustments */
+          @media (max-width: 1200px) {
+            .table th,
+            .table td {
+              padding: var(--space-12) var(--space-16);
+              font-size: 16px;
+            }
+
+            .table th:nth-child(1),
+            .table td:nth-child(1) {
+              min-width: 150px;
+            }
+          }
+
+          @media (max-width: 768px) {
+            .table-container {
+              overflow-x: auto;
+            }
+
+            .table {
+              min-width: 800px;
+            }
+
+            .table th,
+            .table td {
+              padding: var(--space-10) var(--space-12);
+              font-size: 14px;
+            }
+
+            .risk-high,
+            .risk-medium,
+            .risk-low {
+              font-size: 12px;
+              padding: 3px 8px;
+            }
           }
 
           .insights-carousel {
@@ -2225,8 +2376,10 @@ export default function HierarchicalFeaturesPage() {
                     <td style={{ color: 'var(--color-text-secondary)', fontSize: '16px' }}>{levelLabels[node.level]}</td>
                     <td style={{ fontVariantNumeric: 'tabular-nums' }}>{node.demand.toLocaleString('pt-BR')}</td>
                     <td style={{ fontVariantNumeric: 'tabular-nums' }}>{node.forecast.toLocaleString('pt-BR')}</td>
-                    <td className={varianceClass}>
-                      {node.variancePct > 0 ? '+' : ''}{node.variancePct.toFixed(1)}%
+                    <td>
+                      <span className={`${varianceClass} ${Math.abs(node.variancePct) > 20 ? 'variance-extreme' : ''}`}>
+                        {node.variancePct > 0 ? '+' : ''}{node.variancePct.toFixed(1)}%
+                      </span>
                     </td>
                     <td style={{ fontVariantNumeric: 'tabular-nums' }}>{node.slaImpact.toFixed(2)}%</td>
                     <td className={riskClass}>

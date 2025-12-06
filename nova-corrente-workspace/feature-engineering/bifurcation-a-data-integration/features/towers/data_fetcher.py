@@ -214,7 +214,7 @@ class DataFetcher:
         df = pd.read_csv(filepath)
         logger.info(f"Loaded {len(df)} records from {filepath}")
         return df
-    
+
     def fetch_from_nova_corrente_datasets(self) -> pd.DataFrame:
         """
         Fetch tower location data from Nova Corrente processed datasets
