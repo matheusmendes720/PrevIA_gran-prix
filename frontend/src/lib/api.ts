@@ -639,6 +639,52 @@ class ApiClient {
     params.append('offset', offset.toString());
     return this.fetch(`/api/v1/features/regional?${params.toString()}`);
   }
+
+  // ==================== Market Intelligence Endpoints ====================
+
+  // Market Clusters
+  async getMarketClusters(): Promise<{ status: string; data: any[] }> {
+    return this.fetch('/api/v1/market-intelligence/clusters');
+  }
+
+  async getClusterDetails(clusterName: string): Promise<{ status: string; data: any }> {
+    return this.fetch(`/api/v1/market-intelligence/cluster/${clusterName}`);
+  }
+
+  async getTopPerformers(limit: number = 10): Promise<{ status: string; data: any[] }> {
+    return this.fetch(`/api/v1/market-intelligence/top-performers?limit=${limit}`);
+  }
+
+  // Strategic Recommendations
+  async getStrategicRecommendations(): Promise<{ status: string; data: any }> {
+    return this.fetch('/api/v1/market-intelligence/strategic-recommendations');
+  }
+
+  // Business Metrics
+  async getBusinessMetrics(): Promise<{ status: string; data: any }> {
+    return this.fetch('/api/v1/market-intelligence/business-metrics');
+  }
+
+  // Temporal Trends
+  async getTemporalTrends(): Promise<{ status: string; data: any[] }> {
+    return this.fetch('/api/v1/market-intelligence/temporal-trends');
+  }
+
+  // Predictive Analysis
+  async getPredictiveAnalysis(): Promise<{ status: string; data: any }> {
+    return this.fetch('/api/v1/market-intelligence/predictive-analysis');
+  }
+
+  // Alerts
+  async getMarketIntelligenceAlerts(severity?: string): Promise<{ status: string; data: any }> {
+    const params = severity ? `?severity=${severity}` : '';
+    return this.fetch(`/api/v1/market-intelligence/alerts${params}`);
+  }
+
+  // Data Stories
+  async getDataStory(clusterName: string): Promise<{ status: string; data: any }> {
+    return this.fetch(`/api/v1/market-intelligence/data-stories/${clusterName}`);
+  }
 }
 
 export const apiClient = new ApiClient();
