@@ -42,3 +42,5 @@ print("Encoding fixed for Windows compatibility")
 
 
 
+
+

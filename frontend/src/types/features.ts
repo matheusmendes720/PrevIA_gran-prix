@@ -372,6 +372,113 @@ export interface BusinessFeaturesResponse extends FeatureCategoryResponse<Busine
 export interface Top5FamiliesResponse extends FeatureCategoryResponse<Top5Family> {}
 export interface TierAnalyticsResponse extends FeatureCategoryResponse<TierAnalytics> {}
 
+// ==================== Market Intelligence Types ====================
+
+export interface MarketCluster {
+  name: string;
+  datasets: number;
+  avgMAPE: number;
+  avgR2: number;
+  topPerformers: Array<{
+    name: string;
+    mape: number;
+    r2: number;
+    status: string;
+  }>;
+  status: 'excellent' | 'good' | 'needs_improvement';
+}
+
+export interface DatasetPerformance {
+  name: string;
+  cluster: string;
+  mape: number;
+  r2: number;
+  reorder_point?: number;
+  status: 'excellent' | 'good' | 'needs_improvement';
+}
+
+export interface StrategicRecommendation {
+  id: string;
+  category: string;
+  priority: 'critical' | 'high' | 'medium' | 'low';
+  recommendation: string;
+  actionItems: string[];
+  impact?: string;
+  deadline?: string;
+  status: 'pending' | 'in_progress' | 'completed';
+}
+
+export interface MarketOpportunity {
+  category: string;
+  description: string;
+  priority: 'HIGH' | 'MEDIUM' | 'LOW';
+  action: string;
+}
+
+export interface MarketRisk {
+  category: string;
+  description: string;
+  severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+  impact: string;
+  mitigation: string;
+}
+
+export interface BusinessMetrics {
+  datasets_analyzed: number;
+  total_annual_savings: number;
+  roi_percent: number;
+  payback_period_months: number | null;
+  inventory_savings: number;
+  stockout_reduction: number;
+  operational_efficiency: number;
+  average_mape: number;
+  baseline_mape: number;
+  mape_improvement: number;
+}
+
+export interface PhaseMetrics {
+  phase: string;
+  avgMAPE: number;
+  mapeStd: number;
+  avgR2: number;
+  datasets: number;
+}
+
+export interface PredictiveAnalysis {
+  predictedMAPE: number;
+  predictedR2: number;
+  trend: 'improving' | 'stable' | 'declining';
+  historical: PhaseMetrics[];
+}
+
+export interface MarketIntelligenceAlert {
+  id: string;
+  severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+  category: string;
+  dataset: string;
+  model: string;
+  metric: string;
+  value: number;
+  threshold: number;
+  message: string;
+  recommendation: string;
+  status: 'pending' | 'acknowledged' | 'in_progress' | 'resolved';
+}
+
+export interface AlertsSummary {
+  total: number;
+  critical: number;
+  high: number;
+  medium: number;
+  low: number;
+}
+
+export interface DataStory {
+  cluster: string;
+  narrative: string;
+  format: 'markdown' | 'text';
+}
+
 
 
 

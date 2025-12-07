@@ -3374,3 +3374,6 @@
 (Background on this error at: https://sqlalche.me/e/20/e3q8)
 2025-11-19 12:45:42 - nova_corrente.database - ERROR - [database_service.py:268] - Database connection test failed: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente)")
 (Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-06 16:59:53 - nova_corrente.database - INFO - [database_service.py:66] - Database engine initialized successfully
+2025-12-06 17:00:02 - nova_corrente.database - ERROR - [database_service.py:268] - Database connection test failed: (pymysql.err.OperationalError) (1045, "Access denied for user 'root'@'localhost' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/20/e3q8)

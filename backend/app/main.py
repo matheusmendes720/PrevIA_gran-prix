@@ -35,6 +35,10 @@ from app.api.v1.routes import (
     logistics_features, regional_features,
     # Integration routes
     integration,
+    # Tower routes
+    towers,
+    # Market Intelligence routes
+    market_intelligence,
 )
 
 # Load environment variables - silently ignore parsing errors
@@ -98,6 +102,12 @@ api_v1_router.include_router(regional_features.router)
 
 # Include integration management router
 api_v1_router.include_router(integration.router)
+
+# Include tower routes
+api_v1_router.include_router(towers.router)
+
+# Include market intelligence routes
+api_v1_router.include_router(market_intelligence.router)
 
 # Mount the API v1 router
 app.include_router(api_v1_router)

@@ -220,9 +220,9 @@ export default function HierarchicalFeaturesPage() {
     }> = [];
 
     // Use API data if available, otherwise use mock
-    const hasApiData = (apiData.families.length > 0 && apiData.families.some(f => (f.total_demand || f.avg_demand_30d || 0) > 0)) ||
+    const hasApiData = (apiData.families.length > 0 && apiData.families.some(f => (f.total_demand || f.avg_demand_30d || 0) > 0)) ||                    
                        (apiData.sites.length > 0 && apiData.sites.some(s => (s.total_demand || s.avg_demand_30d || 0) > 0)) ||
-                       (apiData.suppliers.length > 0 && apiData.suppliers.some(s => (s as any).total_demand || (s as any).supplier_frequency || 0) > 0);
+                       (apiData.suppliers.length > 0 && apiData.suppliers.some(s => ((s as any).total_demand || (s as any).supplier_frequency || 0) > 0));
     const useMockData = !hasApiData;
     
     console.log('📊 Data source decision:', {
