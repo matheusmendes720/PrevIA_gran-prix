@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import Script from 'next/script';
 import dynamic from 'next/dynamic';
 import { generateMockTowers, generateMockStats, Tower } from './utils/mockTowerData';
@@ -78,7 +78,7 @@ export default function TowersPage() {
   
   // Map layers state
   const [baseMap, setBaseMap] = useState<'osm' | 'satellite' | 'terrain'>('osm');
-  const [showClusters, setShowClusters] = useState(false);
+  const [showClusters, setShowClusters] = useState(true); // Enabled by default for better visualization
   const [showZoneBoundaries, setShowZoneBoundaries] = useState(false);
   const [showCoverageRadius, setShowCoverageRadius] = useState(false);
   const [heatMapType, setHeatMapType] = useState<'coverage' | 'maintenance' | 'weather' | 'economic' | '5g' | null>(null);
@@ -117,11 +117,11 @@ export default function TowersPage() {
   const [alertFilter, setAlertFilter] = useState<'all' | 'critical' | 'warning' | 'info'>('all');
 
   // Color map for status
-  const statusColors = {
+  const statusColors = useMemo(() => ({
     active: '#10b981',
     maintenance: '#f97316',
     inactive: '#8892b0'
-  };
+  }), []);
 
   // Temporal animation
   const temporalAnimation = useTemporalAnimation({
@@ -140,7 +140,7 @@ export default function TowersPage() {
         setLoading(true);
         setError(null);
         
-        // Generate mock towers (18,000)
+        // Generate mock towers (18,500)
         const mockTowers = generateMockTowers();
         setTowers(mockTowers);
         
@@ -168,6 +168,7 @@ export default function TowersPage() {
         setZoneFilters(initialZoneFilters);
         
         console.log('✅ Loaded', mockTowers.length, 'mock towers');
+        console.log('📍 Sample coordinates:', mockTowers.slice(0, 5).map(t => `${t.id}: (${t.lat.toFixed(4)}, ${t.lng.toFixed(4)})`));
       } catch (err) {
         console.error('Error loading mock towers:', err);
         setError('Erro ao carregar dados');
@@ -243,8 +244,24 @@ export default function TowersPage() {
     towers: filteredTowers,
   });
 
+  // Show tower info handler
+  const showTowerInfo = useCallback((tower: Tower) => {
+    setSelectedTowerId(tower.id);
+    const marker = markersRef.current[tower.id];
+    if (marker) {
+      marker.setRadius(10);
+      marker.setStyle({ weight: 3 });
+      Object.entries(markersRef.current).forEach(([id, m]: [string, any]) => {
+        if (id !== tower.id) {
+          m.setRadius(6);
+          m.setStyle({ weight: 2 });
+        }
+      });
+    }
+  }, []);
+
   // Add markers to map with clustering
-  const addMarkersToMap = (towersToShow: Tower[]) => {
+  const addMarkersToMap = useCallback((towersToShow: Tower[]) => {
     if (!mapRef.current || typeof window === 'undefined') return;
     const L = (window as any).L;
     if (!L) return;
@@ -263,9 +280,10 @@ export default function TowersPage() {
     });
     markersRef.current = {};
 
-    // Create marker cluster group if available
+    // Create marker cluster group if clustering is enabled and available
     const MarkerClusterGroup = (L as any).markerClusterGroup;
-    const clusterGroup = MarkerClusterGroup ? new MarkerClusterGroup({
+    const shouldCluster = showClusters && MarkerClusterGroup;
+    const clusterGroup = shouldCluster ? new MarkerClusterGroup({
       maxClusterRadius: 50,
       spiderfyOnMaxZoom: true,
       showCoverageOnHover: false,
@@ -284,8 +302,14 @@ export default function TowersPage() {
       },
     }) : null;
 
-    // Create markers
+    // Create markers for all towers
     towersToShow.forEach(tower => {
+      // Validate coordinates
+      if (isNaN(tower.lat) || isNaN(tower.lng) || tower.lat === 0 || tower.lng === 0) {
+        console.warn(`⚠️ Invalid coordinates for tower ${tower.id}: lat=${tower.lat}, lng=${tower.lng}`);
+        return; // Skip invalid coordinates
+      }
+
       const marker = L.circleMarker([tower.lat, tower.lng], {
         radius: 6,
         fillColor: statusColors[tower.status],
@@ -299,7 +323,8 @@ export default function TowersPage() {
         <div style="font-size: 12px; color: #0a192f;">
           <strong>${tower.id}</strong><br>
           Region: ${tower.region}<br>
-          Height: ${tower.height}m<br>
+          State: ${tower.stateName || tower.state}<br>
+          Height: ${tower.height.toFixed(1)}m<br>
           Status: <strong>${tower.status.toUpperCase()}</strong>
         </div>
       `);
@@ -307,7 +332,7 @@ export default function TowersPage() {
       marker.on('click', () => showTowerInfo(tower));
       markersRef.current[tower.id] = marker;
       
-      // Add to cluster group if available, otherwise add directly to map
+      // Add to cluster group if clustering enabled, otherwise add directly to map
       if (clusterGroup) {
         clusterGroup.addLayer(marker);
       } else {
@@ -315,27 +340,22 @@ export default function TowersPage() {
       }
     });
 
-    // Add cluster group to map
+    // Add cluster group to map if clustering enabled
     if (clusterGroup) {
       clusterGroup.addTo(mapRef.current);
       markerClusterRef.current = clusterGroup;
     }
-  };
 
-  const showTowerInfo = (tower: Tower) => {
-    setSelectedTowerId(tower.id);
-    const marker = markersRef.current[tower.id];
-    if (marker) {
-      marker.setRadius(10);
-      marker.setStyle({ weight: 3 });
-      Object.entries(markersRef.current).forEach(([id, m]: [string, any]) => {
-        if (id !== tower.id) {
-          m.setRadius(6);
-          m.setStyle({ weight: 2 });
-        }
-      });
+    // Fit map bounds to show all markers
+    if (towersToShow.length > 0 && mapRef.current) {
+      try {
+        const bounds = L.latLngBounds(towersToShow.map(t => [t.lat, t.lng]));
+        mapRef.current.fitBounds(bounds, { padding: [50, 50], maxZoom: 6 });
+      } catch (e) {
+        console.warn('Could not fit bounds:', e);
+      }
     }
-  };
+  }, [showTowerInfo, statusColors, showClusters]);
 
   // Filter towers with all filters
   useEffect(() => {
@@ -399,10 +419,12 @@ export default function TowersPage() {
 
     setFilteredTowers(filtered);
     
-    if (isInitialized) {
+    // Add markers to map when initialized and we have filtered towers
+    if (isInitialized && filtered.length > 0) {
+      console.log('🗺️ Updating map with', filtered.length, 'filtered towers');
       addMarkersToMap(filtered);
     }
-  }, [towers, filters, zoneFilters, searchTerm, temporalFilters, isInitialized]);
+  }, [towers, filters, zoneFilters, searchTerm, temporalFilters, isInitialized, addMarkersToMap]);
 
   useEffect(() => {
     setStats({
@@ -434,7 +456,7 @@ export default function TowersPage() {
         href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css"
       />
 
-      <div className="towers-container flex h-[calc(100vh-200px)] relative">
+      <div className="towers-container flex h-screen relative">
         {/* Mobile Menu Toggle */}
         {isMobile && (
           <button
@@ -513,15 +535,15 @@ export default function TowersPage() {
           </div>
 
           {/* Tab Navigation */}
-          <div className="flex gap-2 mb-4 border-b border-brand-cyan/20">
+          <div className="grid grid-cols-3 gap-2 mb-4 pb-2 border-b border-brand-cyan/20">
             {(['filters', 'weather', 'temporal', 'ml', 'layers'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setSidebarTab(tab)}
-                className={`px-3 py-2 text-xs font-semibold transition capitalize ${
+                className={`px-2 py-1.5 text-xs font-semibold transition capitalize rounded ${
                   sidebarTab === tab
-                    ? 'text-brand-cyan border-b-2 border-brand-cyan'
-                    : 'text-brand-slate hover:text-brand-lightest-slate'
+                    ? 'bg-brand-cyan text-white'
+                    : 'bg-brand-light-navy/50 text-brand-slate hover:bg-brand-light-navy hover:text-brand-lightest-slate'
                 }`}
               >
                 {tab}

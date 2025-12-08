@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { getMockRealtimeWeather, getMockClimateRisks, WeatherData, ClimateRisk } from '../utils/mockWeatherData';
 
 interface WeatherLayerProps {
@@ -62,7 +62,7 @@ export default function WeatherLayer({ map, towers, enabled, metric }: WeatherLa
     };
 
     loadWeatherData();
-  }, [enabled, map, towers]);
+  }, [enabled, map, towers, clearLayers]);
 
   // Render weather indicators on map
   useEffect(() => {
@@ -83,9 +83,9 @@ export default function WeatherLayer({ map, towers, enabled, metric }: WeatherLa
     return () => {
       clearLayers();
     };
-  }, [enabled, map, weatherStations, metric]);
+  }, [enabled, map, weatherStations, metric, clearLayers]);
 
-  const clearLayers = () => {
+  const clearLayers = useCallback(() => {
     layersRef.current.forEach((layer) => {
       if (map) map.removeLayer(layer);
     });
@@ -95,7 +95,7 @@ export default function WeatherLayer({ map, towers, enabled, metric }: WeatherLa
       if (map) map.removeLayer(marker);
     });
     markersRef.current = {};
-  };
+  }, [map]);
 
   const renderWeatherIndicator = (
     L: any,

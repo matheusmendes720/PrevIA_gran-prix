@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { getMockHourlyForecast, WeatherForecast } from '../utils/mockWeatherData';
 
 interface WeatherForecastAnimationProps {
@@ -24,6 +24,14 @@ export default function WeatherForecastAnimation({
   const [loading, setLoading] = useState(false);
   const markersRef = useRef<{ [key: string]: any }>({});
   const animationIntervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Define clearMarkers first
+  const clearMarkers = useCallback(() => {
+    Object.values(markersRef.current).forEach((marker: any) => {
+      if (map) map.removeLayer(marker);
+    });
+    markersRef.current = {};
+  }, [map]);
 
   // Load forecasts for sampled towers
   useEffect(() => {
@@ -61,7 +69,7 @@ export default function WeatherForecastAnimation({
     };
 
     loadForecasts();
-  }, [enabled, map, towers]);
+  }, [enabled, map, towers, clearMarkers]);
 
   // Animation loop
   useEffect(() => {
@@ -77,10 +85,6 @@ export default function WeatherForecastAnimation({
       setCurrentIndex((prevIndex) => {
         const maxIndex = Math.max(...Array.from(forecasts.values()).map(f => f.length - 1));
         const newIndex = prevIndex >= maxIndex ? 0 : prevIndex + 1;
-        
-        // Update markers for current forecast step
-        updateMarkers(newIndex);
-        
         return newIndex;
       });
     };
@@ -93,16 +97,16 @@ export default function WeatherForecastAnimation({
         animationIntervalRef.current = null;
       }
     };
-  }, [enabled, isPlaying, forecasts, animationSpeed]);
+  }, [enabled, isPlaying, forecasts, animationSpeed, updateMarkers]);
 
   // Update markers when index changes
   useEffect(() => {
     if (enabled && forecasts.size > 0) {
       updateMarkers(currentIndex);
     }
-  }, [currentIndex, enabled, forecasts]);
+  }, [currentIndex, enabled, forecasts, updateMarkers]);
 
-  const updateMarkers = (index: number) => {
+  const updateMarkers = useCallback((index: number) => {
     if (!map) return;
     const L = (window as any).L;
     if (!L) return;
@@ -185,14 +189,7 @@ export default function WeatherForecastAnimation({
 
       onForecastUpdate?.(forecast, index);
     });
-  };
-
-  const clearMarkers = () => {
-    Object.values(markersRef.current).forEach((marker: any) => {
-      if (map) map.removeLayer(marker);
-    });
-    markersRef.current = {};
-  };
+  }, [map, forecasts, towers, clearMarkers, onForecastUpdate]);
 
   const toggleAnimation = () => {
     setIsPlaying(!isPlaying);
