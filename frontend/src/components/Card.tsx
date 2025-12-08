@@ -12,7 +12,7 @@ const Card: React.FC<CardProps> = ({ children, className = '', onClick, style })
   return (
     <div 
       onClick={onClick}
-      className={`glass-card rounded-xl p-6 animate-subtle-glow ${className}`}
+      className={`glass-card rounded-xl p-4 animate-subtle-glow ${className}`}
       style={style}
     >
       {children}

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { weatherService, HistoricalClimateData } from '@/services/weatherService';
+import { getMockHistoricalClimate, HistoricalClimateData } from '../utils/mockWeatherData';
 
 interface ClimateTrendsProps {
   region?: string;
@@ -15,10 +15,10 @@ export default function ClimateTrends({ region, startDate, endDate }: ClimateTre
   const [selectedMetric, setSelectedMetric] = useState<'temperature' | 'precipitation' | 'humidity' | 'wind'>('temperature');
 
   useEffect(() => {
-    const loadData = async () => {
+    const loadData = () => {
       setLoading(true);
       try {
-        const climateData = await weatherService.getHistoricalClimate(startDate, endDate);
+        const climateData = getMockHistoricalClimate(startDate, endDate);
         setData(climateData);
       } catch (error) {
         console.error('Error loading climate trends:', error);

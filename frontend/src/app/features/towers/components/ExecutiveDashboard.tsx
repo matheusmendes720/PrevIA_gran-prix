@@ -1,58 +1,84 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { towerService, TowerStats } from '@/services/towerService';
+import React, { useMemo } from 'react';
+import { generateMockStats, Tower } from '../utils/mockTowerData';
 
 interface ExecutiveDashboardProps {
   className?: string;
+  towers: Tower[];
 }
 
-export default function ExecutiveDashboard({ className }: ExecutiveDashboardProps) {
-  const [stats, setStats] = useState<TowerStats | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [regionStats, setRegionStats] = useState<any[]>([]);
+interface TowerStats {
+  total_towers: number;
+  by_status?: Record<string, number>;
+  by_priority?: Record<string, number>;
+  by_region?: Record<string, number>;
+  by_state?: Record<string, number>;
+  by_zone?: Record<string, number>;
+  average_height?: number;
+  average_signal_strength?: number;
+  average_uptime?: number;
+}
 
-  useEffect(() => {
-    const loadData = async () => {
-      setLoading(true);
-      try {
-        const [statsData, regionData] = await Promise.all([
-          towerService.getStats(),
-          towerService.getStatsByRegion(),
-        ]);
-        setStats(statsData);
-        setRegionStats(regionData);
-      } catch (error) {
-        console.error('Error loading executive dashboard data:', error);
-        // Set default stats on error
-        setStats({
-          total_towers: 0,
-          by_status: {},
-          by_priority: {},
-          by_region: {},
-          by_state: {},
-          by_zone: {},
-        });
-        setRegionStats([]);
-      } finally {
-        setLoading(false);
-      }
-    };
+export default function ExecutiveDashboard({ className, towers }: ExecutiveDashboardProps) {
+  // Generate stats from towers
+  const stats = useMemo(() => {
+    if (towers.length === 0) {
+      return {
+        total_towers: 0,
+        by_status: {},
+        by_priority: {},
+        by_region: {},
+        by_state: {},
+        by_zone: {},
+      } as TowerStats;
+    }
+    return generateMockStats(towers);
+  }, [towers]);
 
-    loadData();
-  }, []);
+  // Generate region stats
+  const regionStats = useMemo(() => {
+    if (towers.length === 0) return [];
+    
+    const regionMap = new Map<string, { region: string; tower_count: number; total_height: number; total_signal: number; total_uptime: number; count: number }>();
+    
+    towers.forEach(tower => {
+      const existing = regionMap.get(tower.region) || {
+        region: tower.region,
+        tower_count: 0,
+        total_height: 0,
+        total_signal: 0,
+        total_uptime: 0,
+        count: 0,
+      };
+      
+      existing.tower_count++;
+      existing.total_height += tower.height;
+      existing.total_signal += tower.signalStrength;
+      existing.total_uptime += tower.uptime;
+      existing.count++;
+      
+      regionMap.set(tower.region, existing);
+    });
+    
+    return Array.from(regionMap.values()).map(r => ({
+      region: r.region,
+      tower_count: r.tower_count,
+      average_height: r.count > 0 ? r.total_height / r.count : 0,
+      average_signal_strength: r.count > 0 ? r.total_signal / r.count : 0,
+      average_uptime: r.count > 0 ? r.total_uptime / r.count : 0,
+    }));
+  }, [towers]);
 
-  if (loading) {
+  if (!stats || stats.total_towers === 0) {
     return (
       <div className={`bg-brand-navy/90 backdrop-blur-xl border border-brand-cyan/40 rounded-lg p-6 ${className}`}>
         <div className="flex items-center justify-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-cyan"></div>
+          <div className="text-brand-slate">No data available</div>
         </div>
       </div>
     );
   }
-
-  if (!stats) return null;
 
   // Calculate KPIs
   const networkHealthScore = Math.round(

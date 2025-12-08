@@ -1,4 +1,4 @@
-![1765046609679](image/TOWER_LOCATION_SYSTEM_COMPLETE_REPORT/1765046609679.png)![1765051898326](image/TOWER_LOCATION_SYSTEM_COMPLETE_REPORT/1765051898326.png)# 🏗️ Tower Location System - Complete Technical Report
+![1765046609679](./images/1765046609679.png)![1765051898326](./images/1765051898326.png)# 🏗️ Tower Location System - Complete Technical Report
 
 **Project**: Nova Corrente Tower Location Extraction & Coverage Maximization System  
 **Version**: 7.2.0 Ultimate Complete  

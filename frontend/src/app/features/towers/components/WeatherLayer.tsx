@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { weatherService, WeatherData, ClimateRisk } from '@/services/weatherService';
+import { getMockRealtimeWeather, getMockClimateRisks, WeatherData, ClimateRisk } from '../utils/mockWeatherData';
 
 interface WeatherLayerProps {
   map: any; // Leaflet map instance
@@ -36,26 +36,22 @@ export default function WeatherLayer({ map, towers, enabled, metric }: WeatherLa
         // Sample towers for weather stations (every 10th tower to avoid overload)
         const sampledTowers = towers.filter((_, index) => index % 10 === 0).slice(0, 50);
         
-        const stations: WeatherStation[] = await Promise.all(
-          sampledTowers.map(async (tower) => {
-            try {
-              const [weather, risk] = await Promise.all([
-                weatherService.getRealtimeWeather(tower.lat, tower.lng),
-                weatherService.getClimateRisks(tower.lat, tower.lng),
-              ]);
-              
-              return {
-                lat: tower.lat,
-                lng: tower.lng,
-                data: weather,
-                risk,
-              };
-            } catch (error) {
-              console.error(`Error loading weather for tower ${tower.id}:`, error);
-              return null;
-            }
-          })
-        );
+        const stations: WeatherStation[] = sampledTowers.map((tower) => {
+          try {
+            const weather = getMockRealtimeWeather(tower.lat, tower.lng);
+            const risk = getMockClimateRisks(tower.lat, tower.lng);
+            
+            return {
+              lat: tower.lat,
+              lng: tower.lng,
+              data: weather,
+              risk,
+            };
+          } catch (error) {
+            console.error(`Error loading weather for tower ${tower.id}:`, error);
+            return null;
+          }
+        }).filter((s): s is WeatherStation => s !== null);
 
         setWeatherStations(stations.filter((s): s is WeatherStation => s !== null));
       } catch (error) {

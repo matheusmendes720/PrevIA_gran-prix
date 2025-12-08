@@ -25,8 +25,8 @@ const COLORS = {
 const OperationalStatus: React.FC<OperationalStatusProps> = ({ data, onSliceClick, activeFilter }) => {
     return (
         <Card className="h-full flex flex-col overflow-hidden">
-            <h3 className="text-lg font-bold text-brand-lightest-slate mb-4">Status Operacional</h3>
-            <div className="flex-grow min-h-[400px] w-full">
+            <h3 className="text-lg font-bold text-brand-lightest-slate mb-3">Status Operacional</h3>
+            <div className="flex-grow min-h-[320px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                         <Pie
@@ -55,7 +55,7 @@ const OperationalStatus: React.FC<OperationalStatusProps> = ({ data, onSliceClic
                             layout="vertical"
                             align="right"
                             verticalAlign="middle"
-                            wrapperStyle={{ color: '#a8b2d1', fontSize: '18px' }}
+                            wrapperStyle={{ color: '#a8b2d1', fontSize: '14px' }}
                             formatter={(value, entry: any) => (
                                 <span className={`transition-opacity ${activeFilter === null || activeFilter === entry.payload.level ? 'opacity-100' : 'opacity-50'}`}>
                                     {value}: <span className="font-bold text-brand-lightest-slate">{entry.payload?.value}</span>

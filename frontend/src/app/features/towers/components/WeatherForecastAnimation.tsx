@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { weatherService, WeatherForecast } from '@/services/weatherService';
+import { getMockHourlyForecast, WeatherForecast } from '../utils/mockWeatherData';
 
 interface WeatherForecastAnimationProps {
   map: any; // Leaflet map instance
@@ -32,26 +32,24 @@ export default function WeatherForecastAnimation({
       return;
     }
 
-    const loadForecasts = async () => {
+    const loadForecasts = () => {
       setLoading(true);
       try {
-        // Sample towers (every 20th tower to avoid API rate limits)
+        // Sample towers (every 20th tower for performance)
         const sampledTowers = towers.filter((_, index) => index % 20 === 0).slice(0, 30);
         
         const forecastMap = new Map<string, WeatherForecast[]>();
         
-        await Promise.all(
-          sampledTowers.map(async (tower) => {
-            try {
-              const hourlyForecast = await weatherService.getHourlyForecast(tower.lat, tower.lng);
-              if (hourlyForecast.length > 0) {
-                forecastMap.set(tower.id, hourlyForecast);
-              }
-            } catch (error) {
-              console.error(`Error loading forecast for tower ${tower.id}:`, error);
+        sampledTowers.forEach((tower) => {
+          try {
+            const hourlyForecast = getMockHourlyForecast(tower.lat, tower.lng);
+            if (hourlyForecast.length > 0) {
+              forecastMap.set(tower.id, hourlyForecast);
             }
-          })
-        );
+          } catch (error) {
+            console.error(`Error loading forecast for tower ${tower.id}:`, error);
+          }
+        });
 
         setForecasts(forecastMap);
         setCurrentIndex(0);
