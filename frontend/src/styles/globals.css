@@ -5,7 +5,7 @@
 /* Nova Corrente Theme */
 @layer base {
   html {
-    font-size: 16px; /* Standard base font size */
+    font-size: 15px; /* Balanced size - slightly reduced from 16px */
   }
   
   html, body {

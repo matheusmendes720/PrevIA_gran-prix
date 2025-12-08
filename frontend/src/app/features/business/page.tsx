@@ -1239,7 +1239,7 @@ export default function BusinessFeaturesPage() {
 
           .business-header h1 {
             margin: 0 0 var(--space-8) 0;
-            font-size: 28px;
+            font-size: 26px;
             font-weight: 600;
             color: var(--color-text);
           }
@@ -1247,7 +1247,7 @@ export default function BusinessFeaturesPage() {
           .business-header p {
             margin: 0;
             color: var(--color-text-secondary);
-            font-size: 18px;
+            font-size: 17px;
             line-height: 1.6;
           }
 
@@ -1274,7 +1274,7 @@ export default function BusinessFeaturesPage() {
           }
 
           .metric-card .label {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 500;
             text-transform: uppercase;
             color: var(--color-text-secondary);
@@ -1283,14 +1283,14 @@ export default function BusinessFeaturesPage() {
           }
 
           .metric-card .value {
-            font-size: 28px;
+            font-size: 26px;
             font-weight: 600;
             color: var(--color-primary);
             margin-bottom: var(--space-4);
           }
 
           .metric-card .unit {
-            font-size: 18px;
+            font-size: 17px;
             color: var(--color-text-secondary);
           }
 
@@ -1306,14 +1306,14 @@ export default function BusinessFeaturesPage() {
           .narrative-box h3 {
             margin: 0 0 var(--space-12) 0;
             color: var(--color-primary);
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 600;
           }
 
           .narrative-box p {
             margin: 0;
             color: var(--color-text);
-            font-size: 18px;
+            font-size: 17px;
           }
 
           .tabs-container {
@@ -1331,7 +1331,7 @@ export default function BusinessFeaturesPage() {
             border-bottom: 2px solid transparent;
             color: var(--color-text-secondary);
             cursor: pointer;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 500;
             transition: all 0.3s ease;
             position: relative;
@@ -1350,7 +1350,7 @@ export default function BusinessFeaturesPage() {
           .charts-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
-            gap: var(--space-24);
+            gap: var(--space-32);
             margin-bottom: var(--space-32);
           }
 
@@ -1358,7 +1358,7 @@ export default function BusinessFeaturesPage() {
             background: var(--color-surface);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-lg);
-            padding: var(--space-20);
+            padding: var(--space-24);
             position: relative;
             min-height: 420px;
             display: flex;
@@ -1370,7 +1370,7 @@ export default function BusinessFeaturesPage() {
           .chart-title {
             font-size: 18px;
             font-weight: 600;
-            margin-bottom: var(--space-16);
+            margin-bottom: var(--space-20);
             color: var(--color-text);
             width: 100%;
             flex-shrink: 0;
@@ -1379,7 +1379,7 @@ export default function BusinessFeaturesPage() {
           .chart-canvas {
             flex: 1;
             position: relative;
-            min-height: 300px;
+            min-height: 320px;
           }
 
           .chart-canvas canvas {
@@ -1390,10 +1390,10 @@ export default function BusinessFeaturesPage() {
           .section-title {
             font-size: 20px;
             font-weight: 600;
-            margin: var(--space-32) 0 var(--space-16) 0;
+            margin: var(--space-32) 0 var(--space-20) 0;
             color: var(--color-text);
             border-bottom: 2px solid var(--color-primary);
-            padding-bottom: var(--space-12);
+            padding-bottom: var(--space-16);
             width: 100%;
             display: block;
           }
@@ -1436,11 +1436,11 @@ export default function BusinessFeaturesPage() {
             font-weight: 600;
             color: var(--color-primary);
             margin-bottom: var(--space-12);
-            font-size: 18px;
+            font-size: 17px;
           }
 
           .card-value {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 600;
             margin-bottom: var(--space-8);
           }
@@ -1454,7 +1454,7 @@ export default function BusinessFeaturesPage() {
           }
 
           .card-description {
-            font-size: 16px;
+            font-size: 15px;
             color: var(--color-text-secondary);
             margin-top: var(--space-12);
             padding-top: var(--space-12);
@@ -1471,7 +1471,7 @@ export default function BusinessFeaturesPage() {
           }
 
           .carousel-title {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 600;
             margin-bottom: var(--space-16);
             color: var(--color-primary);
@@ -1498,7 +1498,7 @@ export default function BusinessFeaturesPage() {
             border: 1px solid var(--color-primary);
             color: var(--color-primary);
             cursor: pointer;
-            font-size: 18px;
+            font-size: 17px;
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
@@ -1521,17 +1521,17 @@ export default function BusinessFeaturesPage() {
             font-weight: 600;
             color: var(--color-primary);
             margin-bottom: var(--space-8);
-            font-size: 18px;
+            font-size: 17px;
           }
 
           .insight-description {
-            font-size: 18px;
+            font-size: 17px;
             color: var(--color-text);
             margin-bottom: var(--space-8);
           }
 
           .insight-recommendation {
-            font-size: 18px;
+            font-size: 17px;
             color: var(--color-teal-300);
             font-weight: 500;
           }
@@ -1580,7 +1580,7 @@ export default function BusinessFeaturesPage() {
           .table td {
             padding: var(--space-16) var(--space-20);
             border-bottom: 1px solid var(--color-border);
-            font-size: 18px;
+            font-size: 17px;
           }
 
           .table tbody tr:hover {
@@ -1610,18 +1610,18 @@ export default function BusinessFeaturesPage() {
           }
 
           .cta-icon {
-            font-size: 28px;
+            font-size: 26px;
             margin-bottom: var(--space-8);
           }
 
           .cta-text {
             color: var(--color-primary);
             font-weight: 600;
-            font-size: 18px;
+            font-size: 17px;
           }
 
           .cta-subtext {
-            font-size: 18px;
+            font-size: 17px;
             color: var(--color-text-secondary);
             margin-top: var(--space-8);
           }
@@ -1647,7 +1647,7 @@ export default function BusinessFeaturesPage() {
             transform: translateX(-50%) translateY(-5px);
             width: 360px;
             max-width: 90vw;
-            font-size: 16px;
+            font-size: 15px;
             line-height: 1.7;
             border: 2px solid var(--color-primary);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(50, 184, 198, 0.2);
@@ -1686,7 +1686,7 @@ export default function BusinessFeaturesPage() {
           }
 
           .educational-title {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 600;
             color: var(--color-primary);
             margin-bottom: var(--space-24);
@@ -1716,14 +1716,14 @@ export default function BusinessFeaturesPage() {
           }
 
           .educational-card-title {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 600;
             color: var(--color-primary);
             margin-bottom: var(--space-12);
           }
 
           .educational-text {
-            font-size: 18px;
+            font-size: 17px;
             color: var(--color-text);
             line-height: 1.7;
             margin-bottom: var(--space-12);
@@ -1734,7 +1734,7 @@ export default function BusinessFeaturesPage() {
           }
 
           .educational-list {
-            font-size: 18px;
+            font-size: 17px;
             color: var(--color-text);
             line-height: 1.8;
             margin: var(--space-12) 0;
