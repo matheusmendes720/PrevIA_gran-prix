@@ -69,14 +69,14 @@ export default function MainPage() {
             isCollapsed={isSidebarCollapsed}
             onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
           />
-          <main className="flex-1 p-3 sm:p-4 lg:p-5">
+          <main className="flex-1 p-4 sm:p-5 lg:p-6">
             <Header
               title={currentPageDetails.title}
               subtitle={currentPageDetails.subtitle}
               searchTerm={searchTerm}
               setSearchTerm={setSearchTerm}
             />
-            <div className="mt-4 animate-fade-in-up" key={activePage}>
+            <div className="mt-5 animate-fade-in-up" key={activePage}>
               {renderContent()}
             </div>
           </main>

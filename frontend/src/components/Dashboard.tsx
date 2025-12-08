@@ -159,35 +159,35 @@ const Dashboard: React.FC<DashboardProps> = ({ searchTerm, onSelectAlert }) => {
     }, []);
 
     return (
-        <div className="w-full space-y-4">
+        <div className="w-full space-y-6">
             {/* Dashboard Header with Controls */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 animate-fade-in-up">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 animate-fade-in-up">
                 <div>
-                    <h2 className="text-xl font-bold text-brand-lightest-slate">Visão Geral</h2>
-                    <p className="text-xs text-brand-slate">Monitoramento em tempo real da operação</p>
+                    <h2 className="text-xl font-bold text-brand-lightest-slate mb-1">Visão Geral</h2>
+                    <p className="text-sm text-brand-slate">Monitoramento em tempo real da operação</p>
                 </div>
                 <div className="flex items-center gap-2">
-                    <div className="flex items-center gap-1.5 text-xs text-brand-slate">
-                        <ClockIcon className="w-3.5 h-3.5" />
+                    <div className="flex items-center gap-2 text-xs text-brand-slate">
+                        <ClockIcon className="w-4 h-4" />
                         <span>Atualizado {formatLastRefresh()}</span>
                     </div>
                     <button
                         onClick={refreshData}
                         disabled={isRefreshing}
-                        className="px-3 py-1.5 bg-brand-light-navy text-brand-cyan hover:bg-brand-navy rounded-lg transition-colors flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                        className="px-4 py-2 bg-brand-light-navy text-brand-cyan hover:bg-brand-navy rounded-lg transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                     >
-                        <RefreshIcon className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
+                        <RefreshIcon className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
                         <span className="hidden sm:inline">Atualizar</span>
                     </button>
-                    <button className="px-3 py-1.5 bg-brand-cyan text-brand-navy hover:bg-opacity-80 rounded-lg transition-colors flex items-center gap-1.5 font-semibold text-sm">
-                        <DownloadIcon className="w-3.5 h-3.5" />
+                    <button className="px-4 py-2 bg-brand-cyan text-brand-navy hover:bg-opacity-80 rounded-lg transition-colors flex items-center gap-2 font-semibold text-sm">
+                        <DownloadIcon className="w-4 h-4" />
                         <span className="hidden sm:inline">Exportar</span>
                     </button>
                 </div>
             </div>
 
             {/* KPI Cards with Enhanced Animation */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {kpiMetrics.map((kpi, index) => (
                      <div key={index} className="animate-fade-in-up" style={{ animationDelay: `${index * 100}ms` }}>
                         <KpiCard data={kpi} />
@@ -195,7 +195,7 @@ const Dashboard: React.FC<DashboardProps> = ({ searchTerm, onSelectAlert }) => {
                 ))}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="lg:col-span-2 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
                     <DemandForecastChart data={forecastData} />
                 </div>
@@ -204,7 +204,7 @@ const Dashboard: React.FC<DashboardProps> = ({ searchTerm, onSelectAlert }) => {
                 </div>
             </div>
 
-             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 animate-fade-in-up" style={{ animationDelay: '700ms' }}>
+             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fade-in-up" style={{ animationDelay: '700ms' }}>
                 <div className="lg:col-span-2">
                     <AlertsTable 
                         alerts={filteredAlerts} 

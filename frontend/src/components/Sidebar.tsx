@@ -69,10 +69,10 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage, setActivePage, isCollapse
         {onToggleCollapse && (
           <button
             onClick={onToggleCollapse}
-            className="p-2 rounded-lg hover:bg-brand-light-navy/50 text-brand-slate hover:text-brand-cyan transition-colors flex-shrink-0"
+            className="p-1.5 rounded-lg hover:bg-brand-light-navy/50 text-brand-slate hover:text-brand-cyan transition-colors flex-shrink-0"
             title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
-            {isCollapsed ? <MenuIcon className="w-5 h-5" /> : <ChevronLeftIcon className="w-5 h-5" />}
+            {isCollapsed ? <MenuIcon className="w-4 h-4" /> : <ChevronLeftIcon className="w-4 h-4" />}
           </button>
         )}
       </div>
@@ -122,9 +122,9 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage, setActivePage, isCollapse
               })}
             </nav>
           </div>
-          <div className="absolute bottom-4 left-4 right-4 p-4 rounded-lg glass-card text-center animate-subtle-glow">
-            <h3 className="font-bold text-brand-lightest-slate">Upgrade to Pro</h3>
-            <p className="text-sm text-brand-slate mt-1 mb-3">Get access to all features and advanced analytics.</p>
+          <div className="absolute bottom-3.5 left-3.5 right-3.5 p-3.5 rounded-lg glass-card text-center animate-subtle-glow">
+            <h3 className="font-bold text-brand-lightest-slate text-sm">Upgrade to Pro</h3>
+            <p className="text-xs text-brand-slate mt-1 mb-2.5">Get access to all features and advanced analytics.</p>
             <button className="w-full bg-brand-cyan text-brand-navy font-bold py-2 px-4 rounded-lg hover:bg-opacity-80 transition-all duration-300 shadow-lg shadow-brand-cyan/20 hover:shadow-brand-cyan/40">
                 Upgrade
             </button>

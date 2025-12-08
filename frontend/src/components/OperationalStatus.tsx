@@ -25,7 +25,7 @@ const COLORS = {
 const OperationalStatus: React.FC<OperationalStatusProps> = ({ data, onSliceClick, activeFilter }) => {
     return (
         <Card className="h-full flex flex-col overflow-hidden">
-            <h3 className="text-lg font-bold text-brand-lightest-slate mb-3">Status Operacional</h3>
+            <h3 className="text-lg font-bold text-brand-lightest-slate mb-4">Status Operacional</h3>
             <div className="flex-grow min-h-[320px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
