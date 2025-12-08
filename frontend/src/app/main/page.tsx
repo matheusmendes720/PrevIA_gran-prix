@@ -1,14 +1,25 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, Suspense } from 'react';
+import dynamic from 'next/dynamic';
 import Sidebar from '../../components/Sidebar';
-import Dashboard from '../../components/Dashboard';
-import Reports from '../../components/Reports';
-import Analytics from '../../components/Analytics';
-import Settings from '../../components/Settings';
 import Header from '../../components/Header';
 import { ToastProvider } from '../../contexts/ToastContext';
 import ToastContainer from '../../components/ToastContainer';
+
+// Lazy load page components for better code splitting
+const Dashboard = dynamic(() => import('../../components/Dashboard'), {
+  loading: () => <div className="animate-pulse space-y-4 p-6"><div className="h-64 bg-brand-navy/50 rounded-lg"></div></div>,
+});
+const Reports = dynamic(() => import('../../components/Reports'), {
+  loading: () => <div className="animate-pulse space-y-4 p-6"><div className="h-64 bg-brand-navy/50 rounded-lg"></div></div>,
+});
+const Analytics = dynamic(() => import('../../components/Analytics'), {
+  loading: () => <div className="animate-pulse space-y-4 p-6"><div className="h-64 bg-brand-navy/50 rounded-lg"></div></div>,
+});
+const Settings = dynamic(() => import('../../components/Settings'), {
+  loading: () => <div className="animate-pulse space-y-4 p-6"><div className="h-64 bg-brand-navy/50 rounded-lg"></div></div>,
+});
 
 const pageDetails = {
   'Dashboard': { title: 'Dashboard de Análise Preditiva', subtitle: 'Bem-vindo, aqui está um resumo da sua operação.' },
@@ -32,17 +43,17 @@ export default function MainPage() {
     }
   }, []);
 
-  const handlePageChange = (page: string) => {
+  const handlePageChange = useCallback((page: string) => {
     setAnalyticsTargetState(null);
     setActivePage(page);
-  };
+  }, []);
 
-  const handleSelectAlert = (stateId: string) => {
+  const handleSelectAlert = useCallback((stateId: string) => {
     setAnalyticsTargetState(stateId);
     setActivePage('Análises');
-  };
+  }, []);
 
-  const renderContent = () => {
+  const renderContent = useMemo(() => {
     switch (activePage) {
       case 'Dashboard':
         return <Dashboard searchTerm={searchTerm} onSelectAlert={handleSelectAlert} />;
@@ -55,7 +66,7 @@ export default function MainPage() {
       default:
         return <Dashboard searchTerm={searchTerm} onSelectAlert={handleSelectAlert}/>;
     }
-  };
+  }, [activePage, searchTerm, analyticsTargetState, handleSelectAlert]);
 
   const currentPageDetails = pageDetails[activePage as keyof typeof pageDetails] || pageDetails['Dashboard'];
 
@@ -76,9 +87,11 @@ export default function MainPage() {
               searchTerm={searchTerm}
               setSearchTerm={setSearchTerm}
             />
-            <div className="mt-5 animate-fade-in-up" key={activePage}>
-              {renderContent()}
-            </div>
+            <Suspense fallback={<div className="animate-pulse space-y-4 p-6"><div className="h-64 bg-brand-navy/50 rounded-lg"></div></div>}>
+              <div className="mt-5 animate-fade-in-up" key={activePage}>
+                {renderContent}
+              </div>
+            </Suspense>
           </main>
         </div>
         <ToastContainer />
