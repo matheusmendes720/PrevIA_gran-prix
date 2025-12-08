@@ -75,12 +75,12 @@ export default function ClimateTrends({ region, startDate, endDate }: ClimateTre
 
       {/* Metric Selector */}
       <div className="mb-4">
-        <div className="flex gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {(['temperature', 'precipitation', 'humidity', 'wind'] as const).map((metric) => (
             <button
               key={metric}
               onClick={() => setSelectedMetric(metric)}
-              className={`px-3 py-1 rounded transition capitalize ${
+              className={`px-2 py-1.5 rounded transition capitalize text-xs ${
                 selectedMetric === metric
                   ? 'bg-brand-cyan text-white'
                   : 'bg-brand-light-navy/50 text-brand-lightest-slate hover:bg-brand-light-navy'
