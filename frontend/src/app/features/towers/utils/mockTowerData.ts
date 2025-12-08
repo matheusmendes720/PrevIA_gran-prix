@@ -73,33 +73,34 @@ const BRAZIL_BOUNDS = {
   max_lng: -28.84,
 };
 
-// State-specific bounds to avoid water - TIGHTENED TO STAY INLAND
+// State-specific bounds to avoid water - EXTREME TIGHTENING - MOVED FARTHER INLAND
 // North region states EXCLUDED
 const STATE_BOUNDS: Record<string, { minLat: number; maxLat: number; minLng: number; maxLng: number }> = {
-  // Northeast - Keep away from eastern coast
-  'AL': { minLat: -10.2, maxLat: -8.8, minLng: -37.8, maxLng: -36.0 }, // Avoid coast
-  'BA': { minLat: -17.5, maxLat: -9.5, minLng: -45.5, maxLng: -38.0 }, // Avoid eastern coast
-  'CE': { minLat: -7.0, maxLat: -3.5, minLng: -40.8, maxLng: -38.0 }, // Avoid northern coast
-  'MA': { minLat: -6.2, maxLat: -2.0, minLng: -47.5, maxLng: -42.0 }, // Avoid northern coast
-  'PB': { minLat: -8.0, maxLat: -6.5, minLng: -38.5, maxLng: -35.5 }, // Avoid eastern coast
-  'PE': { minLat: -9.0, maxLat: -7.5, minLng: -40.8, maxLng: -35.5 }, // Avoid eastern coast
-  'PI': { minLat: -10.5, maxLat: -3.5, minLng: -44.5, maxLng: -41.0 }, // Inland - safer
-  'RN': { minLat: -6.0, maxLat: -5.0, minLng: -38.5, maxLng: -35.5 }, // Avoid northern coast
-  'SE': { minLat: -11.0, maxLat: -10.0, minLng: -38.0, maxLng: -36.5 }, // Avoid eastern coast
+  // Northeast - EXTREME: Moved 2-3 degrees further inland from coast
+  'AL': { minLat: -10.2, maxLat: -8.8, minLng: -40.0, maxLng: -36.5 }, // Moved 2 degrees inland
+  'BA': { minLat: -17.5, maxLat: -9.5, minLng: -45.5, maxLng: -42.0 }, // Moved 2 degrees inland
+  'CE': { minLat: -7.0, maxLat: -3.5, minLng: -42.0, maxLng: -40.0 }, // Moved 2 degrees inland
+  'MA': { minLat: -6.2, maxLat: -2.0, minLng: -47.5, maxLng: -44.0 }, // Moved 2 degrees inland
+  'PB': { minLat: -8.0, maxLat: -6.5, minLng: -40.0, maxLng: -37.0 }, // Moved 2 degrees inland
+  'PE': { minLat: -9.0, maxLat: -7.5, minLng: -42.0, maxLng: -38.0 }, // Moved 2 degrees inland
+  'PI': { minLat: -10.5, maxLat: -3.5, minLng: -44.5, maxLng: -41.0 }, // Inland - safe
+  'RN': { minLat: -6.0, maxLat: -5.0, minLng: -40.0, maxLng: -37.0 }, // Moved 2 degrees inland
+  'SE': { minLat: -11.0, maxLat: -10.0, minLng: -40.0, maxLng: -37.0 }, // Moved 2 degrees inland
   // Center-West - All inland, safer
   'DF': { minLat: -15.9, maxLat: -15.6, minLng: -48.2, maxLng: -47.3 },
   'GO': { minLat: -18.5, maxLat: -12.5, minLng: -51.5, maxLng: -45.5 },
   'MT': { minLat: -17.5, maxLat: -8.0, minLng: -60.5, maxLng: -50.5 },
   'MS': { minLat: -23.5, maxLat: -17.5, minLng: -57.5, maxLng: -50.5 },
-  // Southeast - Keep away from eastern coast
-  'ES': { minLat: -20.5, maxLat: -18.0, minLng: -41.5, maxLng: -40.0 }, // Avoid eastern coast
+  'TO': { minLat: -13.0, maxLat: -5.0, minLng: -50.5, maxLng: -45.5 }, // Tocantins - inland
+  // Southeast - EXTREME: Moved 2-3 degrees further inland
+  'ES': { minLat: -20.5, maxLat: -18.0, minLng: -43.0, maxLng: -41.0 }, // Moved 2 degrees inland
   'MG': { minLat: -22.5, maxLat: -14.5, minLng: -50.5, maxLng: -40.0 }, // Inland - safe
-  'RJ': { minLat: -23.0, maxLat: -21.0, minLng: -44.5, maxLng: -41.0 }, // Avoid eastern coast
-  'SP': { minLat: -24.5, maxLat: -20.0, minLng: -52.5, maxLng: -45.0 }, // Avoid eastern coast
-  // South - Keep away from eastern coast
-  'PR': { minLat: -26.0, maxLat: -23.0, minLng: -54.2, maxLng: -48.5 }, // Avoid eastern coast
-  'RS': { minLat: -33.0, maxLat: -27.5, minLng: -57.2, maxLng: -50.0 }, // Avoid eastern coast
-  'SC': { minLat: -29.0, maxLat: -26.0, minLng: -53.2, maxLng: -49.0 }, // Avoid eastern coast
+  'RJ': { minLat: -23.0, maxLat: -21.0, minLng: -45.0, maxLng: -42.0 }, // Moved 2 degrees inland
+  'SP': { minLat: -24.5, maxLat: -20.0, minLng: -52.5, maxLng: -46.0 }, // Moved 1 degree inland
+  // South - EXTREME: Moved 2-3 degrees further inland
+  'PR': { minLat: -26.0, maxLat: -23.0, minLng: -54.2, maxLng: -51.0 }, // Moved 2 degrees inland
+  'RS': { minLat: -33.0, maxLat: -27.5, minLng: -57.2, maxLng: -53.0 }, // Moved 2 degrees inland
+  'SC': { minLat: -29.0, maxLat: -26.0, minLng: -53.2, maxLng: -52.0 }, // Moved 2 degrees inland
 };
 
 // Gaussian random number generator
@@ -110,6 +111,260 @@ function gaussianRandom(mean: number, stdDev: number): number {
   return z0 * stdDev + mean;
 }
 
+// Major Brazilian cities with coordinates and weights for realistic tower placement
+// ENHANCED: Many northwest/inland cities added to fill empty areas
+const MAJOR_CITIES: Record<string, Array<{ name: string; lat: number; lng: number; weight: number }>> = {
+  // Northeast - EXPANDED with many northwest/inland cities
+  'BA': [
+    { name: 'Salvador', lat: -12.9714, lng: -38.5014, weight: 0.25 },
+    { name: 'Feira de Santana', lat: -12.2667, lng: -38.9667, weight: 0.12 },
+    { name: 'Vitória da Conquista', lat: -14.8661, lng: -40.8394, weight: 0.10 },
+    { name: 'Juazeiro', lat: -9.4167, lng: -40.5000, weight: 0.10 },
+    { name: 'Barreiras', lat: -12.1431, lng: -45.0008, weight: 0.08 }, // Northwest
+    { name: 'Ilhéus', lat: -14.7889, lng: -39.0489, weight: 0.08 },
+    { name: 'Camaçari', lat: -12.6978, lng: -38.3239, weight: 0.08 },
+    { name: 'Jequié', lat: -13.8581, lng: -40.0850, weight: 0.06 },
+    { name: 'Alagoinhas', lat: -12.1356, lng: -38.4192, weight: 0.06 },
+    { name: 'Teixeira de Freitas', lat: -17.5350, lng: -39.7419, weight: 0.05 },
+    { name: 'Paulo Afonso', lat: -9.4061, lng: -38.2147, weight: 0.05 },
+    // NEW: Northwest/Inland cities to fill empty areas
+    { name: 'Bom Jesus da Lapa', lat: -13.2500, lng: -43.4167, weight: 0.03 },
+    { name: 'Guanambi', lat: -14.2231, lng: -42.7797, weight: 0.03 },
+    { name: 'Brumado', lat: -14.2036, lng: -41.6656, weight: 0.03 },
+    { name: 'Senhor do Bonfim', lat: -10.4614, lng: -40.1897, weight: 0.03 },
+    { name: 'Irecê', lat: -11.3000, lng: -41.8500, weight: 0.02 },
+    { name: 'Jacobina', lat: -11.1833, lng: -40.5167, weight: 0.02 },
+    { name: 'Eunápolis', lat: -16.3778, lng: -39.5806, weight: 0.02 },
+    { name: 'Itabuna', lat: -14.7856, lng: -39.2803, weight: 0.02 },
+  ],
+  'PE': [
+    { name: 'Recife', lat: -8.0476, lng: -34.8770, weight: 0.25 },
+    { name: 'Jaboatão dos Guararapes', lat: -8.1128, lng: -35.0147, weight: 0.12 },
+    { name: 'Caruaru', lat: -8.2833, lng: -35.9761, weight: 0.12 },
+    { name: 'Petrolina', lat: -9.3928, lng: -40.5008, weight: 0.12 }, // Northwest
+    { name: 'Olinda', lat: -8.0089, lng: -34.8553, weight: 0.08 },
+    { name: 'Paulista', lat: -7.9408, lng: -34.8731, weight: 0.08 },
+    { name: 'Cabo de Santo Agostinho', lat: -8.2833, lng: -35.0333, weight: 0.06 },
+    { name: 'Garanhuns', lat: -8.8900, lng: -36.4928, weight: 0.06 },
+    { name: 'Vitória de Santo Antão', lat: -8.1167, lng: -35.2833, weight: 0.05 },
+    { name: 'Camaragibe', lat: -8.0167, lng: -34.9833, weight: 0.04 },
+    { name: 'Abreu e Lima', lat: -7.9000, lng: -34.9000, weight: 0.02 },
+    // NEW: Northwest/Inland cities
+    { name: 'Serra Talhada', lat: -7.9917, lng: -38.2981, weight: 0.03 },
+    { name: 'Araripina', lat: -7.5758, lng: -40.4981, weight: 0.03 },
+    { name: 'Salgueiro', lat: -8.0739, lng: -39.1197, weight: 0.02 },
+    { name: 'Afogados da Ingazeira', lat: -7.7500, lng: -37.6333, weight: 0.02 },
+    { name: 'Ouricuri', lat: -7.8833, lng: -40.0833, weight: 0.02 },
+  ],
+  'CE': [
+    { name: 'Fortaleza', lat: -3.7172, lng: -38.5433, weight: 0.30 },
+    { name: 'Caucaia', lat: -3.7322, lng: -38.6556, weight: 0.12 },
+    { name: 'Juazeiro do Norte', lat: -7.2131, lng: -39.3153, weight: 0.10 },
+    { name: 'Sobral', lat: -3.6881, lng: -40.3497, weight: 0.10 }, // Northwest
+    { name: 'Maracanaú', lat: -3.8769, lng: -38.6258, weight: 0.08 },
+    { name: 'Crato', lat: -7.2336, lng: -39.4086, weight: 0.08 },
+    { name: 'Itapipoca', lat: -3.4944, lng: -39.5786, weight: 0.06 },
+    { name: 'Maranguape', lat: -3.8900, lng: -38.6858, weight: 0.06 },
+    { name: 'Iguatu', lat: -6.3619, lng: -39.2981, weight: 0.05 },
+    { name: 'Quixadá', lat: -4.9708, lng: -39.0153, weight: 0.05 },
+    // NEW: Northwest/Inland cities
+    { name: 'Crateús', lat: -5.1781, lng: -40.6775, weight: 0.04 },
+    { name: 'Tauá', lat: -6.0000, lng: -40.3000, weight: 0.03 },
+    { name: 'Russas', lat: -4.9403, lng: -37.9758, weight: 0.02 },
+    { name: 'Aracati', lat: -4.5619, lng: -37.7708, weight: 0.02 },
+    { name: 'Limoeiro do Norte', lat: -5.1500, lng: -38.1000, weight: 0.02 },
+  ],
+  'PI': [
+    { name: 'Teresina', lat: -5.0892, lng: -42.8019, weight: 0.35 },
+    { name: 'Parnaíba', lat: -2.9047, lng: -41.7767, weight: 0.20 },
+    { name: 'Picos', lat: -7.0769, lng: -41.4672, weight: 0.15 },
+    { name: 'Piripiri', lat: -4.2736, lng: -41.7769, weight: 0.10 },
+    { name: 'Floriano', lat: -6.7667, lng: -43.0167, weight: 0.10 },
+    { name: 'Campo Maior', lat: -4.8281, lng: -42.1681, weight: 0.10 },
+    // NEW: More inland cities
+    { name: 'Oeiras', lat: -7.0167, lng: -42.1333, weight: 0.02 },
+    { name: 'São Raimundo Nonato', lat: -9.0167, lng: -42.7000, weight: 0.02 },
+  ],
+  'MA': [
+    { name: 'São Luís', lat: -2.5387, lng: -44.2825, weight: 0.35 },
+    { name: 'Imperatriz', lat: -5.5189, lng: -47.4778, weight: 0.25 }, // Northwest
+    { name: 'Caxias', lat: -4.8589, lng: -43.3558, weight: 0.15 },
+    { name: 'Timon', lat: -5.0947, lng: -42.8369, weight: 0.10 },
+    { name: 'Codó', lat: -4.4550, lng: -43.8856, weight: 0.10 },
+    { name: 'Paço do Lumiar', lat: -2.5333, lng: -44.1000, weight: 0.10 },
+    // NEW: More inland cities
+    { name: 'Bacabal', lat: -4.2250, lng: -44.7917, weight: 0.02 },
+    { name: 'Balsas', lat: -7.5333, lng: -46.0333, weight: 0.02 },
+  ],
+  'AL': [
+    { name: 'Maceió', lat: -9.5713, lng: -36.7820, weight: 0.40 },
+    { name: 'Arapiraca', lat: -9.7525, lng: -36.6611, weight: 0.25 },
+    { name: 'Rio Largo', lat: -9.4833, lng: -35.8500, weight: 0.15 },
+    { name: 'Palmeira dos Índios', lat: -9.4058, lng: -36.6269, weight: 0.10 },
+    { name: 'União dos Palmares', lat: -9.1611, lng: -36.0306, weight: 0.10 },
+  ],
+  'SE': [
+    { name: 'Aracaju', lat: -10.9091, lng: -37.0678, weight: 0.50 },
+    { name: 'Nossa Senhora do Socorro', lat: -10.8500, lng: -37.1167, weight: 0.20 },
+    { name: 'Lagarto', lat: -10.9167, lng: -37.6500, weight: 0.15 },
+    { name: 'Itabaiana', lat: -10.6850, lng: -37.4250, weight: 0.15 },
+  ],
+  'PB': [
+    { name: 'João Pessoa', lat: -7.1150, lng: -34.8631, weight: 0.35 },
+    { name: 'Campina Grande', lat: -7.2306, lng: -35.8811, weight: 0.30 },
+    { name: 'Santa Rita', lat: -7.1167, lng: -34.9833, weight: 0.15 },
+    { name: 'Patos', lat: -7.0244, lng: -37.2800, weight: 0.10 },
+    { name: 'Bayeux', lat: -7.1333, lng: -34.9333, weight: 0.10 },
+  ],
+  'RN': [
+    { name: 'Natal', lat: -5.7945, lng: -35.2110, weight: 0.40 },
+    { name: 'Mossoró', lat: -5.1875, lng: -37.3442, weight: 0.25 },
+    { name: 'Parnamirim', lat: -5.9167, lng: -35.2667, weight: 0.20 },
+    { name: 'São Gonçalo do Amarante', lat: -5.7917, lng: -35.3292, weight: 0.15 },
+  ],
+  // Center-West - EXPANDED with more inland cities
+  'GO': [
+    { name: 'Goiânia', lat: -16.6864, lng: -49.2643, weight: 0.30 },
+    { name: 'Aparecida de Goiânia', lat: -16.8194, lng: -49.2439, weight: 0.15 },
+    { name: 'Anápolis', lat: -16.3267, lng: -48.9528, weight: 0.12 },
+    { name: 'Rio Verde', lat: -17.7978, lng: -50.9289, weight: 0.10 },
+    { name: 'Luziânia', lat: -16.2528, lng: -47.9503, weight: 0.10 },
+    { name: 'Águas Lindas de Goiás', lat: -15.7617, lng: -48.2817, weight: 0.08 },
+    { name: 'Valparaíso de Goiás', lat: -16.0667, lng: -47.9833, weight: 0.08 },
+    { name: 'Trindade', lat: -16.6500, lng: -49.5000, weight: 0.07 },
+    // NEW: More inland cities to fill empty areas
+    { name: 'Formosa', lat: -15.5369, lng: -47.3339, weight: 0.03 },
+    { name: 'Jataí', lat: -17.8833, lng: -51.7167, weight: 0.03 },
+    { name: 'Catalão', lat: -18.1667, lng: -47.9500, weight: 0.02 },
+    { name: 'Itumbiara', lat: -18.4167, lng: -49.2167, weight: 0.02 },
+  ],
+  'MT': [
+    { name: 'Cuiabá', lat: -15.6014, lng: -56.0972, weight: 0.30 },
+    { name: 'Várzea Grande', lat: -15.6467, lng: -56.1325, weight: 0.15 },
+    { name: 'Rondonópolis', lat: -16.4703, lng: -54.6358, weight: 0.12 },
+    { name: 'Sinop', lat: -11.8639, lng: -55.5036, weight: 0.10 },
+    { name: 'Tangará da Serra', lat: -14.6228, lng: -57.4931, weight: 0.10 },
+    { name: 'Cáceres', lat: -16.0714, lng: -57.6811, weight: 0.08 },
+    { name: 'Sorriso', lat: -12.5500, lng: -55.7167, weight: 0.08 },
+    { name: 'Lucas do Rio Verde', lat: -13.0667, lng: -55.9167, weight: 0.07 },
+    // NEW: More cities to fill empty areas
+    { name: 'Barra do Garças', lat: -15.8833, lng: -52.2500, weight: 0.03 },
+    { name: 'Alta Floresta', lat: -9.8667, lng: -56.0833, weight: 0.02 },
+    { name: 'Juína', lat: -11.3833, lng: -58.7333, weight: 0.02 },
+  ],
+  'MS': [
+    { name: 'Campo Grande', lat: -20.4428, lng: -54.6464, weight: 0.40 },
+    { name: 'Dourados', lat: -22.2231, lng: -54.8128, weight: 0.25 },
+    { name: 'Três Lagoas', lat: -20.7511, lng: -51.6783, weight: 0.15 },
+    { name: 'Corumbá', lat: -19.0081, lng: -57.6517, weight: 0.10 },
+    { name: 'Ponta Porã', lat: -22.5361, lng: -55.7258, weight: 0.10 },
+  ],
+  'DF': [
+    { name: 'Brasília', lat: -15.7942, lng: -47.8822, weight: 0.70 },
+    { name: 'Taguatinga', lat: -15.8333, lng: -48.0500, weight: 0.30 },
+  ],
+  'TO': [
+    { name: 'Palmas', lat: -10.1753, lng: -48.2982, weight: 0.50 },
+    { name: 'Araguaína', lat: -7.1911, lng: -48.2072, weight: 0.25 },
+    { name: 'Gurupi', lat: -11.7289, lng: -49.0686, weight: 0.15 },
+    { name: 'Porto Nacional', lat: -10.7081, lng: -48.4169, weight: 0.10 },
+  ],
+  // Southeast
+  'SP': [
+    { name: 'São Paulo', lat: -23.5505, lng: -46.6333, weight: 0.20 },
+    { name: 'Campinas', lat: -22.9056, lng: -47.0608, weight: 0.10 },
+    { name: 'São José dos Campos', lat: -23.1791, lng: -45.8872, weight: 0.08 },
+    { name: 'Ribeirão Preto', lat: -21.1775, lng: -47.8103, weight: 0.08 },
+    { name: 'Sorocaba', lat: -23.5015, lng: -47.4526, weight: 0.08 },
+    { name: 'Santos', lat: -23.9608, lng: -46.3331, weight: 0.08 },
+    { name: 'Guarulhos', lat: -23.4538, lng: -46.5331, weight: 0.08 },
+    { name: 'São Bernardo do Campo', lat: -23.6939, lng: -46.5650, weight: 0.08 },
+    { name: 'Osasco', lat: -23.5329, lng: -46.7915, weight: 0.08 },
+    { name: 'Mauá', lat: -23.6677, lng: -46.4613, weight: 0.06 },
+    { name: 'Diadema', lat: -23.6864, lng: -46.6228, weight: 0.06 },
+  ],
+  'RJ': [
+    { name: 'Rio de Janeiro', lat: -22.9068, lng: -43.1729, weight: 0.30 },
+    { name: 'Niterói', lat: -22.8833, lng: -43.1036, weight: 0.15 },
+    { name: 'Campos dos Goytacazes', lat: -21.7523, lng: -41.3304, weight: 0.12 },
+    { name: 'Duque de Caxias', lat: -22.7856, lng: -43.3117, weight: 0.12 },
+    { name: 'Nova Iguaçu', lat: -22.7592, lng: -43.4511, weight: 0.12 },
+    { name: 'São Gonçalo', lat: -22.8269, lng: -43.0539, weight: 0.10 },
+    { name: 'Petrópolis', lat: -22.5050, lng: -43.1786, weight: 0.09 },
+  ],
+  'MG': [
+    { name: 'Belo Horizonte', lat: -19.9167, lng: -43.9345, weight: 0.18 },
+    { name: 'Uberlândia', lat: -18.9186, lng: -48.2772, weight: 0.12 },
+    { name: 'Contagem', lat: -19.9317, lng: -44.0536, weight: 0.10 },
+    { name: 'Juiz de Fora', lat: -21.7595, lng: -43.3398, weight: 0.10 },
+    { name: 'Betim', lat: -19.9678, lng: -44.1978, weight: 0.08 },
+    { name: 'Montes Claros', lat: -16.7281, lng: -43.8631, weight: 0.08 },
+    { name: 'Ribeirão das Neves', lat: -19.7669, lng: -44.0869, weight: 0.08 },
+    { name: 'Uberaba', lat: -19.7478, lng: -47.9319, weight: 0.08 },
+    { name: 'Governador Valadares', lat: -18.8511, lng: -41.9494, weight: 0.08 },
+    { name: 'Ipatinga', lat: -19.4703, lng: -42.5367, weight: 0.06 },
+  ],
+  'ES': [
+    { name: 'Vitória', lat: -20.3155, lng: -40.3128, weight: 0.35 },
+    { name: 'Vila Velha', lat: -20.3297, lng: -40.2925, weight: 0.20 },
+    { name: 'Cariacica', lat: -20.2633, lng: -40.4164, weight: 0.15 },
+    { name: 'Serra', lat: -20.1289, lng: -40.3078, weight: 0.15 },
+    { name: 'Cachoeiro de Itapemirim', lat: -20.8489, lng: -41.1128, weight: 0.15 },
+  ],
+  // South
+  'PR': [
+    { name: 'Curitiba', lat: -25.4284, lng: -49.2733, weight: 0.25 },
+    { name: 'Londrina', lat: -23.3103, lng: -51.1628, weight: 0.18 },
+    { name: 'Maringá', lat: -23.4205, lng: -51.9331, weight: 0.12 },
+    { name: 'Ponta Grossa', lat: -25.0911, lng: -50.1667, weight: 0.10 },
+    { name: 'Cascavel', lat: -24.9558, lng: -53.4553, weight: 0.10 },
+    { name: 'Foz do Iguaçu', lat: -25.5163, lng: -54.5856, weight: 0.08 },
+    { name: 'Colombo', lat: -25.2925, lng: -49.2261, weight: 0.07 },
+    { name: 'São José dos Pinhais', lat: -25.5350, lng: -49.2056, weight: 0.05 },
+    { name: 'Araucária', lat: -25.5931, lng: -49.4103, weight: 0.05 },
+    { name: 'Guarapuava', lat: -25.3908, lng: -51.4628, weight: 0.03 }, // Inland
+    { name: 'Paranaguá', lat: -25.5167, lng: -48.5167, weight: 0.02 }, // Coastal
+  ],
+  'RS': [
+    { name: 'Porto Alegre', lat: -30.0346, lng: -51.2177, weight: 0.25 },
+    { name: 'Caxias do Sul', lat: -29.1681, lng: -51.1792, weight: 0.12 },
+    { name: 'Pelotas', lat: -31.7719, lng: -52.3425, weight: 0.10 },
+    { name: 'Canoas', lat: -29.9178, lng: -51.1836, weight: 0.10 },
+    { name: 'Santa Maria', lat: -29.6842, lng: -53.8069, weight: 0.10 },
+    { name: 'Gravataí', lat: -29.9431, lng: -50.9919, weight: 0.08 },
+    { name: 'Viamão', lat: -30.0811, lng: -51.0233, weight: 0.07 },
+    { name: 'Novo Hamburgo', lat: -29.6914, lng: -51.1306, weight: 0.06 },
+    { name: 'São Leopoldo', lat: -29.7603, lng: -51.1472, weight: 0.06 },
+    { name: 'Rio Grande', lat: -32.0350, lng: -52.0986, weight: 0.06 },
+  ],
+  'SC': [
+    { name: 'Florianópolis', lat: -27.5954, lng: -48.5480, weight: 0.25 },
+    { name: 'Joinville', lat: -26.3044, lng: -48.8461, weight: 0.18 },
+    { name: 'Blumenau', lat: -26.9194, lng: -49.0661, weight: 0.12 },
+    { name: 'São José', lat: -27.6144, lng: -48.6367, weight: 0.10 },
+    { name: 'Criciúma', lat: -28.6775, lng: -49.3697, weight: 0.10 },
+    { name: 'Chapecó', lat: -27.0964, lng: -52.6181, weight: 0.10 },
+    { name: 'Itajaí', lat: -26.9078, lng: -48.6619, weight: 0.08 },
+    { name: 'Lages', lat: -27.8161, lng: -50.3261, weight: 0.07 },
+    { name: 'Tubarão', lat: -28.4833, lng: -49.0069, weight: 0.03 }, // Inland
+    { name: 'Jaraguá do Sul', lat: -26.4850, lng: -49.0661, weight: 0.02 }, // Inland
+  ],
+};
+
+// Helper to select a city based on weights (probability distribution)
+function selectCityByWeight(cities: Array<{ name: string; lat: number; lng: number; weight: number }>): { lat: number; lng: number } {
+  const rand = Math.random();
+  let cumulative = 0;
+  for (const city of cities) {
+    cumulative += city.weight;
+    if (rand <= cumulative) {
+      return { lat: city.lat, lng: city.lng };
+    }
+  }
+  // Fallback to last city if weights don't sum to 1.0
+  return { lat: cities[cities.length - 1].lat, lng: cities[cities.length - 1].lng };
+}
+
 // Known water/coastal areas to avoid (approximate)
 const WATER_AREAS: Array<{ minLat: number; maxLat: number; minLng: number; maxLng: number }> = [
   // Atlantic Ocean - Eastern coast
@@ -117,7 +372,7 @@ const WATER_AREAS: Array<{ minLat: number; maxLat: number; minLng: number; maxLn
   // Avoid very close to coast (within ~0.5 degrees)
 ];
 
-// Check if coordinate is likely in water (simple heuristic)
+// Check if coordinate is likely in water - ULTRA-AGGRESSIVE to eliminate ALL water points
 function isLikelyWater(lat: number, lng: number): boolean {
   // Check against known water areas
   for (const area of WATER_AREAS) {
@@ -126,17 +381,34 @@ function isLikelyWater(lat: number, lng: number): boolean {
     }
   }
   
-  // Additional check: if too close to eastern edge (coast), likely water
-  // Brazil's easternmost point is around -34.8 lng, but we'll be more conservative
-  // Reject anything east of -36.0 (more conservative, stay further inland)
-  if (lng > -36.0) {
-    return true; // Too close to coast, likely water
+  // ULTRA-AGGRESSIVE: Reject anything east of -40.0 (was -36.0)
+  // This ensures NO towers appear in water - moved 4 degrees further inland
+  if (lng > -40.0) {
+    return true; // Too close to coast, definitely water
+  }
+  
+  // EXTREME regional safety checks for ALL coastal states
+  // Each check is 2-3 degrees further inland than before
+  if ((lat >= -20.5 && lat <= -18.0 && lng > -43.0) || // ES region (Vitória) - EXTREME
+      (lat >= -23.0 && lat <= -21.0 && lng > -45.0) || // RJ region (Rio) - EXTREME
+      (lat >= -17.5 && lat <= -9.5 && lng > -42.0) || // BA region (Salvador) - EXTREME
+      (lat >= -11.0 && lat <= -10.0 && lng > -40.0) || // SE region (Aracaju) - EXTREME
+      (lat >= -9.0 && lat <= -7.5 && lng > -40.0) || // PE region (Recife) - EXTREME
+      (lat >= -8.0 && lat <= -6.5 && lng > -40.0) || // PB region - EXTREME
+      (lat >= -10.2 && lat <= -8.8 && lng > -40.0) || // AL region - EXTREME
+      (lat >= -7.0 && lat <= -3.5 && lng > -42.0) || // CE region - EXTREME
+      (lat >= -6.0 && lat <= -5.0 && lng > -40.0) || // RN region - EXTREME
+      (lat >= -29.0 && lat <= -26.0 && lng > -52.0) || // SC region - EXTREME
+      (lat >= -33.0 && lat <= -27.5 && lng > -53.0) || // RS region - EXTREME
+      (lat >= -26.0 && lat <= -23.0 && lng > -51.0)) { // PR region - EXTREME
+    return true; // Maximum protection for ALL coastal states
   }
   
   return false;
 }
 
 // Generate random coordinate within state bounds - AVOIDING WATER
+// ENHANCED: Uses city-based generation when available, with same Gaussian style for clusters
 function generateCoordinateInState(stateCode: string): { lat: number; lng: number } {
   const state = BRAZIL_STATES[stateCode as keyof typeof BRAZIL_STATES];
   const bounds = STATE_BOUNDS[stateCode] || {
@@ -146,12 +418,46 @@ function generateCoordinateInState(stateCode: string): { lat: number; lng: numbe
     maxLng: state.lng + 2,
   };
 
-  // Try up to 50 times to find a valid coordinate (not in water)
+  const cities = MAJOR_CITIES[stateCode];
+  
+  // 60% city-based (if cities available), 40% even distribution
+  const useCityBased = cities && cities.length > 0 && Math.random() < 0.6;
+  
+  if (useCityBased) {
+    const city = selectCityByWeight(cities);
+    
+    // Try up to 100 times to find a valid coordinate near city (not in water)
+    let attempts = 0;
+    while (attempts < 100) {
+      // Use same Gaussian distribution style to maintain cluster appearance
+      // Smaller radius (~0.8 degrees = ~90km) for tighter clusters
+      let lat = gaussianRandom(city.lat, 0.8);
+      let lng = gaussianRandom(city.lng, 0.8);
+
+      // Clamp to state bounds
+      lat = Math.max(bounds.minLat, Math.min(bounds.maxLat, lat));
+      lng = Math.max(bounds.minLng, Math.min(bounds.maxLng, lng));
+
+      // Final validation against Brazil bounds
+      lat = Math.max(BRAZIL_BOUNDS.min_lat, Math.min(BRAZIL_BOUNDS.max_lat, lat));
+      lng = Math.max(BRAZIL_BOUNDS.min_lng, Math.min(BRAZIL_BOUNDS.max_lng, lng));
+
+      // Check if not in water
+      if (!isLikelyWater(lat, lng)) {
+        return { lat, lng };
+      }
+      
+      attempts++;
+    }
+  }
+
+  // Fallback to even state distribution (40% of time, or if city-based failed)
+  // Try up to 100 times to find a valid coordinate (not in water)
   let attempts = 0;
-  while (attempts < 50) {
-    // Use tighter Gaussian distribution (smaller std dev) to stay more inland
-    let lat = gaussianRandom(state.lat, 1.0); // Reduced from 1.5
-    let lng = gaussianRandom(state.lng, 1.0); // Reduced from 1.5
+  while (attempts < 100) {
+    // Use same Gaussian distribution style to maintain cluster appearance
+    let lat = gaussianRandom(state.lat, 1.0);
+    let lng = gaussianRandom(state.lng, 1.0);
 
     // Clamp to state bounds
     lat = Math.max(bounds.minLat, Math.min(bounds.maxLat, lat));
@@ -169,10 +475,10 @@ function generateCoordinateInState(stateCode: string): { lat: number; lng: numbe
     attempts++;
   }
   
-  // If we couldn't find a good coordinate after 50 attempts, use a conservative fallback
-  // Move further inland (reduce lng by 1 degree)
+  // If we couldn't find a good coordinate after 100 attempts, use a conservative fallback
+  // Move further inland (reduce lng by 2 degrees)
   let lat = gaussianRandom(state.lat, 0.8);
-  let lng = gaussianRandom(state.lng, 0.8) - 1.0; // Move west (inland)
+  let lng = gaussianRandom(state.lng, 0.8) - 2.0; // Move west (inland)
   
   lat = Math.max(bounds.minLat, Math.min(bounds.maxLat, lat));
   lng = Math.max(bounds.minLng, Math.min(bounds.maxLng, lng));
@@ -182,20 +488,20 @@ function generateCoordinateInState(stateCode: string): { lat: number; lng: numbe
   return { lat, lng };
 }
 
-// Tower distribution by region (18,000 total) - EXCLUDING NORTH REGION
+// Tower distribution by region (18,500 total) - EXCLUDING NORTH REGION (except Tocantins)
 const TOWER_DISTRIBUTION = {
-  // North: 0,      // EXCLUDED - AC, AP, AM, PA, RO, RR, TO
+  // North: 0,      // EXCLUDED - AC, AP, AM, PA, RO, RR (TO added to Center-West)
   Northeast: 5000,  // AL, BA, CE, MA, PB, PE, PI, RN, SE
-  'Center-West': 3000, // DF, GO, MT, MS
+  'Center-West': 3500, // DF, GO, MT, MS, TO (Tocantins added - 500 towers)
   Southeast: 7000,  // ES, MG, RJ, SP
   South: 3000,      // PR, RS, SC
 };
 
-// Distribution within each region - EXCLUDING NORTH
+// Distribution within each region - EXCLUDING NORTH (except Tocantins)
 const REGION_STATE_DISTRIBUTION: Record<string, string[]> = {
-  // North: ['PA', 'AM', 'AC', 'RO', 'TO', 'RR', 'AP'], // EXCLUDED
+  // North: ['PA', 'AM', 'AC', 'RO', 'RR', 'AP'], // EXCLUDED (TO moved to Center-West)
   Northeast: ['BA', 'PE', 'CE', 'MA', 'PB', 'PI', 'RN', 'AL', 'SE'],
-  'Center-West': ['GO', 'MT', 'MS', 'DF'],
+  'Center-West': ['GO', 'MT', 'MS', 'DF', 'TO'], // Tocantins added
   Southeast: ['SP', 'MG', 'RJ', 'ES'],
   South: ['RS', 'PR', 'SC'],
 };
@@ -247,7 +553,7 @@ export function generateMockTowers(): Tower[] {
           lng,
           zone,
           zoneType,
-          region: state.region,
+          region: state.region === 'North' && stateCode === 'TO' ? 'Center-West' : (state.region as 'Northeast' | 'Center-West' | 'Southeast' | 'South'),
           state: stateCode,
           stateName: state.name,
           status,
