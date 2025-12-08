@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useMemo, memo, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { DashboardIcon, ReportIcon, AnalyticsIcon, SettingsIcon, ChevronLeftIcon, MenuIcon } from './icons';
@@ -12,18 +12,24 @@ interface NavItemProps {
   isCollapsed?: boolean;
 }
 
-const NavItem: React.FC<NavItemProps> = ({ icon, label, active, onClick, isCollapsed }) => {
+const NavItem: React.FC<NavItemProps> = memo(({ icon, label, active, onClick, isCollapsed }) => {
   const baseClasses = "flex items-center p-3 my-2 space-x-4 rounded-lg transition-all duration-200 cursor-pointer w-full text-left transform";
   const activeClasses = "bg-brand-cyan/10 text-brand-cyan shadow-inner shadow-cyan-500/10";
   const inactiveClasses = "text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate hover:translate-x-1";
   
+  const handleClick = useCallback(() => {
+    onClick();
+  }, [onClick]);
+  
   return (
-    <button onClick={onClick} className={`${baseClasses} ${active ? activeClasses : inactiveClasses}`} title={isCollapsed ? label : undefined}>
+    <button onClick={handleClick} className={`${baseClasses} ${active ? activeClasses : inactiveClasses}`} title={isCollapsed ? label : undefined}>
       {icon}
       {!isCollapsed && <span className="font-semibold">{label}</span>}
     </button>
   );
-};
+});
+
+NavItem.displayName = 'NavItem';
 
 interface SidebarProps {
   activePage: string;
@@ -32,20 +38,20 @@ interface SidebarProps {
   onToggleCollapse?: () => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ activePage, setActivePage, isCollapsed = false, onToggleCollapse }) => {
+const Sidebar: React.FC<SidebarProps> = memo(({ activePage, setActivePage, isCollapsed = false, onToggleCollapse }) => {
   const pathname = usePathname();
   const router = useRouter();
   const isOnMainPage = pathname?.startsWith('/main') || pathname === '/';
   const isOnFeaturesPage = pathname?.startsWith('/features');
 
-  const navItems = [
+  const navItems = useMemo(() => [
     { label: 'Dashboard', icon: <DashboardIcon /> },
     { label: 'Relatórios', icon: <ReportIcon /> },
     { label: 'Análises', icon: <AnalyticsIcon /> },
     { label: 'Configurações', icon: <SettingsIcon /> },
-  ];
+  ], []);
 
-  const handleMainNavClick = (page: string) => {
+  const handleMainNavClick = useCallback((page: string) => {
     if (isOnFeaturesPage) {
       // If we're on a features page, navigate to /main first
       router.push('/main');
@@ -55,10 +61,44 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage, setActivePage, isCollapse
       // If we're already on /main, just update the active page
       setActivePage(page);
     }
-  };
+  }, [isOnFeaturesPage, router, setActivePage]);
+
+  const handleToggleCollapse = useCallback(() => {
+    onToggleCollapse?.();
+  }, [onToggleCollapse]);
+
+  // Prefetch main navigation routes
+  useEffect(() => {
+    router.prefetch('/main');
+  }, [router]);
+
+  const featureLinks = useMemo(() => [
+    { href: '/features/temporal', label: 'Temporal', icon: '📅' },
+    { href: '/features/climate', label: 'Climate', icon: '🌦️' },
+    { href: '/features/economic', label: 'Economic', icon: '💰' },
+    { href: '/features/5g', label: '5G', icon: '📡' },
+    { href: '/features/lead-time', label: 'Lead Time', icon: '⏱️' },
+    { href: '/features/sla', label: 'SLA', icon: '🎯' },
+    { href: '/features/hierarchical', label: 'Hierarchical', icon: '🏗️' },
+    { href: '/features/categorical', label: 'Categorical', icon: '🏷️' },
+    { href: '/features/business', label: 'Business', icon: '🏢' },
+    { href: '/features/towers', label: 'Towers', icon: '🗼' },
+  ], []);
+
+  // Prefetch all feature routes on mount
+  useEffect(() => {
+    featureLinks.forEach(link => {
+      router.prefetch(link.href);
+    });
+  }, [router, featureLinks]);
+
+  // Handle prefetch on hover for better UX
+  const handleLinkHover = useCallback((href: string) => {
+    router.prefetch(href);
+  }, [router]);
 
   return (
-    <div className={`hidden lg:block bg-brand-navy/75 backdrop-blur-xl border-r border-brand-cyan/40 h-screen sticky top-0 p-4 animate-subtle-glow transition-all duration-300 ${isCollapsed ? 'w-20' : 'w-64'}`}>
+    <div className={`hidden lg:block bg-brand-navy/75 backdrop-blur-xl border-r border-brand-cyan/40 h-screen sticky top-0 p-4 animate-subtle-glow transition-all duration-300 ${isCollapsed ? 'w-20' : 'w-64'} overflow-y-auto flex flex-col`}>
       <div className="flex items-center justify-between mb-10">
         <div className="flex items-center space-x-2 flex-1 min-w-0">
           <div className="w-10 h-10 bg-cyan-400/10 rounded-lg flex items-center justify-center border border-brand-cyan/20 flex-shrink-0">
@@ -68,7 +108,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage, setActivePage, isCollapse
         </div>
         {onToggleCollapse && (
           <button
-            onClick={onToggleCollapse}
+            onClick={handleToggleCollapse}
             className="p-1.5 rounded-lg hover:bg-brand-light-navy/50 text-brand-slate hover:text-brand-cyan transition-colors flex-shrink-0"
             title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
@@ -76,7 +116,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage, setActivePage, isCollapse
           </button>
         )}
       </div>
-      <nav>
+      <nav className="flex-shrink-0">
         {navItems.map(item => (
           <NavItem
             key={item.label}
@@ -88,51 +128,48 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage, setActivePage, isCollapse
           />
         ))}
       </nav>
+      <div className="mt-8 border-t border-brand-light-navy/50 pt-4 flex-shrink-0">
+        {!isCollapsed && (
+          <p className="text-xs text-brand-slate mb-3 px-3 uppercase tracking-wider">ML Features</p>
+        )}
+        <nav className="space-y-1">
+          {featureLinks.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                prefetch={true}
+                onMouseEnter={() => handleLinkHover(item.href)}
+                className={`flex items-center ${isCollapsed ? 'justify-center p-3 my-2' : 'p-2'} rounded-lg text-sm transition-all duration-200 ${
+                  isActive
+                    ? 'bg-brand-cyan/10 text-brand-cyan shadow-inner shadow-cyan-500/10 font-semibold'
+                    : 'text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate'
+                }`}
+                title={isCollapsed ? `${item.icon} ${item.label}` : undefined}
+              >
+                <span className={isCollapsed ? 'text-xl' : ''}>{item.icon}</span>
+                {!isCollapsed && <span className="ml-3">{item.label}</span>}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
       {!isCollapsed && (
-        <>
-          <div className="mt-8 border-t border-brand-light-navy/50 pt-4">
-            <p className="text-xs text-brand-slate mb-3 px-3 uppercase tracking-wider">ML Features</p>
-            <nav className="space-y-1">
-              {[
-                { href: '/features/temporal', label: '📅 Temporal', icon: '📅' },
-                { href: '/features/climate', label: '🌦️ Climate', icon: '🌦️' },
-                { href: '/features/economic', label: '💰 Economic', icon: '💰' },
-                { href: '/features/5g', label: '📡 5G', icon: '📡' },
-                { href: '/features/lead-time', label: '⏱️ Lead Time', icon: '⏱️' },
-                { href: '/features/sla', label: '🎯 SLA', icon: '🎯' },
-                { href: '/features/hierarchical', label: '🏗️ Hierarchical', icon: '🏗️' },
-                { href: '/features/categorical', label: '🏷️ Categorical', icon: '🏷️' },
-                { href: '/features/business', label: '🏢 Business', icon: '🏢' },
-                { href: '/features/towers', label: '🗼 Towers', icon: '🗼' },
-              ].map((item) => {
-                const isActive = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`flex items-center p-2 rounded-lg text-sm transition-all duration-200 ${
-                      isActive
-                        ? 'bg-brand-cyan/10 text-brand-cyan shadow-inner shadow-cyan-500/10 font-semibold'
-                        : 'text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate'
-                    }`}
-                  >
-                    <span className="ml-3">{item.label}</span>
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
-          <div className="absolute bottom-3.5 left-3.5 right-3.5 p-3.5 rounded-lg glass-card text-center animate-subtle-glow">
-            <h3 className="font-bold text-brand-lightest-slate text-sm">Upgrade to Pro</h3>
-            <p className="text-xs text-brand-slate mt-1 mb-2.5">Get access to all features and advanced analytics.</p>
+        <div className="mt-auto pt-4">
+          <div className="p-4 rounded-lg glass-card text-center animate-subtle-glow">
+            <h3 className="font-bold text-brand-lightest-slate">Upgrade to Pro</h3>
+            <p className="text-xs text-brand-slate mt-1 mb-3">Get access to all features and advanced analytics.</p>
             <button className="w-full bg-brand-cyan text-brand-navy font-bold py-2 px-4 rounded-lg hover:bg-opacity-80 transition-all duration-300 shadow-lg shadow-brand-cyan/20 hover:shadow-brand-cyan/40">
                 Upgrade
             </button>
           </div>
-        </>
+        </div>
       )}
     </div>
   );
-};
+});
+
+Sidebar.displayName = 'Sidebar';
 
 export default Sidebar;

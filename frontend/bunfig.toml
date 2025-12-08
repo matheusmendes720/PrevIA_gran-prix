@@ -1,13 +1,26 @@
-# Bun configuration for faster development
+# Bun configuration for faster development and builds
 [install]
 # Use faster install strategy
 auto = true
 # Cache dependencies for faster installs
 cache = true
+# Use production dependencies for faster installs
+production = false
 
 [run]
 # Use Bun's native bundler for faster builds
 bun = true
+# Enable Bun's native bundler optimizations
+bun = true
+
+# Build optimizations
+[build]
+# Enable minification
+minify = true
+# Enable source maps in development
+sourcemap = "inline"
+# Target environment
+target = "browser"
 
 
 
