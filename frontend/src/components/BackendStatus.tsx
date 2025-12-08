@@ -19,7 +19,8 @@ const BackendStatus: React.FC<BackendStatusProps> = ({ onStatusChange }) => {
         // Try to fetch health endpoint directly
         const response = await fetch('http://localhost:5000/health');
         const data = await response.json();
-        setIsOnline(response.ok && (data.status === 'ok' || data.status === 'healthy'));
+        // Consider online if status is ok, healthy, or degraded (degraded means partially working)
+        setIsOnline(response.ok && (data.status === 'ok' || data.status === 'healthy' || data.status === 'degraded'));
       } catch (error) {
         setIsOnline(false);
       } finally {
@@ -47,23 +48,22 @@ const BackendStatus: React.FC<BackendStatusProps> = ({ onStatusChange }) => {
 
   if (!isOnline) {
     return (
-      <div className="fixed top-4 right-4 z-50 animate-slide-in-right">
-        <Card>
-          <div className="p-4 bg-red-900/20 border border-red-500/50 rounded-lg">
-            <div className="flex items-center gap-3">
-              <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-              <div>
-                <h4 className="text-sm font-semibold text-red-400">Backend Offline</h4>
-                <p className="text-xs text-red-300 mt-1">
-                  O servidor backend não está rodando. Inicie o servidor em <code className="bg-red-900/50 px-1 rounded">backend</code> com:
-                </p>
-                <code className="text-xs text-red-200 mt-2 block bg-red-900/30 p-2 rounded font-mono">
-                  uvicorn app.main:app --reload --port 5000
-                </code>
-              </div>
-            </div>
+      <div className="fixed bottom-4 right-4 z-40 animate-slide-in-right">
+        <div className="bg-red-900/30 border border-red-500/30 rounded-lg p-2 backdrop-blur-sm">
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 bg-red-400 rounded-full animate-pulse"></div>
+            <span className="text-xs text-red-300">Usando dados de exemplo</span>
+            <button
+              onClick={() => {
+                window.open('http://localhost:5000/docs', '_blank');
+              }}
+              className="text-xs text-red-400 hover:text-red-300 underline ml-2"
+              title="Backend offline - usando dados de exemplo. Clique para ver a documentação da API."
+            >
+              (Backend offline)
+            </button>
           </div>
-        </Card>
+        </div>
       </div>
     );
   }

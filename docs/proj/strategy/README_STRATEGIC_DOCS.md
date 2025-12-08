@@ -15,6 +15,26 @@ Documentação estratégica para **aprofundamento do problema de negócio** e **
 
 ## 🗂️ ESTRUTURA DOS DOCUMENTOS
 
+### 📁 [ML Market Intelligence Session](./ml-market-intelligence-session/)
+
+**Localização:** `ml-market-intelligence-session/`  
+**Status:** ✅ Documentação Técnica Completa  
+**Data:** Novembro 2025
+
+**Conteúdo:** Documentação técnica completa criada durante sessão de planejamento ML
+
+**Documentos Incluídos:**
+- `ML_MARKET_INTELLIGENCE_PLAN.md` - Plano completo (13 fases, 48 datasets, 3,220 linhas)
+- `ML_PIPELINE_IMPLEMENTATION_GUIDE.md` - Guia usando classes existentes (387 linhas)
+- `TECHNICAL_SPECIFICATIONS.md` - Especificações técnicas detalhadas (1,249 linhas)
+- `CODE_REQUIREMENTS.md` - Requisitos de código e padrões (1,038 linhas)
+- `EXPECTED_RESULTS_AND_METRICS.md` - Resultados esperados e métricas (691 linhas)
+- `README_TECHNICAL_DOCS.md` - Índice consolidado (231 linhas)
+
+**Ver:** [`ml-market-intelligence-session/README.md`](./ml-market-intelligence-session/README.md) para detalhes completos
+
+---
+
 ### 1️⃣ [STRATEGIC_BUSINESS_PROBLEM_SETUP_PT_BR.md](./STRATEGIC_BUSINESS_PROBLEM_SETUP_PT_BR.md)
 
 **Propósito:** Definir e estruturar o problema de negócio  

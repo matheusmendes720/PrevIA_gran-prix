@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLA Dashboard - Storytelling Analytics</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --color-white: rgba(255, 255, 255, 1);
+      --color-black: rgba(0, 0, 0, 1);
+      --color-cream-50: rgba(252, 252, 249, 1);
+      --color-cream-100: rgba(255, 255, 253, 1);
+      --color-gray-200: rgba(245, 245, 245, 1);
+      --color-gray-300: rgba(167, 169, 169, 1);
+      --color-gray-400: rgba(119, 124, 124, 1);
+      --color-slate-500: rgba(98, 108, 113, 1);
+      --color-brown-600: rgba(94, 82, 64, 1);
+      --color-charcoal-700: rgba(31, 33, 33, 1);
+      --color-charcoal-800: rgba(38, 40, 40, 1);
+      --color-slate-900: rgba(19, 52, 59, 1);
+      --color-teal-300: rgba(50, 184, 198, 1);
+      --color-teal-400: rgba(45, 166, 178, 1);
+      --color-teal-500: rgba(33, 128, 141, 1);
+      --color-teal-600: rgba(29, 116, 128, 1);
+      --color-teal-700: rgba(26, 104, 115, 1);
+      --color-red-400: rgba(255, 84, 89, 1);
+      --color-red-500: rgba(192, 21, 47, 1);
+      --color-orange-400: rgba(230, 129, 97, 1);
+      --color-orange-500: rgba(168, 75, 47, 1);
+      --color-green-500: rgba(34, 197, 94, 1);
+
+      --color-background: var(--color-charcoal-700);
+      --color-surface: var(--color-charcoal-800);
+      --color-text: var(--color-gray-200);
+      --color-text-secondary: rgba(167, 169, 169, 0.7);
+      --color-primary: var(--color-teal-300);
+      --color-border: rgba(119, 124, 124, 0.3);
+      --color-focus-ring: rgba(50, 184, 198, 0.4);
+
+      --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-family-mono: 'Monaco', 'Menlo', monospace;
+      --space-8: 8px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+      --radius-base: 8px;
+      --radius-lg: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-family-base);
+      background: var(--color-background);
+      color: var(--color-text);
+      margin: 0;
+      padding: var(--space-16);
+      line-height: 1.5;
+    }
+
+    .header {
+      margin-bottom: var(--space-32);
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: var(--space-24);
+    }
+
+    .header h1 {
+      margin: 0 0 var(--space-8) 0;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .header p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: 14px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-16);
+      margin-bottom: var(--space-32);
+      background: rgba(50, 184, 198, 0.05);
+      padding: var(--space-16);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: var(--space-8);
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .filter-group input,
+    .filter-group select {
+      width: 100%;
+      padding: var(--space-8) var(--space-12);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      color: var(--color-text);
+      font-size: 13px;
+    }
+
+    /* ========== SUMMARY BANNER ========== */
+    .summary-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-16);
+      margin-bottom: var(--space-32);
+    }
+
+    .metric-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-20);
+      position: relative;
+      cursor: help;
+      transition: all 0.3s ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 12px rgba(50, 184, 198, 0.2);
+    }
+
+    .metric-card .label {
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-8);
+      letter-spacing: 0.5px;
+    }
+
+    .metric-card .value {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-8);
+    }
+
+    .metric-card .unit {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+    }
+
+    .metric-card .tooltip-icon {
+      position: absolute;
+      top: var(--space-12);
+      right: var(--space-12);
+      width: 20px;
+      height: 20px;
+      background: rgba(50, 184, 198, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--color-primary);
+      font-weight: bold;
+    }
+
+    .metric-card:hover .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .tooltip-text {
+      visibility: hidden;
+      opacity: 0;
+      background: var(--color-charcoal-700);
+      color: var(--color-text);
+      text-align: center;
+      border-radius: var(--radius-base);
+      padding: var(--space-12);
+      position: absolute;
+      z-index: 1000;
+      bottom: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      font-size: 12px;
+      border: 1px solid var(--color-primary);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: var(--space-6) var(--space-12);
+      border-radius: var(--radius-base);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-good {
+      background: rgba(34, 197, 94, 0.2);
+      color: var(--color-green-500);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .status-warning {
+      background: rgba(230, 129, 97, 0.2);
+      color: var(--color-orange-400);
+      border: 1px solid rgba(230, 129, 97, 0.4);
+    }
+
+    .status-critical {
+      background: rgba(255, 84, 89, 0.2);
+      color: var(--color-red-400);
+      border: 1px solid rgba(255, 84, 89, 0.4);
+    }
+
+    /* ========== SLA GAUGE ========== */
+    .gauge-container {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-24);
+      margin-bottom: var(--space-32);
+      text-align: center;
+    }
+
+    .gauge-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: var(--space-16);
+      color: var(--color-text);
+    }
+
+    .gauge-canvas {
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    /* ========== TIER TABLE ========== */
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: var(--space-32) 0 var(--space-16) 0;
+      color: var(--color-text);
+      border-bottom: 2px solid var(--color-primary);
+      padding-bottom: var(--space-12);
+    }
+
+    .table-container {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-32);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table thead {
+      background: rgba(50, 184, 198, 0.1);
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    .table th {
+      padding: var(--space-12) var(--space-16);
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      letter-spacing: 0.5px;
+    }
+
+    .table td {
+      padding: var(--space-12) var(--space-16);
+      border-bottom: 1px solid var(--color-border);
+      font-size: 13px;
+    }
+
+    .table tbody tr:hover {
+      background: rgba(50, 184, 198, 0.05);
+    }
+
+    .tier-name {
+      font-weight: 500;
+      color: var(--color-primary);
+    }
+
+    /* ========== PENALTY CARDS ========== */
+    .penalty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-16);
+      margin-bottom: var(--space-32);
+    }
+
+    .penalty-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-16);
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--color-red-400);
+    }
+
+    .penalty-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 4px 12px rgba(50, 184, 198, 0.15);
+    }
+
+    .penalty-client {
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-12);
+      font-size: 14px;
+    }
+
+    .penalty-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: var(--space-8);
+      font-size: 13px;
+    }
+
+    .penalty-label {
+      color: var(--color-text-secondary);
+    }
+
+    .penalty-value {
+      color: var(--color-red-400);
+      font-weight: 600;
+    }
+
+    .penalty-reason {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      margin-top: var(--space-12);
+      padding-top: var(--space-12);
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* ========== VIOLATION FORECAST ========== */
+    .violation-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-16);
+      margin-bottom: var(--space-16);
+      border-left: 4px solid;
+    }
+
+    .violation-card.high {
+      border-left-color: var(--color-red-400);
+      background: rgba(255, 84, 89, 0.05);
+    }
+
+    .violation-card.medium {
+      border-left-color: var(--color-orange-400);
+      background: rgba(230, 129, 97, 0.05);
+    }
+
+    .violation-card.low {
+      border-left-color: var(--color-teal-300);
+      background: rgba(50, 184, 198, 0.05);
+    }
+
+    .violation-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-12);
+    }
+
+    .violation-material {
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .violation-probability {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .violation-high { color: var(--color-red-400); }
+    .violation-medium { color: var(--color-orange-400); }
+    .violation-low { color: var(--color-teal-300); }
+
+    .violation-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: var(--space-6);
+      color: var(--color-text-secondary);
+    }
+
+    .violation-driver {
+      color: var(--color-text);
+      font-weight: 500;
+    }
+
+    /* ========== ACTION BOARD ========== */
+    .action-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-24);
+      margin-bottom: var(--space-32);
+    }
+
+    .action-column {
+      background: rgba(50, 184, 198, 0.05);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-16);
+    }
+
+    .action-column-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: var(--space-16);
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .action-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      padding: var(--space-12);
+      margin-bottom: var(--space-12);
+      transition: all 0.3s ease;
+    }
+
+    .action-card:hover {
+      box-shadow: 0 2px 8px rgba(50, 184, 198, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .action-title {
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-8);
+      font-size: 13px;
+    }
+
+    .action-owner {
+      display: inline-block;
+      font-size: 10px;
+      padding: var(--space-4) var(--space-8);
+      background: rgba(50, 184, 198, 0.2);
+      color: var(--color-primary);
+      border-radius: var(--radius-base);
+      margin-bottom: var(--space-8);
+      font-weight: 600;
+    }
+
+    .action-impact {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-8);
+    }
+
+    .action-deadline {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      border-top: 1px solid var(--color-border);
+      padding-top: var(--space-8);
+    }
+
+    /* ========== CHARTS ========== */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: var(--space-24);
+      margin-bottom: var(--space-32);
+    }
+
+    .chart-container {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-20);
+      position: relative;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: var(--space-16);
+      color: var(--color-text);
+    }
+
+    .chart-canvas {
+      max-height: 300px;
+      position: relative;
+    }
+
+    /* ========== NARRATIVE ========== */
+    .narrative-box {
+      background: rgba(50, 184, 198, 0.08);
+      border-left: 4px solid var(--color-primary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-20);
+      margin-bottom: var(--space-32);
+      line-height: 1.8;
+    }
+
+    .narrative-box h3 {
+      margin: 0 0 var(--space-12) 0;
+      color: var(--color-primary);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .narrative-box p {
+      margin: 0 0 var(--space-12) 0;
+      color: var(--color-text);
+      font-size: 13px;
+    }
+
+    .narrative-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-banner {
+        grid-template-columns: 1fr;
+      }
+      .penalty-grid {
+        grid-template-columns: 1fr;
+      }
+      .action-board {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>🎯 Service Level Agreement (SLA) Dashboard</h1>
+    <p>Monitoramento de disponibilidade, penalidades e previsão de violações de SLA</p>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <div class="filter-group">
+      <label>Data Inicial</label>
+      <input type="date" id="startDate" value="2025-11-05">
+    </div>
+    <div class="filter-group">
+      <label>Data Final</label>
+      <input type="date" id="endDate" value="2025-12-05">
+    </div>
+    <div class="filter-group">
+      <label>Camada (Tier)</label>
+      <select id="tierFilter">
+        <option value="">Todas as camadas</option>
+        <option value="Tier 1">Tier 1</option>
+        <option value="Tier 2">Tier 2</option>
+        <option value="Tier 3">Tier 3</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Nível de Risco</label>
+      <select id="riskFilter">
+        <option value="">Todos os riscos</option>
+        <option value="low">Baixo</option>
+        <option value="medium">Médio</option>
+        <option value="high">Alto</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- NARRATIVE: SITUATION OVERVIEW -->
+  <div class="narrative-box">
+    <h3>📊 Situação Geral - SLA em Foco</h3>
+    <p>
+      <strong>Global SLA estável em 99.2%</strong>, acima da meta de 99%, mas <span style="color: var(--color-red-400);">Tier 3 apresenta risco crítico</span> 
+      com disponibilidade em 97.8% e exposição de penalidade de <strong>R$ 80K</strong>. Previsão de violação para conectores RF próxima semana 
+      (probabilidade 62%) devido a tempestades na região Nordeste e atrasos logísticos. 
+    </p>
+    <p>
+      <strong>Ação Urgente:</strong> Aumentar estoque de buffer em 30% reduz risco de violação em 75%. 
+      Ativar fornecedor backup para materiais críticos. Implementar ações nos próximos 7 dias evita penalidades estimadas de R$ 250K.
+    </p>
+  </div>
+
+  <!-- SLA OVERVIEW BANNER -->
+  <div class="summary-banner">
+    <div class="metric-card">
+      <div class="tooltip-icon">?</div>
+      <div class="label">Disponibilidade Global</div>
+      <div class="value">99.2%</div>
+      <div class="unit">vs 99% meta <span class="status-badge status-good">✓ No Alvo</span></div>
+      <div class="tooltip-text"><strong>O que significa?</strong> Percentual de tempo que as torres permanecem operacionais. Target: 99%+ para evitar multas contratuais.</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="tooltip-icon">?</div>
+      <div class="label">Downtime Mensal</div>
+      <div class="value">5.6</div>
+      <div class="unit">horas | Tier 3: 16.1h</div>
+      <div class="tooltip-text"><strong>Impacto:</strong> Horas que torres ficaram offline. Cada hora = R$ 500-1K em penalidades.</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="tooltip-icon">?</div>
+      <div class="label">Penalidade em Risco</div>
+      <div class="value risk-high">R$ 125K</div>
+      <div class="unit">Total | Tier 3: R$ 80K</div>
+      <div class="tooltip-text"><strong>Financeiro:</strong> Multa estimada se violações ocorrerem. Cálculo: (99% - Atual%) × Taxa Penalidade × Horas.</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="tooltip-icon">?</div>
+      <div class="label">Violações Previstas</div>
+      <div class="value risk-high">3</div>
+      <div class="unit">Próximos 30 dias | Conectores 62%</div>
+      <div class="tooltip-text"><strong>Previsão:</strong> Probabilidade de violação SLA nos próximos 30 dias. Baseado em forecast de demanda + lead time.</div>
+    </div>
+  </div>
+
+  <!-- GAUGE SECTION -->
+  <div class="gauge-container">
+    <div class="gauge-title">📈 SLA Global vs. Target</div>
+    <div class="gauge-canvas">
+      <canvas id="slaGauge"></canvas>
+    </div>
+  </div>
+
+  <!-- TIER METRICS TABLE -->
+  <div class="section-title">📋 Métricas por Camada (Tier) - Análise Detalhada</div>
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Camada</th>
+          <th>Disponibilidade</th>
+          <th>Meta</th>
+          <th>Downtime (h)</th>
+          <th>Penalidade em Risco</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tier-name">Tier 1</td>
+          <td>99.2%</td>
+          <td>99%</td>
+          <td>2.1h</td>
+          <td style="color: var(--color-green-500); font-weight: 600;">R$ 0</td>
+          <td><span class="status-badge status-good">✅ Seguro</span></td>
+        </tr>
+        <tr>
+          <td class="tier-name">Tier 2</td>
+          <td>98.5%</td>
+          <td>99%</td>
+          <td>11.0h</td>
+          <td style="color: var(--color-orange-400); font-weight: 600;">R$ 45K</td>
+          <td><span class="status-badge status-warning">⚠️ Alerta</span></td>
+        </tr>
+        <tr>
+          <td class="tier-name">Tier 3</td>
+          <td>97.8%</td>
+          <td>99%</td>
+          <td>16.1h</td>
+          <td style="color: var(--color-red-400); font-weight: 600;">R$ 80K</td>
+          <td><span class="status-badge status-critical">🔴 Crítico</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PENALTY EXPOSURE -->
+  <div class="section-title">💰 Exposição de Penalidades - Top Clientes/Materiais</div>
+  <div class="penalty-grid">
+    <div class="penalty-card">
+      <div class="penalty-client">American Tower (Claro)</div>
+      <div class="penalty-row">
+        <span class="penalty-label">Penalidade Potencial:</span>
+        <span class="penalty-value">R$ 50K</span>
+      </div>
+      <div class="penalty-row">
+        <span class="penalty-label">Violações Previstas:</span>
+        <span class="penalty-value">2 (próx. 30d)</span>
+      </div>
+      <div class="penalty-reason">
+        <strong>Motivo:</strong> Falta de conectores RF. Tempestade Nordeste +12d lead time.
+      </div>
+    </div>
+
+    <div class="penalty-card">
+      <div class="penalty-client">SBA Communications (Vivo)</div>
+      <div class="penalty-row">
+        <span class="penalty-label">Penalidade Potencial:</span>
+        <span class="penalty-value">R$ 35K</span>
+      </div>
+      <div class="penalty-row">
+        <span class="penalty-label">Violações Previstas:</span>
+        <span class="penalty-value">1 (próx. 30d)</span>
+      </div>
+      <div class="penalty-reason">
+        <strong>Motivo:</strong> Atraso kit refrigeração. Fornecedor D com variância 35%.
+      </div>
+    </div>
+
+    <div class="penalty-card">
+      <div class="penalty-client">TIM Infrastructure</div>
+      <div class="penalty-row">
+        <span class="penalty-label">Penalidade Potencial:</span>
+        <span class="penalty-value">R$ 40K</span>
+      </div>
+      <div class="penalty-row">
+        <span class="penalty-label">Violações Previstas:</span>
+        <span class="penalty-value">1 (próx. 30d)</span>
+      </div>
+      <div class="penalty-reason">
+        <strong>Motivo:</strong> PPE (cabos de fibra). Upgrade 5G antecipa consumo em 40%.
+      </div>
+    </div>
+  </div>
+
+  <!-- VIOLATION FORECAST -->
+  <div class="section-title">⚡ Previsão de Violações - Próximos 30 Dias</div>
+  
+  <div class="violation-card high">
+    <div class="violation-header">
+      <span class="violation-material">🔌 Conectores RF - Tipo A</span>
+      <span class="violation-probability violation-high">62% Risco</span>
+    </div>
+    <div class="violation-row">
+      <span>Driver:</span>
+      <span class="violation-driver">Tempestade Nordeste + Lead Time +12d</span>
+    </div>
+    <div class="violation-row">
+      <span>ETA Violação:</span>
+      <span>18-22/11/2025</span>
+    </div>
+    <div class="violation-row">
+      <span>Impacto Estimado:</span>
+      <span class="violation-driver">R$ 50K penalidade | 2 torres offline</span>
+    </div>
+  </div>
+
+  <div class="violation-card medium">
+    <div class="violation-header">
+      <span class="violation-material">🧊 Kit Refrigeração</span>
+      <span class="violation-probability violation-medium">48% Risco</span>
+    </div>
+    <div class="violation-row">
+      <span>Driver:</span>
+      <span class="violation-driver">Fornecedor D - Variância 35% + Backlog 6 POs</span>
+    </div>
+    <div class="violation-row">
+      <span>ETA Violação:</span>
+      <span>25/11/2025</span>
+    </div>
+    <div class="violation-row">
+      <span>Impacto Estimado:</span>
+      <span class="violation-driver">R$ 35K penalidade | Maintenance SLA risk</span>
+    </div>
+  </div>
+
+  <div class="violation-card low">
+    <div class="violation-header">
+      <span class="violation-material">📡 Cabos de Fibra</span>
+      <span class="violation-probability violation-low">28% Risco</span>
+    </div>
+    <div class="violation-row">
+      <span>Driver:</span>
+      <span class="violation-driver">Consumo +15% por upgrade 5G Salvador</span>
+    </div>
+    <div class="violation-row">
+      <span>ETA Violação:</span>
+      <span>30/11/2025</span>
+    </div>
+    <div class="violation-row">
+      <span>Impacto Estimado:</span>
+      <span class="violation-driver">R$ 15K penalidade | Monitorar estoque</span>
+    </div>
+  </div>
+
+  <!-- ACTION BOARD -->
+  <div class="section-title">✅ Quadro de Ações - Mitigation Plan</div>
+  <div class="action-board">
+    <!-- TO DO -->
+    <div class="action-column">
+      <div class="action-column-title">📥 A Fazer (7)</div>
+
+      <div class="action-card">
+        <div class="action-title">Aumentar Buffer Stock 30%</div>
+        <span class="action-owner">Procurement</span>
+        <div class="action-impact">Reduz risco de violação de 62% → 18%</div>
+        <div class="action-deadline">⏰ Até 12/11/2025</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-title">Ativar Fornecedor Backup</div>
+        <span class="action-owner">Procurement</span>
+        <div class="action-impact">Diversifica risco | +2 fontes para RF</div>
+        <div class="action-deadline">⏰ Até 13/11/2025</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-title">Auditar Fornecedor D</div>
+        <span class="action-owner">Operations</span>
+        <div class="action-impact">Identifica raiz de variância 35%</div>
+        <div class="action-deadline">⏰ Até 15/11/2025</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-title">PO Emergencial - Conectores</div>
+        <span class="action-owner">Procurement</span>
+        <div class="action-impact">500 un. antecipação | R$ 125K</div>
+        <div class="action-deadline">⏰ Hoje (05/12)</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-title">Monitorar Tempestade Nordeste</div>
+        <span class="action-owner">Operations</span>
+        <div class="action-impact">Contingência logística | +4 dias</div>
+        <div class="action-deadline">⏰ Contínuo até 22/11</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-title">Notificar Clientes Top 3</div>
+        <span class="action-owner">Finance</span>
+        <div class="action-impact">Transparência | Mitiga reclamações</div>
+        <div class="action-deadline">⏰ Até 06/12/2025</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-title">Ativar Maintenance Flex</div>
+        <span class="action-owner">Operations</span>
+        <div class="action-impact">Adiar manutenção preventiva 5 dias</div>
+        <div class="action-deadline">⏰ Até 18/11/2025</div>
+      </div>
+    </div>
+
+    <!-- IN PROGRESS -->
+    <div class="action-column">
+      <div class="action-column-title">🔄 Em Andamento (3)</div>
+
+      <div class="action-card">
+        <div class="action-title">Renegociar SLA com Fornecedor D</div>
+        <span class="action-owner">Procurement</span>
+        <div class="action-impact">Penalidades por variância | Incentivos</div>
+        <div class="action-deadline">⏰ 50% concluído</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-title">Análise What-If SLA</div>
+        <span class="action-owner">Finance</span>
+        <div class="action-impact">Cenários: +10d lead | -20% reliability</div>
+        <div class="action-deadline">⏰ 75% concluído</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-title">Previsão Demand 90 Dias</div>
+        <span class="action-owner">Operations</span>
+        <div class="action-impact">Input para PP formula | Safety stock</div>
+        <div class="action-deadline">⏰ 40% concluído</div>
+      </div>
+    </div>
+
+    <!-- DONE -->
+    <div class="action-column">
+      <div class="action-column-title">✅ Concluído (4)</div>
+
+      <div class="action-card">
+        <div class="action-title">Revisar Contratos Tier 1</div>
+        <span class="action-owner">Finance</span>
+        <div class="action-impact">Confirmado: 99.2% acima da meta</div>
+        <div class="action-deadline">✓ Completado 01/12</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-title">Dashboard SLA MVP</div>
+        <span class="action-owner">Operations</span>
+        <div class="action-impact">Real-time visibility | Alertas 24/7</div>
+        <div class="action-deadline">✓ Completado 03/12</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-title">Treinar Equipes Risk Management</div>
+        <span class="action-owner">Operations</span>
+        <div class="action-impact">100% da equipe certificada</div>
+        <div class="action-deadline">✓ Completado 02/12</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-title">Integrar Alertas com Slack</div>
+        <span class="action-owner">Operations</span>
+        <div class="action-impact">Notificações em tempo real</div>
+        <div class="action-deadline">✓ Completado 04/12</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="section-title">📊 Gráficos de Análise</div>
+  <div class="charts-grid">
+    <div class="chart-container">
+      <div class="chart-title">Previsão de Violação - 30 Dias</div>
+      <div class="chart-canvas">
+        <canvas id="violationChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-title">Downtime Distribution - Últimos 6 Meses</div>
+      <div class="chart-canvas">
+        <canvas id="downtimeChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVAILABILITY TREND -->
+  <div class="charts-grid">
+    <div class="chart-container">
+      <div class="chart-title">Tendência de Disponibilidade - 12 Meses</div>
+      <div class="chart-canvas">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-title">Penalidade Risk Heatmap - Top 10 Materiais</div>
+      <div class="chart-canvas">
+        <canvas id="heatmapChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPLAINER -->
+  <div class="narrative-box">
+    <h3>📚 O que é SLA e Por Que Importa?</h3>
+    <p>
+      <strong>Service Level Agreement (SLA)</strong> é um compromisso contratual entre Nova Corrente e seus clientes 
+      (Claro, Vivo, TIM, American Tower, SBA) para manter disponibilidade mínima de 99%+. 
+      Cada hora de downtime resulta em penalidades de R$ 500-1K, totalizando até 10% do contrato anual.
+    </p>
+    <p>
+      <strong>Fórmula de Disponibilidade:</strong> (Uptime Total / Tempo Total) × 100. 
+      Por exemplo: 99.2% significa apenas 5.6 horas de downtime permitidas por mês.
+    </p>
+    <p>
+      <strong>Cálculo de Penalidade:</strong> (Target% - Atual%) × Taxa Hora × Horas Downtime. 
+      Exemplo: (99% - 97.8%) × R$ 750/h × 16.1h = R$ 22.6K para Tier 3.
+    </p>
+    <p>
+      <strong>Impacto Financeiro:</strong> Evitar violações de SLA via previsão e mitigation preserva 
+      receita de R$ 450K-600K/ano e reputação com operadores.
+    </p>
+  </div>
+
+  <script>
+    // MOCK PAYLOAD
+    const mockPayload = {
+      metrics: [
+        { clientTier: 'Tier 1', availability: 99.2, target: 99, downtimeHours: 2.1, penaltyRisk: 0 },
+        { clientTier: 'Tier 2', availability: 98.5, target: 99, downtimeHours: 11.0, penaltyRisk: 45000 },
+        { clientTier: 'Tier 3', availability: 97.8, target: 99, downtimeHours: 16.1, penaltyRisk: 80000 }
+      ],
+      violations: [
+        { id: 'v1', materialId: 'm1', materialName: 'Conectores RF', riskLevel: 'high', probability: 62, etaDate: '2025-11-20', driver: 'Storm + Lead Time' },
+        { id: 'v2', materialId: 'm2', materialName: 'Kit Refrigeração', riskLevel: 'medium', probability: 48, etaDate: '2025-11-25', driver: 'Supplier Variance' },
+        { id: 'v3', materialId: 'm3', materialName: 'Cabos Fibra', riskLevel: 'low', probability: 28, etaDate: '2025-11-30', driver: '5G Demand' }
+      ],
+      summary: {
+        globalAvailability: 99.2,
+        target: 99,
+        riskLevel: 'medium',
+        narrative: 'SLA global estável. Tier 3 em risco crítico.'
+      }
+    };
+
+    // SLA GAUGE (Doughnut)
+    const gaugeCtx = document.getElementById('slaGauge').getContext('2d');
+    new Chart(gaugeCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Global Availability', 'Target Gap'],
+        datasets: [{
+          data: [99.2, 0.8],
+          backgroundColor: ['rgba(50, 184, 198, 0.8)', 'rgba(119, 124, 124, 0.3)'],
+          borderColor: ['rgba(50, 184, 198, 1)', 'rgba(119, 124, 124, 0.5)'],
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: { display: true, labels: { color: 'rgba(167, 169, 169, 1)', font: { size: 12 } } },
+          tooltip: { callbacks: { label: (ctx) => ctx.label + ': ' + ctx.parsed + '%' } }
+        }
+      }
+    });
+
+    // VIOLATION FORECAST (Line)
+    const violationCtx = document.getElementById('violationChart').getContext('2d');
+    new Chart(violationCtx, {
+      type: 'line',
+      data: {
+        labels: ['05/11', '10/11', '15/11', '18/11', '22/11', '25/11', '30/11', '05/12'],
+        datasets: [
+          {
+            label: 'Conectores RF',
+            data: [5, 15, 28, 55, 62, 45, 20, 8],
+            borderColor: 'rgba(255, 84, 89, 1)',
+            backgroundColor: 'rgba(255, 84, 89, 0.1)',
+            borderWidth: 2,
+            tension: 0.4,
+            fill: true,
+            pointRadius: 4
+          },
+          {
+            label: 'Kit Refrigeração',
+            data: [3, 10, 18, 32, 48, 52, 35, 15],
+            borderColor: 'rgba(230, 129, 97, 1)',
+            backgroundColor: 'rgba(230, 129, 97, 0.1)',
+            borderWidth: 2,
+            tension: 0.4,
+            fill: true,
+            pointRadius: 4
+          },
+          {
+            label: 'Cabos Fibra',
+            data: [2, 5, 8, 12, 22, 28, 25, 18],
+            borderColor: 'rgba(50, 184, 198, 1)',
+            backgroundColor: 'rgba(50, 184, 198, 0.1)',
+            borderWidth: 2,
+            tension: 0.4,
+            fill: true,
+            pointRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: { display: true, labels: { color: 'rgba(167, 169, 169, 1)' } }
+        },
+        scales: {
+          y: {
+            title: { display: true, text: 'Violation Probability (%)', color: 'rgba(167, 169, 169, 1)' },
+            ticks: { color: 'rgba(167, 169, 169, 0.7)' },
+            grid: { color: 'rgba(119, 124, 124, 0.2)' },
+            min: 0,
+            max: 100
+          },
+          x: {
+            ticks: { color: 'rgba(167, 169, 169, 0.7)' },
+            grid: { color: 'rgba(119, 124, 124, 0.1)' }
+          }
+        }
+      }
+    });
+
+    // DOWNTIME DISTRIBUTION (Stacked Bar)
+    const downtimeCtx = document.getElementById('downtimeChart').getContext('2d');
+    new Chart(downtimeCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+        datasets: [
+          {
+            label: 'Stockout',
+            data: [2, 1.5, 3, 2.2, 1.8, 4.2],
+            backgroundColor: 'rgba(255, 84, 89, 0.7)',
+            borderColor: 'rgba(192, 21, 47, 1)',
+            borderWidth: 1
+          },
+          {
+            label: 'Lead Time',
+            data: [1.5, 2, 1.2, 2.8, 3.5, 6.1],
+            backgroundColor: 'rgba(230, 129, 97, 0.7)',
+            borderColor: 'rgba(168, 75, 47, 1)',
+            borderWidth: 1
+          },
+          {
+            label: 'Weather',
+            data: [0.5, 0.8, 2.1, 1, 0.3, 2.5],
+            backgroundColor: 'rgba(50, 184, 198, 0.7)',
+            borderColor: 'rgba(33, 128, 141, 1)',
+            borderWidth: 1
+          },
+          {
+            label: 'Maintenance',
+            data: [0.8, 0.5, 0.7, 0.6, 0.4, 0.5],
+            backgroundColor: 'rgba(34, 197, 94, 0.7)',
+            borderColor: 'rgba(21, 128, 61, 1)',
+            borderWidth: 1
+          }
+        ]
+      },
+      options: {
+        indexAxis: undefined,
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: { display: true, labels: { color: 'rgba(167, 169, 169, 1)' } }
+        },
+        scales: {
+          x: { stacked: true, ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.1)' } },
+          y: { stacked: true, ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }
+        }
+      }
+    });
+
+    // AVAILABILITY TREND (Line)
+    const trendCtx = document.getElementById('trendChart').getContext('2d');
+    new Chart(trendCtx, {
+      type: 'line',
+      data: {
+        labels: ['Dec24', 'Jan25', 'Feb25', 'Mar25', 'Apr25', 'May25', 'Jun25', 'Jul25', 'Aug25', 'Sep25', 'Oct25', 'Nov25'],
+        datasets: [
+          {
+            label: 'Actual Availability',
+            data: [98.8, 99.1, 99.0, 99.3, 99.2, 99.4, 99.1, 99.5, 99.3, 99.2, 99.1, 99.2],
+            borderColor: 'rgba(50, 184, 198, 1)',
+            backgroundColor: 'rgba(50, 184, 198, 0.1)',
+            borderWidth: 2.5,
+            tension: 0.4,
+            fill: true,
+            pointRadius: 4
+          },
+          {
+            label: 'Target (99%)',
+            data: [99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99],
+            borderColor: 'rgba(34, 197, 94, 1)',
+            borderDash: [5, 5],
+            borderWidth: 2,
+            fill: false,
+            pointRadius: 0
+          },
+          {
+            label: 'Risk Zone (<97.8%)',
+            data: [97.8, 97.8, 97.8, 97.8, 97.8, 97.8, 97.8, 97.8, 97.8, 97.8, 97.8, 97.8],
+            borderColor: 'rgba(255, 84, 89, 1)',
+            borderDash: [5, 5],
+            borderWidth: 2,
+            fill: false,
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: { display: true, labels: { color: 'rgba(167, 169, 169, 1)' } }
+        },
+        scales: {
+          y: {
+            ticks: { color: 'rgba(167, 169, 169, 0.7)' },
+            grid: { color: 'rgba(119, 124, 124, 0.2)' },
+            min: 97.5,
+            max: 100
+          },
+          x: {
+            ticks: { color: 'rgba(167, 169, 169, 0.7)' },
+            grid: { color: 'rgba(119, 124, 124, 0.1)' }
+          }
+        }
+      }
+    });
+
+    // PENALTY RISK HEATMAP (Bar)
+    const heatmapCtx = document.getElementById('heatmapChart').getContext('2d');
+    new Chart(heatmapCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Conectores RF', 'Kit Refrig.', 'Cabos Fibra', 'Antenas 5G', 'PPE', 'Estruturas', 'Painéis', 'Switch', 'Fibra Ext', 'Transformadores'],
+        datasets: [{
+          label: 'Penalty Risk (R$K)',
+          data: [50, 35, 15, 12, 8, 5, 3, 2, 1, 0.5],
+          backgroundColor: [
+            'rgba(255, 84, 89, 0.8)',
+            'rgba(255, 84, 89, 0.7)',
+            'rgba(230, 129, 97, 0.7)',
+            'rgba(230, 129, 97, 0.6)',
+            'rgba(230, 129, 97, 0.5)',
+            'rgba(245, 158, 11, 0.5)',
+            'rgba(245, 158, 11, 0.4)',
+            'rgba(50, 184, 198, 0.5)',
+            'rgba(50, 184, 198, 0.4)',
+            'rgba(34, 197, 94, 0.5)'
+          ],
+          borderColor: 'rgba(119, 124, 124, 0.3)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: {
+            ticks: { color: 'rgba(167, 169, 169, 0.7)' },
+            grid: { color: 'rgba(119, 124, 124, 0.2)' }
+          },
+          y: {
+            ticks: { color: 'rgba(167, 169, 169, 0.7)' },
+            grid: { color: 'rgba(119, 124, 124, 0.1)' }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

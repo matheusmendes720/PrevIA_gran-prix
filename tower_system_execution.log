@@ -1,0 +1,174 @@
+2025-12-06 02:31:15,679 - __main__ - INFO - ================================================================================
+2025-12-06 02:31:15,680 - __main__ - INFO - TOWER LOCATION SYSTEM - COMPLETE EXECUTION
+2025-12-06 02:31:15,680 - __main__ - INFO - ================================================================================
+2025-12-06 02:31:15,680 - __main__ - INFO - Start Time: 2025-12-06 02:31:15
+2025-12-06 02:31:15,680 - __main__ - INFO - 
+2025-12-06 02:31:15,680 - __main__ - INFO - [1/10] Checking system status...
+2025-12-06 02:31:15,686 - system_status - INFO - ================================================================================
+2025-12-06 02:31:15,686 - system_status - INFO - SYSTEM STATUS CHECK
+2025-12-06 02:31:15,687 - system_status - INFO - ================================================================================
+2025-12-06 02:31:16,498 - system_status - INFO - ================================================================================
+2025-12-06 02:31:16,498 - system_status - INFO - STATUS CHECK COMPLETE
+2025-12-06 02:31:16,498 - system_status - INFO - ================================================================================
+2025-12-06 02:31:16,499 - system_status - INFO - Total: 15 | Passed: 12 | Failed: 3
+2025-12-06 02:31:16,499 - system_status - INFO - Success Rate: 80.0%
+2025-12-06 02:31:16,499 - system_status - INFO - Status: ISSUES FOUND
+2025-12-06 02:31:16,499 - __main__ - WARNING - System status check found 3 issues
+2025-12-06 02:31:16,531 - __main__ - INFO - 
+2025-12-06 02:31:16,531 - __main__ - INFO - [2/10] Extracting tower locations...
+2025-12-06 02:31:16,537 - extract_tower_locations - INFO - ================================================================================
+2025-12-06 02:31:16,537 - extract_tower_locations - INFO - CONSOLIDATING ALL LOCATION DATA SOURCES
+2025-12-06 02:31:16,538 - extract_tower_locations - INFO - ================================================================================
+2025-12-06 02:31:16,538 - extract_tower_locations - INFO - Extracting maintenance zones from frontend configuration...
+2025-12-06 02:31:16,550 - extract_tower_locations - INFO -   Regions: ['Southeast', 'South', 'Northeast', 'Central-West']
+2025-12-06 02:31:16,550 - extract_tower_locations - INFO - Generating individual tower coordinates...
+2025-12-06 02:31:17,289 - extract_tower_locations - INFO -   Total towers: 18000
+2025-12-06 02:31:17,292 - extract_tower_locations - INFO - ================================================================================
+2025-12-06 02:31:17,292 - extract_tower_locations - INFO - CONSOLIDATION COMPLETE
+2025-12-06 02:31:17,292 - extract_tower_locations - INFO - ================================================================================
+2025-12-06 02:31:17,292 - extract_tower_locations - INFO - Total towers: 18000
+2025-12-06 02:31:17,293 - extract_tower_locations - INFO - Regions: 4
+2025-12-06 02:31:17,294 - extract_tower_locations - INFO - States: 13
+2025-12-06 02:31:17,294 - extract_tower_locations - INFO - Maintenance zones: 17
+2025-12-06 02:31:17,296 - __main__ - INFO - 
+2025-12-06 02:31:17,296 - __main__ - INFO - [3/10] Maximizing tower coverage...
+2025-12-06 02:31:17,311 - root - WARNING - dask not available - OpenCellID processing will be limited
+2025-12-06 02:31:17,396 - root - WARNING - geopy not available - using approximate distance calculations
+2025-12-06 02:31:17,401 - root - WARNING - geopy not available - geocoding will be limited
+2025-12-06 02:31:17,414 - root - WARNING - reportlab not available - PDF export will be skipped
+2025-12-06 02:31:17,431 - visualization_enhanced - WARNING - folium not available - map generation will be limited
+2025-12-06 02:31:22,979 - __main__ - ERROR - ================================================================================
+2025-12-06 02:31:22,979 - __main__ - ERROR - EXECUTION FAILED
+2025-12-06 02:31:22,979 - __main__ - ERROR - ================================================================================
+2025-12-06 02:31:22,979 - __main__ - ERROR - Error: name 'Optional' is not defined
+2025-12-06 02:31:22,982 - __main__ - ERROR - Traceback (most recent call last):
+  File "D:\codex\datamaster\senai\gran_prix\scripts\execute_complete_system.py", line 54, in main
+    from maximize_tower_coverage import maximize_coverage
+  File "D:\codex\datamaster\senai\gran_prix\scripts\maximize_tower_coverage.py", line 36, in <module>
+    from batch_processor import BatchProcessor, optimize_for_large_datasets
+  File "D:\codex\datamaster\senai\gran_prix\scripts\batch_processor.py", line 17, in <module>
+    class BatchProcessor:
+    ...<95 lines>...
+                return self.process_in_batches(df, processor_func)
+  File "D:\codex\datamaster\senai\gran_prix\scripts\batch_processor.py", line 24, in BatchProcessor
+    progress_callback: Optional[Callable] = None) -> pd.DataFrame:
+                       ^^^^^^^^
+NameError: name 'Optional' is not defined
+
+2025-12-06 02:31:22,982 - __main__ - ERROR - Fatal error: name 'Optional' is not defined
+2025-12-06 08:32:06,587 - __main__ - INFO - ================================================================================
+2025-12-06 08:32:06,589 - __main__ - INFO - TOWER LOCATION SYSTEM - COMPLETE EXECUTION
+2025-12-06 08:32:06,589 - __main__ - INFO - ================================================================================
+2025-12-06 08:32:06,589 - __main__ - INFO - Start Time: 2025-12-06 08:32:06
+2025-12-06 08:32:06,589 - __main__ - INFO - 
+2025-12-06 08:32:06,589 - __main__ - INFO - [1/10] Checking system status...
+2025-12-06 08:32:06,594 - system_status - INFO - ================================================================================
+2025-12-06 08:32:06,595 - system_status - INFO - SYSTEM STATUS CHECK
+2025-12-06 08:32:06,595 - system_status - INFO - ================================================================================
+2025-12-06 08:32:09,833 - system_status - INFO - ================================================================================
+2025-12-06 08:32:09,833 - system_status - INFO - STATUS CHECK COMPLETE
+2025-12-06 08:32:09,833 - system_status - INFO - ================================================================================
+2025-12-06 08:32:09,833 - system_status - INFO - Total: 15 | Passed: 12 | Failed: 3
+2025-12-06 08:32:09,833 - system_status - INFO - Success Rate: 80.0%
+2025-12-06 08:32:09,833 - system_status - INFO - Status: ISSUES FOUND
+2025-12-06 08:32:09,833 - __main__ - WARNING - System status check found 3 issues
+2025-12-06 08:32:09,857 - __main__ - INFO - 
+2025-12-06 08:32:09,857 - __main__ - INFO - [2/10] Extracting tower locations...
+2025-12-06 08:32:09,861 - extract_tower_locations - INFO - ================================================================================
+2025-12-06 08:32:09,862 - extract_tower_locations - INFO - CONSOLIDATING ALL LOCATION DATA SOURCES
+2025-12-06 08:32:09,862 - extract_tower_locations - INFO - ================================================================================
+2025-12-06 08:32:09,862 - extract_tower_locations - INFO - Extracting maintenance zones from frontend configuration...
+2025-12-06 08:32:09,873 - extract_tower_locations - INFO -   Regions: ['Southeast', 'South', 'Northeast', 'Central-West']
+2025-12-06 08:32:09,873 - extract_tower_locations - INFO - Generating individual tower coordinates...
+2025-12-06 08:32:10,489 - extract_tower_locations - INFO -   Total towers: 18000
+2025-12-06 08:32:10,492 - extract_tower_locations - INFO - ================================================================================
+2025-12-06 08:32:10,492 - extract_tower_locations - INFO - CONSOLIDATION COMPLETE
+2025-12-06 08:32:10,492 - extract_tower_locations - INFO - ================================================================================
+2025-12-06 08:32:10,492 - extract_tower_locations - INFO - Total towers: 18000
+2025-12-06 08:32:10,493 - extract_tower_locations - INFO - Regions: 4
+2025-12-06 08:32:10,494 - extract_tower_locations - INFO - States: 13
+2025-12-06 08:32:10,494 - extract_tower_locations - INFO - Maintenance zones: 17
+2025-12-06 08:32:10,496 - __main__ - INFO - 
+2025-12-06 08:32:10,496 - __main__ - INFO - [3/10] Maximizing tower coverage...
+2025-12-06 08:32:10,509 - root - WARNING - dask not available - OpenCellID processing will be limited
+2025-12-06 08:32:10,611 - root - WARNING - geopy not available - using approximate distance calculations
+2025-12-06 08:32:10,614 - root - WARNING - geopy not available - geocoding will be limited
+2025-12-06 08:32:10,618 - root - WARNING - reportlab not available - PDF export will be skipped
+2025-12-06 08:32:10,624 - visualization_enhanced - WARNING - folium not available - map generation will be limited
+2025-12-06 08:32:15,796 - __main__ - ERROR - ================================================================================
+2025-12-06 08:32:15,796 - __main__ - ERROR - EXECUTION FAILED
+2025-12-06 08:32:15,796 - __main__ - ERROR - ================================================================================
+2025-12-06 08:32:15,796 - __main__ - ERROR - Error: name 'Optional' is not defined
+2025-12-06 08:32:15,799 - __main__ - ERROR - Traceback (most recent call last):
+  File "D:\codex\datamaster\senai\gran_prix\scripts\execute_complete_system.py", line 54, in main
+    from maximize_tower_coverage import maximize_coverage
+  File "D:\codex\datamaster\senai\gran_prix\scripts\maximize_tower_coverage.py", line 37, in <module>
+    from batch_processor import BatchProcessor, optimize_for_large_datasets
+  File "D:\codex\datamaster\senai\gran_prix\scripts\batch_processor.py", line 17, in <module>
+    class BatchProcessor:
+    ...<95 lines>...
+                return self.process_in_batches(df, processor_func)
+  File "D:\codex\datamaster\senai\gran_prix\scripts\batch_processor.py", line 24, in BatchProcessor
+    progress_callback: Optional[Callable] = None) -> pd.DataFrame:
+                       ^^^^^^^^
+NameError: name 'Optional' is not defined
+
+2025-12-06 08:32:15,800 - __main__ - ERROR - Fatal error: name 'Optional' is not defined
+2025-12-06 08:36:28,493 - __main__ - INFO - ================================================================================
+2025-12-06 08:36:28,494 - __main__ - INFO - TOWER LOCATION SYSTEM - COMPLETE EXECUTION
+2025-12-06 08:36:28,494 - __main__ - INFO - ================================================================================
+2025-12-06 08:36:28,494 - __main__ - INFO - Start Time: 2025-12-06 08:36:28
+2025-12-06 08:36:28,494 - __main__ - INFO - 
+2025-12-06 08:36:28,494 - __main__ - INFO - [1/10] Checking system status...
+2025-12-06 08:36:28,497 - system_status - INFO - ================================================================================
+2025-12-06 08:36:28,498 - system_status - INFO - SYSTEM STATUS CHECK
+2025-12-06 08:36:28,498 - system_status - INFO - ================================================================================
+2025-12-06 08:36:29,240 - system_status - INFO - ================================================================================
+2025-12-06 08:36:29,240 - system_status - INFO - STATUS CHECK COMPLETE
+2025-12-06 08:36:29,240 - system_status - INFO - ================================================================================
+2025-12-06 08:36:29,240 - system_status - INFO - Total: 15 | Passed: 12 | Failed: 3
+2025-12-06 08:36:29,241 - system_status - INFO - Success Rate: 80.0%
+2025-12-06 08:36:29,241 - system_status - INFO - Status: ISSUES FOUND
+2025-12-06 08:36:29,241 - __main__ - WARNING - System status check found 3 issues
+2025-12-06 08:36:29,243 - __main__ - INFO - 
+2025-12-06 08:36:29,243 - __main__ - INFO - [2/10] Extracting tower locations...
+2025-12-06 08:36:29,244 - extract_tower_locations - INFO - ================================================================================
+2025-12-06 08:36:29,244 - extract_tower_locations - INFO - CONSOLIDATING ALL LOCATION DATA SOURCES
+2025-12-06 08:36:29,244 - extract_tower_locations - INFO - ================================================================================
+2025-12-06 08:36:29,244 - extract_tower_locations - INFO - Extracting maintenance zones from frontend configuration...
+2025-12-06 08:36:29,247 - extract_tower_locations - INFO -   Regions: ['Southeast', 'South', 'Northeast', 'Central-West']
+2025-12-06 08:36:29,247 - extract_tower_locations - INFO - Generating individual tower coordinates...
+2025-12-06 08:36:29,855 - extract_tower_locations - INFO -   Total towers: 18000
+2025-12-06 08:36:29,858 - extract_tower_locations - INFO - ================================================================================
+2025-12-06 08:36:29,858 - extract_tower_locations - INFO - CONSOLIDATION COMPLETE
+2025-12-06 08:36:29,858 - extract_tower_locations - INFO - ================================================================================
+2025-12-06 08:36:29,858 - extract_tower_locations - INFO - Total towers: 18000
+2025-12-06 08:36:29,859 - extract_tower_locations - INFO - Regions: 4
+2025-12-06 08:36:29,860 - extract_tower_locations - INFO - States: 13
+2025-12-06 08:36:29,860 - extract_tower_locations - INFO - Maintenance zones: 17
+2025-12-06 08:36:29,862 - __main__ - INFO - 
+2025-12-06 08:36:29,862 - __main__ - INFO - [3/10] Maximizing tower coverage...
+2025-12-06 08:36:29,865 - root - WARNING - dask not available - OpenCellID processing will be limited
+2025-12-06 08:36:29,929 - root - WARNING - geopy not available - using approximate distance calculations
+2025-12-06 08:36:29,932 - root - WARNING - geopy not available - geocoding will be limited
+2025-12-06 08:36:29,936 - root - WARNING - reportlab not available - PDF export will be skipped
+2025-12-06 08:36:29,940 - visualization_enhanced - WARNING - folium not available - map generation will be limited
+2025-12-06 08:36:30,730 - __main__ - ERROR - ================================================================================
+2025-12-06 08:36:30,730 - __main__ - ERROR - EXECUTION FAILED
+2025-12-06 08:36:30,730 - __main__ - ERROR - ================================================================================
+2025-12-06 08:36:30,730 - __main__ - ERROR - Error: name 'Optional' is not defined
+2025-12-06 08:36:30,732 - __main__ - ERROR - Traceback (most recent call last):
+  File "D:\codex\datamaster\senai\gran_prix\scripts\execute_complete_system.py", line 54, in main
+    from maximize_tower_coverage import maximize_coverage
+  File "D:\codex\datamaster\senai\gran_prix\scripts\maximize_tower_coverage.py", line 37, in <module>
+    from batch_processor import BatchProcessor, optimize_for_large_datasets
+  File "D:\codex\datamaster\senai\gran_prix\scripts\batch_processor.py", line 17, in <module>
+    class BatchProcessor:
+    ...<95 lines>...
+                return self.process_in_batches(df, processor_func)
+  File "D:\codex\datamaster\senai\gran_prix\scripts\batch_processor.py", line 24, in BatchProcessor
+    progress_callback: Optional[Callable] = None) -> pd.DataFrame:
+                       ^^^^^^^^
+NameError: name 'Optional' is not defined
+
+2025-12-06 08:36:30,733 - __main__ - ERROR - Fatal error: name 'Optional' is not defined

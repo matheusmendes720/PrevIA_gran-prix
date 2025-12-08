@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features de 5G - Dashboard Executivo</title>
+    <script src="https://cdn.jsdelivr.net/npm/recharts/dist/Recharts.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        :root {
+            /* Primitive Colors */
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-navy-900: rgba(13, 27, 42, 1);
+            --color-navy-800: rgba(19, 40, 56, 1);
+            --color-navy-700: rgba(25, 53, 71, 1);
+            --color-teal-500: rgba(32, 128, 144, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-orange-500: rgba(230, 129, 97, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-red-500: rgba(239, 68, 68, 1);
+            --color-yellow-500: rgba(251, 191, 36, 1);
+            --color-green-500: rgba(34, 197, 94, 1);
+            --color-gray-300: rgba(209, 213, 219, 1);
+            --color-gray-400: rgba(156, 163, 175, 1);
+            --color-gray-500: rgba(107, 114, 128, 1);
+
+            /* Semantic Colors */
+            --bg-primary: #0d1b2a;
+            --bg-secondary: #132838;
+            --bg-tertiary: #193747;
+            --text-primary: #ffffff;
+            --text-secondary: #d1d5db;
+            --border-color: rgba(32, 128, 144, 0.2);
+            --accent-teal: #208090;
+            --accent-orange: #e6814d;
+            --status-success: #22c55e;
+            --status-warning: #fbbf24;
+            --status-critical: #ef4444;
+
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+
+            /* Typography */
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'Monaco', 'Courier New', monospace;
+            --font-size-xs: 11px;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-md: 16px;
+            --font-size-lg: 18px;
+            --font-size-2xl: 24px;
+            --font-size-3xl: 32px;
+
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+        }
+
+        /* ============================================================================
+           LAYOUT
+           ============================================================================ */
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-lg);
+        }
+
+        .page-header {
+            margin-bottom: var(--space-xl);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: var(--space-lg);
+        }
+
+        .page-title {
+            font-size: var(--font-size-3xl);
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            color: var(--text-primary);
+        }
+
+        .page-subtitle {
+            font-size: var(--font-size-md);
+            color: var(--text-secondary);
+        }
+
+        /* ============================================================================
+           FILTERS
+           ============================================================================ */
+
+        .filter-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .filter-label {
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-input {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: var(--space-sm) var(--space-md);
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+            transition: all 200ms ease;
+        }
+
+        .filter-input:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 0 3px rgba(32, 128, 144, 0.2);
+        }
+
+        /* ============================================================================
+           KPI CARDS
+           ============================================================================ */
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, rgba(32, 128, 144, 0.1) 0%, rgba(230, 129, 97, 0.05) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            position: relative;
+            overflow: hidden;
+            transition: all 300ms ease;
+            cursor: pointer;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-orange));
+            opacity: 0;
+            transition: opacity 300ms ease;
+        }
+
+        .kpi-card:hover {
+            border-color: var(--accent-teal);
+            box-shadow: var(--shadow-lg), inset 0 0 40px rgba(32, 128, 144, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .kpi-card:hover::before {
+            opacity: 1;
+        }
+
+        .kpi-icon {
+            font-size: var(--font-size-3xl);
+            margin-bottom: var(--space-md);
+            display: block;
+        }
+
+        .kpi-label {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--space-sm);
+            font-weight: 500;
+        }
+
+        .kpi-value {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            font-family: var(--font-mono);
+            margin-bottom: var(--space-sm);
+            color: var(--text-primary);
+        }
+
+        .kpi-trend {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-size: var(--font-size-sm);
+            padding: var(--space-xs) var(--space-sm);
+            background: rgba(34, 197, 94, 0.15);
+            border-radius: var(--radius-sm);
+            color: var(--status-success);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+        }
+
+        .kpi-trend.warning {
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--status-warning);
+        }
+
+        .kpi-trend.critical {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--status-critical);
+        }
+
+        .kpi-context {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .kpi-tooltip {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+            bottom: calc(100% + var(--space-md));
+            left: 0;
+            right: 0;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--accent-teal);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            font-size: var(--font-size-sm);
+            z-index: 10;
+            white-space: normal;
+            transition: opacity 300ms ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .kpi-card:hover .kpi-tooltip {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ============================================================================
+           CHARTS & VISUALIZATIONS
+           ============================================================================ */
+
+        .section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .section-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .section-description {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        /* ============================================================================
+           CHART CONTAINER
+           ============================================================================ */
+
+        .chart-container {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            min-height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-secondary);
+            font-size: var(--font-size-md);
+            text-align: center;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: var(--space-lg);
+            margin-top: var(--space-lg);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: var(--font-size-sm);
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+
+        .legend-item:hover {
+            color: var(--accent-teal);
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .legend-color.teal {
+            background: var(--accent-teal);
+        }
+
+        .legend-color.orange {
+            background: var(--accent-orange);
+        }
+
+        /* ============================================================================
+           TIMELINE / EVENTS
+           ============================================================================ */
+
+        .timeline-container {
+            display: flex;
+            gap: var(--space-md);
+            overflow-x: auto;
+            padding: var(--space-md);
+            scroll-behavior: smooth;
+            margin: calc(-var(--space-lg)) calc(-var(--space-lg));
+            padding: var(--space-md) var(--space-lg);
+        }
+
+        .timeline-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .timeline-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .timeline-container::-webkit-scrollbar-thumb {
+            background: var(--accent-teal);
+            border-radius: 3px;
+        }
+
+        .event-card {
+            flex-shrink: 0;
+            width: 280px;
+            background: var(--bg-tertiary);
+            border-left: 4px solid var(--accent-teal);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-teal);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            transition: all 300ms ease;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .event-card.severity-high {
+            border-left-color: var(--status-critical);
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+        .event-card.severity-medium {
+            border-left-color: var(--status-warning);
+            background: rgba(251, 191, 36, 0.05);
+        }
+
+        .event-card.severity-low {
+            border-left-color: var(--status-success);
+            background: rgba(34, 197, 94, 0.05);
+        }
+
+        .event-card:hover {
+            border-color: var(--accent-teal);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .event-date {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--space-sm);
+            font-weight: 500;
+        }
+
+        .event-title {
+            font-size: var(--font-size-md);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .event-region {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-md);
+        }
+
+        .event-impact {
+            display: inline-block;
+            padding: var(--space-xs) var(--space-sm);
+            background: rgba(32, 128, 144, 0.2);
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            color: var(--accent-teal);
+            margin-bottom: var(--space-md);
+        }
+
+        .event-impact.high {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--status-critical);
+        }
+
+        .event-impact.medium {
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--status-warning);
+        }
+
+        /* ============================================================================
+           MAP VISUALIZATION
+           ============================================================================ */
+
+        .map-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-lg);
+            align-items: start;
+        }
+
+        .map-visual {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(32, 128, 144, 0.1), rgba(230, 129, 97, 0.05));
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: var(--font-size-md);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .map-placeholder {
+            text-align: center;
+        }
+
+        .map-placeholder svg {
+            width: 100%;
+            height: 100%;
+            opacity: 0.6;
+            filter: drop-shadow(0 0 20px rgba(32, 128, 144, 0.2));
+        }
+
+        .region-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .region-item {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: var(--space-md);
+            align-items: center;
+            transition: all 200ms ease;
+            cursor: pointer;
+        }
+
+        .region-item:hover {
+            border-color: var(--accent-teal);
+            background: rgba(32, 128, 144, 0.1);
+        }
+
+        .region-info h4 {
+            font-size: var(--font-size-md);
+            color: var(--text-primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .region-info p {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+        }
+
+        .region-stats {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: var(--space-xs);
+        }
+
+        .region-impact {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            font-family: var(--font-mono);
+            color: var(--accent-orange);
+        }
+
+        .region-severity {
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .region-severity.high {
+            color: var(--status-critical);
+        }
+
+        .region-severity.medium {
+            color: var(--status-warning);
+        }
+
+        .region-severity.low {
+            color: var(--status-success);
+        }
+
+        /* ============================================================================
+           CHECKLIST
+           ============================================================================ */
+
+        .checklist-group {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-lg);
+            overflow: hidden;
+        }
+
+        .checklist-header {
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--space-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 200ms ease;
+            user-select: none;
+        }
+
+        .checklist-header:hover {
+            background: rgba(32, 128, 144, 0.1);
+        }
+
+        .checklist-header-title {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .checklist-count {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            margin-left: auto;
+            padding: 0 var(--space-sm);
+        }
+
+        .checklist-items {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            padding: var(--space-lg);
+        }
+
+        .checklist-item {
+            display: grid;
+            grid-template-columns: 24px 1fr auto;
+            gap: var(--space-md);
+            align-items: start;
+            padding: var(--space-md);
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            transition: all 200ms ease;
+        }
+
+        .checklist-item:hover {
+            border-color: var(--accent-teal);
+            background: rgba(32, 128, 144, 0.05);
+        }
+
+        .checklist-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-secondary);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 200ms ease;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .checklist-checkbox:hover {
+            border-color: var(--accent-teal);
+        }
+
+        .checklist-checkbox.checked {
+            background: var(--accent-teal);
+            border-color: var(--accent-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+        }
+
+        .checklist-item-content h4 {
+            font-size: var(--font-size-md);
+            color: var(--text-primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .checklist-item-content p {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .checklist-due {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            white-space: nowrap;
+            padding: var(--space-xs) var(--space-sm);
+            background: rgba(32, 128, 144, 0.1);
+            border-radius: var(--radius-sm);
+        }
+
+        .checklist-due.urgent {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--status-critical);
+            font-weight: 600;
+        }
+
+        /* ============================================================================
+           PROJECTIONS
+           ============================================================================ */
+
+        .projection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-lg);
+        }
+
+        .projection-card {
+            background: linear-gradient(135deg, rgba(32, 128, 144, 0.15), rgba(230, 129, 97, 0.1));
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            text-align: center;
+            transition: all 300ms ease;
+        }
+
+        .projection-card:hover {
+            border-color: var(--accent-teal);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .projection-period {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--space-sm);
+            font-weight: 600;
+        }
+
+        .projection-metric {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            font-family: var(--font-mono);
+            margin-bottom: var(--space-md);
+            color: var(--accent-orange);
+        }
+
+        .projection-label {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .confidence-bar {
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: var(--space-md);
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-orange));
+            border-radius: 4px;
+            transition: width 600ms ease;
+        }
+
+        /* ============================================================================
+           RESPONSIVE
+           ============================================================================ */
+
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-md);
+            }
+
+            .filter-section {
+                grid-template-columns: 1fr;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                grid-template-columns: 1fr;
+            }
+
+            .event-card {
+                width: 100%;
+            }
+
+            .checklist-header-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .projection-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================================================
+           ANIMATIONS
+           ============================================================================ */
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: slideInUp 400ms ease-out;
+        }
+
+        .kpi-card {
+            animation: slideInUp 400ms ease-out;
+        }
+
+        .kpi-card:nth-child(2) { animation-delay: 100ms; }
+        .kpi-card:nth-child(3) { animation-delay: 200ms; }
+        .kpi-card:nth-child(4) { animation-delay: 300ms; }
+
+        /* ============================================================================
+           UTILITY
+           ============================================================================ */
+
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-lg {
+            margin-top: var(--space-lg);
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--accent-teal);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <h1 class="page-title">📡 Features de 5G</h1>
+            <p class="page-subtitle">Expansão 5G e seu impacto na demanda de materiais</p>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filter-section">
+            <div class="filter-group">
+                <label class="filter-label">Data Inicial</label>
+                <input type="date" class="filter-input" id="dateStart" value="2025-10-20">
+            </div>
+            <div class="filter-group">
+                <label class="filter-label">Data Final</label>
+                <input type="date" class="filter-input" id="dateEnd" value="2025-11-19">
+            </div>
+            <div class="filter-group">
+                <label class="filter-label">Material (Opcional)</label>
+                <input type="text" class="filter-input" placeholder="ID do Material" id="materialFilter">
+            </div>
+            <div class="filter-group" style="justify-content: flex-end;">
+                <button onclick="applyFilters()" style="background: var(--accent-teal); color: white; border: none; padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 200ms ease;">
+                    🔍 Filtrar
+                </button>
+            </div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <span class="kpi-icon">🌐</span>
+                <div class="kpi-label">Cobertura</div>
+                <div class="kpi-value">900</div>
+                <span class="kpi-trend">↑ 50% crescimento</span>
+                <div class="kpi-context">Municípios cobertos pela rede 5G</div>
+                <div class="kpi-tooltip">
+                    <strong>Cobertura 5G: 900 municípios</strong><br><br>
+                    Adicionamos 300 cidades em 12 meses. Isso representa 50% de crescimento (média da indústria: 28%).<br><br>
+                    Significa:<br>
+                    • Mais clientes com acesso 5G<br>
+                    • Aumento na demanda de materiais<br>
+                    • Oportunidades de receita
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-icon">💰</span>
+                <div class="kpi-label">Investimento</div>
+                <div class="kpi-value">R$ 2.4B</div>
+                <span class="kpi-trend">↑ $500M YoY</span>
+                <div class="kpi-context">Investimento total em 5G</div>
+                <div class="kpi-tooltip">
+                    <strong>Investimento: R$ 2.4B</strong><br><br>
+                    Crescimento de $500M ano-a-ano.<br><br>
+                    Status: Em dia<br>
+                    Próxima meta: R$ 2.8B até dez/25
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-icon">📈</span>
+                <div class="kpi-label">Demanda</div>
+                <div class="kpi-value">+185%</div>
+                <span class="kpi-trend warning">⚠️ vs. média</span>
+                <div class="kpi-context">Aumento na demanda de materiais</div>
+                <div class="kpi-tooltip">
+                    <strong>Demanda: +185%</strong><br><br>
+                    Aumento significativo em relação à média histórica.<br><br>
+                    Materiais mais afetados:<br>
+                    • Conectores RF<br>
+                    • Cabos de fibra óptica<br>
+                    • Fontes de energia
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-icon">✅</span>
+                <div class="kpi-label">Ações Pendentes</div>
+                <div class="kpi-value">8</div>
+                <span class="kpi-trend critical">🔴 1 urgente</span>
+                <div class="kpi-context">Itens para execução imediata</div>
+                <div class="kpi-tooltip">
+                    <strong>8 Ações Pendentes</strong><br><br>
+                    1 item crítico requer atenção:<br>
+                    • Fontes de energia - VENCIMENTO HOJE<br><br>
+                    [Ver Checklist de Ações]
+                </div>
+            </div>
+        </div>
+
+        <!-- COVERAGE TREND CHART -->
+        <div class="section">
+            <h2 class="section-title">📊 Tendência de Cobertura (12 Meses)</h2>
+            <p class="section-description">Municípios cobertos e investimento ao longo do tempo. Passe o mouse para ver eventos.</p>
+            <div class="chart-container">
+                <canvas id="coverageChart"></canvas>
+            </div>
+            <div class="chart-legend">
+                <div class="legend-item">
+                    <div class="legend-color teal"></div>
+                    Municípios (Área)
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color orange"></div>
+                    Investimento (Linha)
+                </div>
+            </div>
+        </div>
+
+        <!-- MAP & REGIONS -->
+        <div class="section">
+            <h2 class="section-title">🗺️ Impacto Regional</h2>
+            <p class="section-description">Regiões com maior impacto na demanda de materiais para 5G</p>
+            <div class="map-container">
+                <div class="map-visual">
+                    <svg viewBox="0 0 960 600" style="width: 100%; height: 100%;">
+                        <defs>
+                            <linearGradient id="gradientHigh" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ef4444;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#ef4444;stop-opacity:0.1" />
+                            </linearGradient>
+                            <linearGradient id="gradientMedium" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#fbbf24;stop-opacity:0.1" />
+                            </linearGradient>
+                            <linearGradient id="gradientLow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#22c55e;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#22c55e;stop-opacity:0.1" />
+                            </linearGradient>
+                            <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+                            </filter>
+                        </defs>
+                        
+                        <!-- Brazil Background -->
+                        <rect width="960" height="600" fill="rgba(19, 40, 56, 0.5)" opacity="0.5"/>
+                        
+                        <!-- North Region - High Impact -->
+                        <g id="am" class="state-high" onmouseover="highlightState(this)" onmouseout="unhighlightState(this)">
+                            <ellipse cx="450" cy="150" rx="80" ry="60" fill="url(#gradientHigh)" stroke="#ef4444" stroke-width="2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="450" y="155" text-anchor="middle" font-size="16" font-weight="bold" fill="#ef4444">AM</text>
+                            <title>Manaus (AM) - Demanda: +120% (ALTO)</title>
+                        </g>
+                        
+                        <!-- Northeast Region - High Impact -->
+                        <g id="ba" class="state-high" onmouseover="highlightState(this)" onmouseout="unhighlightState(this)">
+                            <path d="M 650 280 L 700 260 L 720 310 L 680 340 Z" fill="url(#gradientHigh)" stroke="#ef4444" stroke-width="2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="685" y="305" text-anchor="middle" font-size="16" font-weight="bold" fill="#ef4444">BA</text>
+                            <title>Salvador (BA) - Demanda: +150% (ALTO)</title>
+                        </g>
+                        
+                        <!-- Northeast Region - Medium Impact -->
+                        <g id="pe" class="state-medium" onmouseover="highlightState(this)" onmouseout="unhighlightState(this)">
+                            <path d="M 720 300 L 750 290 L 760 330 L 730 340 Z" fill="url(#gradientMedium)" stroke="#fbbf24" stroke-width="2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="738" y="315" text-anchor="middle" font-size="14" font-weight="bold" fill="#fbbf24">PE</text>
+                            <title>Recife (PE) - Demanda: +90% (MÉDIO)</title>
+                        </g>
+                        
+                        <!-- Center-West Region - Medium Impact -->
+                        <g id="df" class="state-medium" onmouseover="highlightState(this)" onmouseout="unhighlightState(this)">
+                            <circle cx="520" cy="350" r="35" fill="url(#gradientMedium)" stroke="#fbbf24" stroke-width="2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="520" y="358" text-anchor="middle" font-size="14" font-weight="bold" fill="#fbbf24">DF</text>
+                            <title>Brasília (DF) - Demanda: +110% (MÉDIO)</title>
+                        </g>
+                        
+                        <!-- Southeast Region - Low Impact -->
+                        <g id="sp" class="state-low" onmouseover="highlightState(this)" onmouseout="unhighlightState(this)">
+                            <path d="M 650 380 L 710 370 L 720 430 L 660 440 Z" fill="url(#gradientLow)" stroke="#22c55e" stroke-width="2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="682" y="408" text-anchor="middle" font-size="16" font-weight="bold" fill="#22c55e">SP</text>
+                            <title>São Paulo (SP) - Demanda: +45% (BAIXO)</title>
+                        </g>
+                        
+                        <!-- North Region - Under Maintenance (Striped Pattern) -->
+                        <defs>
+                            <pattern id="maintenance-pattern" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+                                <rect width="8" height="8" fill="rgba(156, 163, 175, 0.1)"/>
+                                <line x1="0" y1="0" x2="8" y2="8" stroke="rgba(251, 191, 36, 0.4)" stroke-width="1"/>
+                                <line x1="8" y1="0" x2="0" y2="8" stroke="rgba(251, 191, 36, 0.4)" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- NORTH REGION - Under Maintenance -->
+                        <g id="north-maintenance" class="region-maintenance" onmouseover="showMaintenanceTooltip(event, 'North')" onmouseout="hideTooltip()">
+                            <!-- RO -->
+                            <circle cx="380" cy="200" r="25" fill="url(#maintenance-pattern)" stroke="rgba(251, 191, 36, 0.6)" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="380" y="207" text-anchor="middle" font-size="10" fill="#fbbf24" font-weight="bold">RO</text>
+                            <title>Rondônia - EM MANUTENÇÃO</title>
+                            
+                            <!-- AC -->
+                            <circle cx="420" cy="250" r="28" fill="url(#maintenance-pattern)" stroke="rgba(251, 191, 36, 0.6)" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="420" y="260" text-anchor="middle" font-size="10" fill="#fbbf24" font-weight="bold">AC</text>
+                            <title>Acre - EM MANUTENÇÃO</title>
+                            
+                            <!-- AP -->
+                            <circle cx="500" cy="200" r="22" fill="url(#maintenance-pattern)" stroke="rgba(251, 191, 36, 0.6)" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="500" y="207" text-anchor="middle" font-size="10" fill="#fbbf24" font-weight="bold">AP</text>
+                            <title>Amapá - EM MANUTENÇÃO</title>
+                            
+                            <!-- RR -->
+                            <circle cx="550" cy="180" r="20" fill="url(#maintenance-pattern)" stroke="rgba(251, 191, 36, 0.6)" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="550" y="187" text-anchor="middle" font-size="10" fill="#fbbf24" font-weight="bold">RR</text>
+                            <title>Roraima - EM MANUTENÇÃO</title>
+                            
+                            <!-- PA -->
+                            <path d="M 550 240 L 600 230 L 610 280 L 560 290 Z" fill="url(#maintenance-pattern)" stroke="rgba(251, 191, 36, 0.6)" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="580" y="265" text-anchor="middle" font-size="10" fill="#fbbf24" font-weight="bold">PA</text>
+                            <title>Pará - EM MANUTENÇÃO</title>
+                            
+                            <!-- TO -->
+                            <path d="M 750 360 L 790 358 L 795 400 L 755 402 Z" fill="url(#maintenance-pattern)" stroke="rgba(251, 191, 36, 0.6)" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="772" y="382" text-anchor="middle" font-size="10" fill="#fbbf24" font-weight="bold">TO</text>
+                            <title>Tocantins - EM MANUTENÇÃO</title>
+                        </g>
+
+                        <!-- Northeast Region (Neutral - Not Active) -->
+                        <g id="other-states" opacity="0.5">
+                            <!-- MA -->
+                            <path d="M 620 220 L 660 210 L 670 260 L 630 270 Z" fill="rgba(107, 114, 128, 0.15)" stroke="rgba(107, 114, 128, 0.5)" stroke-width="1"/>
+                            <text x="648" y="245" text-anchor="middle" font-size="10" fill="#9ca3af">MA</text>
+
+                        <!-- North Region - Under Maintenance (Striped Pattern) -->
+                        <defs>
+                            <pattern id="maintenance-pattern" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+                                <rect width="8" height="8" fill="rgba(156, 163, 175, 0.1)"/>
+                                <line x1="0" y1="0" x2="8" y2="8" stroke="rgba(251, 191, 36, 0.4)" stroke-width="1"/>
+                                <line x1="8" y1="0" x2="0" y2="8" stroke="rgba(251, 191, 36, 0.4)" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- NORTH REGION - Under Maintenance -->
+                        <g id="north-maintenance" class="region-maintenance" onmouseover="showMaintenanceTooltip(event, 'North')" onmouseout="hideTooltip()">
+                            <!-- RO -->
+                            <circle cx="380" cy="200" r="25" fill="url(#maintenance-pattern)" stroke="rgba(251, 191, 36, 0.6)" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="380" y="207" text-anchor="middle" font-size="10" fill="#fbbf24" font-weight="bold">RO</text>
+                            <title>Rondônia - EM MANUTENÇÃO</title>
+                            
+                            <!-- AC -->
+                            <circle cx="420" cy="250" r="28" fill="url(#maintenance-pattern)" stroke="rgba(251, 191, 36, 0.6)" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="420" y="260" text-anchor="middle" font-size="10" fill="#fbbf24" font-weight="bold">AC</text>
+                            <title>Acre - EM MANUTENÇÃO</title>
+                            
+                            <!-- AP -->
+                            <circle cx="500" cy="200" r="22" fill="url(#maintenance-pattern)" stroke="rgba(251, 191, 36, 0.6)" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="500" y="207" text-anchor="middle" font-size="10" fill="#fbbf24" font-weight="bold">AP</text>
+                            <title>Amapá - EM MANUTENÇÃO</title>
+                            
+                            <!-- RR -->
+                            <circle cx="550" cy="180" r="20" fill="url(#maintenance-pattern)" stroke="rgba(251, 191, 36, 0.6)" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="550" y="187" text-anchor="middle" font-size="10" fill="#fbbf24" font-weight="bold">RR</text>
+                            <title>Roraima - EM MANUTENÇÃO</title>
+                            
+                            <!-- PA -->
+                            <path d="M 550 240 L 600 230 L 610 280 L 560 290 Z" fill="url(#maintenance-pattern)" stroke="rgba(251, 191, 36, 0.6)" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="580" y="265" text-anchor="middle" font-size="10" fill="#fbbf24" font-weight="bold">PA</text>
+                            <title>Pará - EM MANUTENÇÃO</title>
+                            
+                            <!-- TO -->
+                            <path d="M 750 360 L 790 358 L 795 400 L 755 402 Z" fill="url(#maintenance-pattern)" stroke="rgba(251, 191, 36, 0.6)" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" filter="url(#shadow)"/>
+                            <text x="772" y="382" text-anchor="middle" font-size="10" fill="#fbbf24" font-weight="bold">TO</text>
+                            <title>Tocantins - EM MANUTENÇÃO</title>
+                        </g>
+
+                        <!-- Other States - Neutral -->
+                        <g id="other-states" opacity="0.5">
+                            <!-- MA -->
+                            <path d="M 620 220 L 660 210 L 670 260 L 630 270 Z" fill="rgba(107, 114, 128, 0.15)" stroke="rgba(107, 114, 128, 0.5)" stroke-width="1"/>
+                            <text x="648" y="245" text-anchor="middle" font-size="10" fill="#9ca3af">MA</text>
+                            
+                            <path d="M 680 240 L 720 235 L 725 280 L 690 285 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="705" y="265" text-anchor="middle" font-size="10" fill="#9ca3af">PI</text>
+                            
+                            <path d="M 740 280 L 780 275 L 785 320 L 745 325 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="763" y="305" text-anchor="middle" font-size="10" fill="#9ca3af">CE</text>
+                            
+                            <path d="M 770 330 L 810 328 L 815 370 L 775 372 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="792" y="352" text-anchor="middle" font-size="10" fill="#9ca3af">RN</text>
+                            
+                            <path d="M 800 360 L 835 360 L 840 395 L 805 395 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="820" y="380" text-anchor="middle" font-size="10" fill="#9ca3af">PB</text>
+                            
+                            <path d="M 790 400 L 830 398 L 835 440 L 795 442 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="812" y="422" text-anchor="middle" font-size="10" fill="#9ca3af">AL</text>
+                            
+                            <path d="M 800 450 L 840 448 L 845 485 L 805 487 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="822" y="470" text-anchor="middle" font-size="10" fill="#9ca3af">SE</text>
+                            
+                            <path d="M 750 360 L 790 358 L 795 400 L 755 402 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="772" y="382" text-anchor="middle" font-size="10" fill="#9ca3af">TO</text>
+                            
+                            <path d="M 620 350 L 680 348 L 685 395 L 625 397 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="655" y="375" text-anchor="middle" font-size="10" fill="#9ca3af">MT</text>
+                            
+                            <path d="M 560 380 L 610 378 L 615 425 L 565 427 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="590" y="405" text-anchor="middle" font-size="10" fill="#9ca3af">MS</text>
+                            
+                            <path d="M 480 390 L 540 388 L 545 440 L 485 442 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="512" y="415" text-anchor="middle" font-size="10" fill="#9ca3af">GO</text>
+                            
+                            <path d="M 730 440 L 790 438 L 795 490 L 735 492 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="762" y="467" text-anchor="middle" font-size="10" fill="#9ca3af">MG</text>
+                            
+                            <path d="M 640 450 L 700 448 L 705 500 L 645 502 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="672" y="477" text-anchor="middle" font-size="10" fill="#9ca3af">RJ</text>
+                            
+                            <path d="M 600 490 L 660 488 L 665 540 L 605 542 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="632" y="517" text-anchor="middle" font-size="10" fill="#9ca3af">SP</text>
+                            
+                            <path d="M 700 500 L 760 498 L 765 550 L 705 552 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="732" y="527" text-anchor="middle" font-size="10" fill="#9ca3af">PR</text>
+                            
+                            <path d="M 640 540 L 700 538 L 705 570 L 645 572 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="672" y="557" text-anchor="middle" font-size="10" fill="#9ca3af">SC</text>
+                            
+                            <path d="M 700 550 L 760 548 L 765 575 L 705 577 Z" fill="rgba(107, 114, 128, 0.2)" stroke="rgba(107, 114, 128, 0.4)" stroke-width="1"/>
+                            <text x="732" y="565" text-anchor="middle" font-size="10" fill="#9ca3af">RS</text>
+                        </g>
+                        
+                        <!-- Legend -->
+                        <g id="legend" transform="translate(20, 20)">
+                            <rect x="0" y="0" width="240" height="130" fill="rgba(19, 40, 56, 0.9)" stroke="rgba(32, 128, 144, 0.3)" stroke-width="1" rx="6"/>
+                            
+                            <text x="10" y="25" font-size="14" font-weight="bold" fill="#ffffff">Impacto de Demanda</text>
+                            
+                            <circle cx="20" cy="50" r="6" fill="#ef4444"/>
+                            <text x="35" y="55" font-size="12" fill="#ef4444" font-weight="bold">Alto (+100%)</text>
+                            
+                            <circle cx="20" cy="75" r="6" fill="#fbbf24"/>
+                            <text x="35" y="80" font-size="12" fill="#fbbf24" font-weight="bold">Médio (+50%)</text>
+                            
+                            <circle cx="20" cy="100" r="6" fill="#22c55e"/>
+                            <text x="35" y="105" font-size="12" fill="#22c55e" font-weight="bold">Baixo (-50%)</text>
+                        </g>
+                        
+                        <!-- Title -->
+                        <text x="480" y="560" text-anchor="middle" font-size="14" fill="#d1d5db" font-weight="500">
+                            Passe o mouse para ver detalhes | Clique para mais informações
+                        </text>
+                    </svg>
+                </div>
+                <div class="region-list">
+                    <div class="region-item">
+                        <div class="region-info">
+                            <h4>Salvador (BA)</h4>
+                            <p>Nordeste</p>
+                        </div>
+                        <div class="region-stats">
+                            <div class="region-impact">+150%</div>
+                            <div class="region-severity high">🔴 ALTO</div>
+                        </div>
+                    </div>
+                    <div class="region-item">
+                        <div class="region-info">
+                            <h4>Manaus (AM)</h4>
+                            <p>Norte</p>
+                        </div>
+                        <div class="region-stats">
+                            <div class="region-impact">+120%</div>
+                            <div class="region-severity high">🔴 ALTO</div>
+                        </div>
+                    </div>
+                    <div class="region-item">
+                        <div class="region-info">
+                            <h4>Recife (PE)</h4>
+                            <p>Nordeste</p>
+                        </div>
+                        <div class="region-stats">
+                            <div class="region-impact">+90%</div>
+                            <div class="region-severity medium">🟡 MÉDIO</div>
+                        </div>
+                    </div>
+                    <div class="region-item">
+                        <div class="region-info">
+                            <h4>São Paulo (SP)</h4>
+                            <p>Sudeste</p>
+                        </div>
+                        <div class="region-stats">
+                            <div class="region-impact">+45%</div>
+                            <div class="region-severity low">🟢 BAIXO</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EVENTS TIMELINE -->
+        <div class="section">
+            <h2 class="section-title">📌 Timeline de Eventos</h2>
+            <p class="section-description">Eventos principais que impactam a demanda de materiais</p>
+            <div class="timeline-container">
+                <div class="event-card severity-high">
+                    <div class="event-date">20/10/2024</div>
+                    <div class="event-title">Salvador Phase 2</div>
+                    <div class="event-region">Nordeste (Salvador, BA)</div>
+                    <div class="event-impact high">Demanda: +150%</div>
+                    <div class="event-region" style="color: var(--text-secondary); font-size: var(--font-size-xs);">
+                        Materiais: RF Connectors (500), Fibra óptica (2 km), Fontes (120)
+                    </div>
+                </div>
+                <div class="event-card severity-high">
+                    <div class="event-date">05/11/2024</div>
+                    <div class="event-title">License Auction</div>
+                    <div class="event-region">Região NE</div>
+                    <div class="event-impact high">Demanda: +80%</div>
+                    <div class="event-region" style="color: var(--text-secondary); font-size: var(--font-size-xs);">
+                        Novas licenças leiloadas
+                    </div>
+                </div>
+                <div class="event-card severity-high">
+                    <div class="event-date">15/10/2024</div>
+                    <div class="event-title">Manaus Phase 1</div>
+                    <div class="event-region">Norte (Manaus, AM)</div>
+                    <div class="event-impact high">Demanda: +120%</div>
+                    <div class="event-region" style="color: var(--text-secondary); font-size: var(--font-size-xs);">
+                        Primeira fase de expansão
+                    </div>
+                </div>
+                <div class="event-card severity-medium">
+                    <div class="event-date">31/10/2024</div>
+                    <div class="event-title">Recife Upgrade</div>
+                    <div class="event-region">Nordeste (Recife, PE)</div>
+                    <div class="event-impact medium">Demanda: +90%</div>
+                    <div class="event-region" style="color: var(--text-secondary); font-size: var(--font-size-xs);">
+                        Upgrade de infraestrutura
+                    </div>
+                </div>
+                <div class="event-card severity-medium">
+                    <div class="event-date">15/11/2024</div>
+                    <div class="event-title">Brasília Expansion</div>
+                    <div class="event-region">Centro-Oeste (Brasília, DF)</div>
+                    <div class="event-impact medium">Demanda: +110%</div>
+                    <div class="event-region" style="color: var(--text-secondary); font-size: var(--font-size-xs);">
+                        Expansão planejada
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECTIONS -->
+        <div class="section">
+            <h2 class="section-title">🔮 Projeções Futuras</h2>
+            <p class="section-description">Outlook para os próximos 30, 60 e 90 dias</p>
+            <div class="projection-grid">
+                <div class="projection-card">
+                    <div class="projection-period">30 DIAS</div>
+                    <div class="projection-metric">+45</div>
+                    <div class="projection-label">Municípios adicionados</div>
+                    <div class="projection-metric" style="font-size: var(--font-size-lg); color: var(--status-success); margin-top: var(--space-lg);">+75%</div>
+                    <div class="projection-label">Demanda esperada</div>
+                    <div style="font-size: var(--font-size-sm); color: var(--accent-orange); font-weight: 700; margin-top: var(--space-lg);">~R$ 320K</div>
+                    <div class="projection-label">Receita potencial</div>
+                    <div class="confidence-bar" style="margin-top: var(--space-lg);">
+                        <div class="confidence-fill" style="width: 95%;"></div>
+                    </div>
+                    <div style="font-size: var(--font-size-xs); color: var(--text-secondary);">Confiança: 95%</div>
+                </div>
+                <div class="projection-card">
+                    <div class="projection-period">60 DIAS</div>
+                    <div class="projection-metric">+95</div>
+                    <div class="projection-label">Municípios adicionados</div>
+                    <div class="projection-metric" style="font-size: var(--font-size-lg); color: var(--status-success); margin-top: var(--space-lg);">+125%</div>
+                    <div class="projection-label">Demanda esperada</div>
+                    <div style="font-size: var(--font-size-sm); color: var(--accent-orange); font-weight: 700; margin-top: var(--space-lg);">~R$ 680K</div>
+                    <div class="projection-label">Receita potencial</div>
+                    <div class="confidence-bar" style="margin-top: var(--space-lg);">
+                        <div class="confidence-fill" style="width: 87%;"></div>
+                    </div>
+                    <div style="font-size: var(--font-size-xs); color: var(--text-secondary);">Confiança: 87%</div>
+                </div>
+                <div class="projection-card">
+                    <div class="projection-period">90 DIAS</div>
+                    <div class="projection-metric">+180</div>
+                    <div class="projection-label">Municípios adicionados</div>
+                    <div class="projection-metric" style="font-size: var(--font-size-lg); color: var(--status-success); margin-top: var(--space-lg);">+200%</div>
+                    <div class="projection-label">Demanda esperada</div>
+                    <div style="font-size: var(--font-size-sm); color: var(--accent-orange); font-weight: 700; margin-top: var(--space-lg);">~R$ 1.2M</div>
+                    <div class="projection-label">Receita potencial</div>
+                    <div class="confidence-bar" style="margin-top: var(--space-lg);">
+                        <div class="confidence-fill" style="width: 72%;"></div>
+                    </div>
+                    <div style="font-size: var(--font-size-xs); color: var(--text-secondary);">Confiança: 72%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTION CHECKLIST -->
+        <div class="section">
+            <h2 class="section-title">✅ Checklist de Ações</h2>
+            <p class="section-description">Tarefas organizadas por departamento e urgência</p>
+
+            <!-- PROCUREMENT -->
+            <div class="checklist-group">
+                <div class="checklist-header" onclick="toggleChecklist(this)">
+                    <div class="checklist-header-title">
+                        <span>📦</span>
+                        <span>PROCUREMENT</span>
+                        <span class="checklist-count">3 ações, 1 urgente</span>
+                    </div>
+                    <span>▼</span>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox" onclick="toggleCheckbox(this)"></div>
+                        <div class="checklist-item-content">
+                            <h4>Secure 500 RF Connectors</h4>
+                            <p>Garantir fornecimento de conectores RF para Salvador Phase 2</p>
+                        </div>
+                        <div class="checklist-due">📅 15/11 (2 dias)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox" onclick="toggleCheckbox(this)"></div>
+                        <div class="checklist-item-content">
+                            <h4>Order Fiber Optic Cable (2 km)</h4>
+                            <p>Solicitar cabos de fibra óptica ao fornecedor</p>
+                        </div>
+                        <div class="checklist-due">📅 20/11 (7 dias)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox" onclick="toggleCheckbox(this)"></div>
+                        <div class="checklist-item-content">
+                            <h4>🔴 URGENT: Expedite Power Supplies (120 units)</h4>
+                            <p>Acelerar entrega de fontes de energia - VENCIMENTO HOJE</p>
+                        </div>
+                        <div class="checklist-due urgent">⏰ HOJE (VENCIDO)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OPERATIONS -->
+            <div class="checklist-group">
+                <div class="checklist-header" onclick="toggleChecklist(this)">
+                    <div class="checklist-header-title">
+                        <span>⚙️</span>
+                        <span>OPERATIONS</span>
+                        <span class="checklist-count">2 ações, em dia</span>
+                    </div>
+                    <span>▼</span>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox checked" onclick="toggleCheckbox(this)">✓</div>
+                        <div class="checklist-item-content">
+                            <h4>Schedule Site Surveys (Salvador)</h4>
+                            <p>Agendar levantamentos em campo para Salvador</p>
+                        </div>
+                        <div class="checklist-due">📅 18/11 (5 dias)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox" onclick="toggleCheckbox(this)"></div>
+                        <div class="checklist-item-content">
+                            <h4>Coordinate with Regional Teams</h4>
+                            <p>Coordenar com times regionais para execução</p>
+                        </div>
+                        <div class="checklist-due">📅 22/11 (9 dias)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SALES -->
+            <div class="checklist-group">
+                <div class="checklist-header" onclick="toggleChecklist(this)">
+                    <div class="checklist-header-title">
+                        <span>📢</span>
+                        <span>SALES</span>
+                        <span class="checklist-count">3 ações</span>
+                    </div>
+                    <span>▼</span>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox" onclick="toggleCheckbox(this)"></div>
+                        <div class="checklist-item-content">
+                            <h4>Identify Upsell Opportunities (Salvador)</h4>
+                            <p>Identificar oportunidades de venda cruzada em Salvador</p>
+                        </div>
+                        <div class="checklist-due">📅 15/11 (2 dias)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox" onclick="toggleCheckbox(this)"></div>
+                        <div class="checklist-item-content">
+                            <h4>Prepare Customer Presentation</h4>
+                            <p>Preparar apresentação executiva para cliente</p>
+                        </div>
+                        <div class="checklist-due">📅 18/11 (5 dias)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox" onclick="toggleCheckbox(this)"></div>
+                        <div class="checklist-item-content">
+                            <h4>Schedule Executive Calls</h4>
+                            <p>Agendar chamadas com executivos de clientes</p>
+                        </div>
+                        <div class="checklist-due">📅 20/11 (7 dias)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SALES OPPORTUNITY -->
+        <div class="section">
+            <h2 class="section-title">💡 Oportunidade de Venda: Salvador 5G</h2>
+            <div style="background: rgba(32, 128, 144, 0.1); border-left: 4px solid var(--accent-teal); border-radius: var(--radius-md); padding: var(--space-lg);">
+                <div style="margin-bottom: var(--space-lg);">
+                    <p style="font-size: var(--font-size-md); color: var(--text-primary); font-weight: 600; margin-bottom: var(--space-md);">
+                        📍 Salvador Phase 2 - Expansão 5G
+                    </p>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+                        A expansão da cobertura 5G em Salvador criou uma oportunidade imediata de demanda de materiais. 
+                        Cliente: TeleCom Brasil. Valor: R$ 450K (se fechado até 30/11).
+                    </p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-lg);">
+                    <div>
+                        <p style="color: var(--text-secondary); font-size: var(--font-size-sm); margin-bottom: var(--space-sm);">REGIÃO</p>
+                        <p style="font-size: var(--font-size-md); color: var(--text-primary); font-weight: 600;">Nordeste (Salvador, BA)</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-secondary); font-size: var(--font-size-sm); margin-bottom: var(--space-sm);">EVENTO</p>
+                        <p style="font-size: var(--font-size-md); color: var(--text-primary); font-weight: 600;">Phase 2 Upgrade</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-secondary); font-size: var(--font-size-sm); margin-bottom: var(--space-sm);">DATA</p>
+                        <p style="font-size: var(--font-size-md); color: var(--text-primary); font-weight: 600;">20/10/2024</p>
+                    </div>
+                </div>
+
+                <div style="background: rgba(0,0,0,0.2); border-radius: var(--radius-md); padding: var(--space-lg); margin-bottom: var(--space-lg);">
+                    <p style="color: var(--text-secondary); font-size: var(--font-size-sm); margin-bottom: var(--space-md); text-transform: uppercase; font-weight: 600;">MATERIAIS NECESSÁRIOS</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-md);">
+                        <div>
+                            <p style="font-size: var(--font-size-md); color: var(--accent-orange); font-weight: 700;">500 un.</p>
+                            <p style="color: var(--text-secondary); font-size: var(--font-size-sm);">Conectores RF</p>
+                        </div>
+                        <div>
+                            <p style="font-size: var(--font-size-md); color: var(--accent-orange); font-weight: 700;">2 km</p>
+                            <p style="color: var(--text-secondary); font-size: var(--font-size-sm);">Cabos Fibra Óptica</p>
+                        </div>
+                        <div>
+                            <p style="font-size: var(--font-size-md); color: var(--accent-orange); font-weight: 700;">120 un.</p>
+                            <p style="color: var(--text-secondary); font-size: var(--font-size-sm);">Fontes de Energia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-lg);">
+                    <div>
+                        <p style="color: var(--text-secondary); font-size: var(--font-size-sm); margin-bottom: var(--space-sm);">VALOR POTENCIAL</p>
+                        <p style="font-size: var(--font-size-2xl); color: var(--accent-orange); font-weight: 700; font-family: var(--font-mono);">R$ 450K</p>
+                        <p style="color: var(--text-secondary); font-size: var(--font-size-xs); margin-top: var(--space-sm);">Se fechado até 30/11</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-secondary); font-size: var(--font-size-sm); margin-bottom: var(--space-sm);">DEMANDA ESPERADA</p>
+                        <p style="font-size: var(--font-size-2xl); color: var(--status-critical); font-weight: 700; font-family: var(--font-mono);">+150%</p>
+                        <p style="color: var(--text-secondary); font-size: var(--font-size-xs); margin-top: var(--space-sm);">Urgência ALTA</p>
+                    </div>
+                </div>
+
+                <div style="background: rgba(0,0,0,0.2); border-radius: var(--radius-md); padding: var(--space-lg); margin-bottom: var(--space-lg);">
+                    <p style="color: var(--text-secondary); font-size: var(--font-size-sm); margin-bottom: var(--space-md); text-transform: uppercase; font-weight: 600;">PRÓXIMOS PASSOS</p>
+                    <ol style="margin-left: var(--space-lg); color: var(--text-secondary);">
+                        <li style="margin-bottom: var(--space-md);">
+                            <strong>Contato com cliente por 17/11</strong> (apresentação executiva)
+                        </li>
+                        <li style="margin-bottom: var(--space-md);">
+                            <strong>Enviar proposta por 20/11</strong> (com desconto de volume)
+                        </li>
+                        <li>
+                            <strong>Fechar deal por 30/11</strong> (antes do lançamento da phase)
+                        </li>
+                    </ol>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-md);">
+                    <button onclick="scheduleCall()" style="background: var(--accent-teal); color: white; border: none; padding: var(--space-md); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 200ms ease;">
+                        📞 Agendar Chamada
+                    </button>
+                    <button onclick="sendProposal()" style="background: transparent; border: 1px solid var(--accent-teal); color: var(--accent-teal); padding: var(--space-md); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 200ms ease;">
+                        📧 Enviar Proposta
+                    </button>
+                    <button onclick="viewCustomer()" style="background: transparent; border: 1px solid var(--text-secondary); color: var(--text-secondary); padding: var(--space-md); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 200ms ease;">
+                        👤 Perfil Cliente
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="text-align: center; padding: var(--space-xl) 0; border-top: 1px solid var(--border-color); margin-top: var(--space-xl); color: var(--text-secondary); font-size: var(--font-size-sm);">
+            <p>Dados carregados de 5G... | Última atualização: 19 de Novembro de 2025</p>
+            <p style="margin-top: var(--space-md);">
+                <a href="#" style="color: var(--accent-teal); text-decoration: none;">📥 Exportar PDF</a> | 
+                <a href="#" style="color: var(--accent-teal); text-decoration: none;">🔄 Atualizar Dados</a> |
+                <a href="#" style="color: var(--accent-teal); text-decoration: none;">❓ Ajuda</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Chart.js - Coverage Trend Chart
+        const ctx = document.getElementById('coverageChart').getContext('2d');
+        
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const municipalities = [600, 620, 645, 670, 695, 720, 750, 780, 810, 850, 880, 900];
+        const investment = [150, 165, 180, 195, 210, 230, 260, 290, 320, 350, 380, 420];
+
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: months,
+                datasets: [
+                    {
+                        label: 'Municípios',
+                        data: municipalities,
+                        borderColor: '#208090',
+                        backgroundColor: 'rgba(32, 128, 144, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        yAxisID: 'y',
+                        pointBackgroundColor: '#208090',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                    },
+                    {
+                        label: 'Investimento (R$ Milhões)',
+                        data: investment,
+                        borderColor: '#e6814d',
+                        backgroundColor: 'transparent',
+                        fill: false,
+                        tension: 0.4,
+                        yAxisID: 'y1',
+                        pointBackgroundColor: '#e6814d',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        borderWidth: 3,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            color: '#d1d5db',
+                            font: { size: 12, weight: '500' },
+                            padding: 20,
+                            usePointStyle: true,
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(19, 40, 56, 0.95)',
+                        titleColor: '#fff',
+                        bodyColor: '#d1d5db',
+                        borderColor: '#208090',
+                        borderWidth: 1,
+                        padding: 12,
+                        displayColors: true,
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) label += ': ';
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y.toLocaleString();
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        grid: {
+                            color: 'rgba(32, 128, 144, 0.1)',
+                            drawBorder: false,
+                        },
+                        ticks: {
+                            color: '#9ca3af',
+                            font: { size: 11 }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Municípios',
+                            color: '#d1d5db',
+                            font: { size: 12, weight: '600' }
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: {
+                            drawOnChartArea: false,
+                        },
+                        ticks: {
+                            color: '#9ca3af',
+                            font: { size: 11 }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Investimento (R$ Milhões)',
+                            color: '#d1d5db',
+                            font: { size: 12, weight: '600' }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(32, 128, 144, 0.1)',
+                            drawBorder: false,
+                        },
+                        ticks: {
+                            color: '#9ca3af',
+                            font: { size: 11 }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Interactivity Functions
+        function toggleChecklist(header) {
+            const items = header.nextElementSibling;
+            items.classList.toggle('hidden');
+        }
+
+        function toggleCheckbox(checkbox) {
+            checkbox.classList.toggle('checked');
+            checkbox.textContent = checkbox.classList.contains('checked') ? '✓' : '';
+        }
+
+        function applyFilters() {
+            const start = document.getElementById('dateStart').value;
+            const end = document.getElementById('dateEnd').value;
+            const material = document.getElementById('materialFilter').value;
+            console.log('Filtros aplicados:', { start, end, material });
+            alert(`Filtros aplicados!\nData: ${start} até ${end}\nMaterial: ${material || 'Todos'}`);
+        }
+
+        function scheduleCall() {
+            alert('Redirecionando para agendamento de chamada...');
+        }
+
+        function sendProposal() {
+            alert('Abrindo template de proposta...');
+        }
+
+        function viewCustomer() {
+            alert('Abrindo perfil do cliente...');
+        }
+
+        // Initialize with chart height
+        document.getElementById('coverageChart').parentElement.style.height = '350px';
+    </script>
+</body>
+</html>

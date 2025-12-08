@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import NotificationBell from './NotificationBell';
 import { NotificationItem } from '../types';
 
@@ -10,16 +10,41 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({ title, subtitle, searchTerm, setSearchTerm }) => {
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      if (currentScrollY < 10) {
+        // At top, always show
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // Scrolling down, hide header
+        setIsVisible(false);
+      } else if (currentScrollY < lastScrollY) {
+        // Scrolling up, show header
+        setIsVisible(true);
+      }
+      
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
+
   const handleViewDetails = React.useCallback((notification: NotificationItem) => {
     // Placeholder: integrate with routing or modal when available
     console.info('Abrir detalhes da notificação', notification);
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 flex items-center justify-between py-4 bg-brand-blue/85 backdrop-blur-xl -mx-8 px-8 border-b border-brand-cyan/40 animate-subtle-glow">
+    <header className={`sticky top-0 z-30 flex items-center justify-between py-4 bg-brand-blue/85 backdrop-blur-xl px-4 sm:px-6 lg:px-8 border-b border-brand-cyan/40 animate-subtle-glow transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
       <div>
-        <h1 className="text-2xl font-bold text-brand-lightest-slate">{title}</h1>
-        <p className="text-brand-slate">{subtitle}</p>
+        <h1 className="text-xl font-bold text-brand-lightest-slate">{title}</h1>
+        <p className="text-sm text-brand-slate">{subtitle}</p>
       </div>
       <div className="flex items-center space-x-4">
         <div className="relative hidden md:block">
