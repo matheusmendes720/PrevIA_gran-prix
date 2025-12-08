@@ -1,0 +1,97 @@
+{
+  "enhanced_reports": {
+    "found": 20,
+    "valid": 18,
+    "errors": [
+      {
+        "file": "data\\ml_market_intelligence\\custom_reports\\enhanced\\deep_analysis\\cross-phase_comprehensive_analysis_20251125_enhanced.md",
+        "errors": [
+          "Business metrics section incomplete"
+        ]
+      },
+      {
+        "file": "data\\ml_market_intelligence\\custom_reports\\enhanced\\deep_analysis\\phase_1__mvp_-_deep_statistical_analysis_20251125_enhanced.md",
+        "errors": [
+          "Business metrics section incomplete"
+        ]
+      }
+    ]
+  },
+  "storytelling_reports": {
+    "found": 20,
+    "valid": 11,
+    "errors": [
+      {
+        "file": "data\\ml_market_intelligence\\custom_reports\\storytelling\\advanced_analysis\\predictive_analysis_-_future_performance_20251125_storytelling.md",
+        "errors": [
+          "Report seems too technical, missing narrative style"
+        ]
+      },
+      {
+        "file": "data\\ml_market_intelligence\\custom_reports\\storytelling\\advanced_analysis\\temporal_trends_analysis_20251125_storytelling.md",
+        "errors": [
+          "Report seems too technical, missing narrative style"
+        ]
+      },
+      {
+        "file": "data\\ml_market_intelligence\\custom_reports\\storytelling\\custom\\technical_deep-dive_report_20251125_storytelling.md",
+        "errors": [
+          "Report seems too technical, missing narrative style"
+        ]
+      },
+      {
+        "file": "data\\ml_market_intelligence\\custom_reports\\storytelling\\deep_analysis\\phase_0__setup_and_validation_-_deep_analysis_20251125_storytelling.md",
+        "errors": [
+          "Report seems too technical, missing narrative style"
+        ]
+      },
+      {
+        "file": "data\\ml_market_intelligence\\custom_reports\\storytelling\\phase_specific\\phase_0__setup_and_validation_report_20251125_storytelling.md",
+        "errors": [
+          "Report seems too technical, missing narrative style"
+        ]
+      },
+      {
+        "file": "data\\ml_market_intelligence\\custom_reports\\storytelling\\phase_specific\\phase_2__expansion_report_20251125_storytelling.md",
+        "errors": [
+          "Report seems too technical, missing narrative style"
+        ]
+      },
+      {
+        "file": "data\\ml_market_intelligence\\custom_reports\\storytelling\\phase_specific\\phase_3__complete_processing_report_20251125_storytelling.md",
+        "errors": [
+          "Report seems too technical, missing narrative style"
+        ]
+      },
+      {
+        "file": "data\\ml_market_intelligence\\custom_reports\\storytelling\\phase_specific\\phase_5__optimization_and_deployment_report_20251125_storytelling.md",
+        "errors": [
+          "Report seems too technical, missing narrative style"
+        ]
+      },
+      {
+        "file": "data\\ml_market_intelligence\\custom_reports\\storytelling\\thematic\\dataset_quality_assessment_report_20251125_storytelling.md",
+        "errors": [
+          "Report seems too technical, missing narrative style"
+        ]
+      }
+    ]
+  },
+  "diagrams": {
+    "data_flow": 20,
+    "process_flow": 20,
+    "clusters": 20,
+    "timeline": 11,
+    "architecture": 20
+  },
+  "business_metrics": {
+    "found": 7,
+    "valid": 5,
+    "errors": []
+  },
+  "embedded_plots": {
+    "found": 70,
+    "valid": 70,
+    "errors": []
+  }
+}

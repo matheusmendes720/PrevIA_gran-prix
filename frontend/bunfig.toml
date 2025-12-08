@@ -1,0 +1,14 @@
+# Bun configuration for faster development
+[install]
+# Use faster install strategy
+auto = true
+# Cache dependencies for faster installs
+cache = true
+
+[run]
+# Use Bun's native bundler for faster builds
+bun = true
+
+
+
+

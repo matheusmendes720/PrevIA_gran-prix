@@ -1,0 +1,67 @@
+{
+  "lead_time_statistics": {
+    "mean": 13.136470588235294,
+    "median": 14.0,
+    "std": 2.4647579779170776,
+    "min": 5.629,
+    "max": 14.0,
+    "p25": 14.0,
+    "p75": 14.0,
+    "p95": 14.0
+  },
+  "service_level_statistics": {
+    "mean": 0.95,
+    "median": 0.95,
+    "std": 0.0,
+    "min": 0.95,
+    "max": 0.95
+  },
+  "sla_compliance": {
+    "target_sla": 0.95,
+    "datasets_meeting_sla": 35,
+    "total_datasets": 35,
+    "compliance_rate": 100.0,
+    "average_sla": 95.0
+  },
+  "lead_time_variability": {
+    "coefficient_of_variation": 0.18762710740009994,
+    "variability_category": "Medium",
+    "range_days": 8.371,
+    "iqr_days": 0.0
+  },
+  "correlations": {
+    "lead_time_vs_mape": 0,
+    "lead_time_vs_safety_stock": 0,
+    "service_level_vs_safety_stock": 0
+  },
+  "impact_metrics": {
+    "avg_safety_stock_by_lead_time": {
+      "0-7 days": {
+        "mean": NaN,
+        "count": 1
+      },
+      "8-14 days": {
+        "mean": 239.06109332909313,
+        "count": 34
+      }
+    },
+    "avg_reorder_point_by_lead_time": {
+      "0-7 days": {
+        "mean": NaN,
+        "count": 1
+      },
+      "8-14 days": {
+        "mean": 1494.0136940288344,
+        "count": 34
+      }
+    }
+  },
+  "performance_by_sla": {
+    "90-95%": {
+      "avg_mape": 12.789205545011605,
+      "count": 35
+    }
+  },
+  "total_datasets": 35,
+  "extraction_timestamp": "2025-11-25T14:08:22.994936"
+}

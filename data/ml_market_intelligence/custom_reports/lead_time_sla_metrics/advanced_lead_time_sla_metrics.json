@@ -1,0 +1,176 @@
+{
+  "basic_metrics": {
+    "lead_time_statistics": {
+      "mean": 13.136470588235294,
+      "median": 14.0,
+      "std": 2.4647579779170776,
+      "min": 5.629,
+      "max": 14.0,
+      "p25": 14.0,
+      "p75": 14.0,
+      "p95": 14.0
+    },
+    "service_level_statistics": {
+      "mean": 0.95,
+      "median": 0.95,
+      "std": 0.0,
+      "min": 0.95,
+      "max": 0.95
+    },
+    "sla_compliance": {
+      "target_sla": 0.95,
+      "datasets_meeting_sla": 35,
+      "total_datasets": 35,
+      "compliance_rate": 100.0,
+      "average_sla": 95.0
+    },
+    "lead_time_variability": {
+      "coefficient_of_variation": 0.18762710740009994,
+      "variability_category": "Medium",
+      "range_days": 8.371,
+      "iqr_days": 0.0
+    },
+    "correlations": {
+      "lead_time_vs_mape": 0,
+      "lead_time_vs_safety_stock": 0,
+      "service_level_vs_safety_stock": 0
+    },
+    "impact_metrics": {
+      "avg_safety_stock_by_lead_time": {
+        "0-7 days": {
+          "mean": NaN,
+          "count": 1
+        },
+        "8-14 days": {
+          "mean": 239.06109332909313,
+          "count": 34
+        }
+      },
+      "avg_reorder_point_by_lead_time": {
+        "0-7 days": {
+          "mean": NaN,
+          "count": 1
+        },
+        "8-14 days": {
+          "mean": 1494.0136940288344,
+          "count": 34
+        }
+      }
+    },
+    "performance_by_sla": {
+      "90-95%": {
+        "avg_mape": 12.789205545011605,
+        "count": 35
+      }
+    },
+    "total_datasets": 35,
+    "extraction_timestamp": "2025-11-25T14:08:22.994936"
+  },
+  "advanced_metrics": {
+    "lead_time_optimization": {
+      "current_lead_time_days": 14.0,
+      "current_safety_stock": 239.06109332909313,
+      "optimization_scenarios": [
+        {
+          "reduction_percent": 10,
+          "new_lead_time_days": 12.6,
+          "estimated_safety_stock_reduction": 12.267826874087376,
+          "safety_stock_reduction_percent": 5.1316701949486205
+        },
+        {
+          "reduction_percent": 20,
+          "new_lead_time_days": 11.200000000000001,
+          "estimated_safety_stock_reduction": 25.238351145383632,
+          "safety_stock_reduction_percent": 10.557280900008411
+        },
+        {
+          "reduction_percent": 30,
+          "new_lead_time_days": 9.799999999999999,
+          "estimated_safety_stock_reduction": 39.04823264110897,
+          "safety_stock_reduction_percent": 16.33399734659245
+        }
+      ],
+      "recommended_reduction": 20
+    },
+    "sla_impact_analysis": {
+      "current_service_level": 0.9499999999999998,
+      "current_safety_stock": 239.06109332909313,
+      "sla_scenarios": [
+        {
+          "target_service_level": 0.9,
+          "target_z_score": 1.28,
+          "estimated_safety_stock": 186.0171425296287,
+          "safety_stock_change": -53.043950799464426,
+          "safety_stock_change_percent": -22.188449848024312
+        },
+        {
+          "target_service_level": 0.98,
+          "target_z_score": 2.05,
+          "estimated_safety_stock": 297.91807983260844,
+          "safety_stock_change": 58.856986503515316,
+          "safety_stock_change_percent": 24.620060790273552
+        },
+        {
+          "target_service_level": 0.99,
+          "target_z_score": 2.33,
+          "estimated_safety_stock": 338.6093297609647,
+          "safety_stock_change": 99.5482364318716,
+          "safety_stock_change_percent": 41.641337386018236
+        }
+      ]
+    },
+    "inventory_efficiency": {
+      "avg_safety_stock_pct_of_rp": 15.828076701869142,
+      "safety_stock_efficiency_score": 84.17192329813086,
+      "inventory_turnover_estimate": {
+        "estimated_turnover": 43.79934028776093,
+        "avg_inventory": 747.0068470144172,
+        "annual_demand_estimate": 32718.407089671826
+      }
+    },
+    "predictive_insights": {
+      "lead_time_forecast": {
+        "current_mean": 14.0,
+        "trend": "stable",
+        "forecast_next_period": 14.0
+      },
+      "sla_trend": {},
+      "risk_factors": [
+        {
+          "factor": "High forecast error (MAPE > 20%)",
+          "affected_datasets": 4,
+          "impact": "Increased inventory risk"
+        }
+      ]
+    },
+    "cost_impact": {
+      "current_annual_holding_cost_brl": 5976.527333227328,
+      "avg_safety_stock": 239.06109332909313,
+      "cost_savings_scenarios": {
+        "10%_reduction": {
+          "annual_cost_savings_brl": 306.69567185218443,
+          "safety_stock_reduction": 12.267826874087376
+        },
+        "20%_reduction": {
+          "annual_cost_savings_brl": 630.9587786345908,
+          "safety_stock_reduction": 25.238351145383632
+        },
+        "30%_reduction": {
+          "annual_cost_savings_brl": 976.2058160277242,
+          "safety_stock_reduction": 39.04823264110897
+        }
+      }
+    },
+    "ml_model_insights": {
+      "forecast_accuracy_by_lead_time": {
+        "avg_mape": 12.789205545011605,
+        "best_mape": 0.0,
+        "worst_mape": 35.66767977438116,
+        "mape_std": 12.73975554658763
+      },
+      "safety_stock_prediction_accuracy": {},
+      "model_recommendations": []
+    }
+  },
+  "generation_timestamp": "2025-11-25T15:02:18.840283"
+}

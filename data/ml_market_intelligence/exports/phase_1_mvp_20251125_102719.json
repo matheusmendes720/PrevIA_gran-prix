@@ -1,0 +1,201 @@
+{
+  "phase": "phase_1_mvp_enhanced",
+  "start_time": "2025-11-25T05:19:08.369788",
+  "datasets": {
+    "zenodo_broadband_brazil": {
+      "status": "SUCCESS",
+      "rows_total": 2042,
+      "rows_train": 1633,
+      "rows_test": 409,
+      "value_column": "item_id",
+      "value_mean": 1021.5,
+      "value_std": 589.6189447431282,
+      "arima_metrics": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "mape": 0.0,
+        "r2": 1.0
+      },
+      "arima_forecast_path": "data\\ml_market_intelligence\\phase_1_mvp\\forecasts\\zenodo_broadband_brazil_arima_forecast.csv",
+      "arima_status": "SUCCESS",
+      "arima_forecast_periods": 30,
+      "prophet_status": "FAILED",
+      "prophet_error": "Error during optimization! Command 'C:\\Users\\mathe\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\prophet\\stan_model\\prophet_model.bin random seed=34858 data file=C:\\WINDOWS\\TEMP\\tmpku9yinqq\\qcwkhml6.json init=C:\\WINDOWS\\TEMP\\tmpku9yinqq\\zan0saf6.json output file=C:\\WINDOWS\\TEMP\\tmpku9yinqq\\prophet_modelem1x1q2n\\prophet_model-20251125051909.csv method=optimize algorithm=newton iter=10000' failed: ",
+      "reorder_point": {
+        "reorder_point": 18625.058076760764,
+        "safety_stock": 4324.058076760764,
+        "method": "simple_fallback"
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_1_mvp\\processed_data\\zenodo_broadband_brazil_processed.csv"
+    },
+    "brazilian_operators_structured": {
+      "status": "SUCCESS",
+      "rows_total": 288,
+      "rows_train": 230,
+      "rows_test": 58,
+      "value_column": "quantity",
+      "value_mean": 74.146875,
+      "value_std": 13.210100294177558,
+      "arima_metrics": {
+        "mae": 13.798828176820374,
+        "rmse": 14.871128479393226,
+        "mape": 18.05044874291372,
+        "r2": -0.02634491730760513
+      },
+      "arima_forecast_path": "data\\ml_market_intelligence\\phase_1_mvp\\forecasts\\brazilian_operators_structured_arima_forecast.csv",
+      "arima_status": "SUCCESS",
+      "arima_forecast_periods": 30,
+      "prophet_status": "FAILED",
+      "prophet_error": "Error during optimization! Command 'C:\\Users\\mathe\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\prophet\\stan_model\\prophet_model.bin random seed=81418 data file=C:\\WINDOWS\\TEMP\\tmpku9yinqq\\viy9ank2.json init=C:\\WINDOWS\\TEMP\\tmpku9yinqq\\2hmrgjog.json output file=C:\\WINDOWS\\TEMP\\tmpku9yinqq\\prophet_modelcsi4basp\\prophet_model-20251125051909.csv method=optimize algorithm=newton iter=10000' failed: ",
+      "reorder_point": {
+        "reorder_point": 1134.9344819176385,
+        "safety_stock": 96.87823191763879,
+        "method": "simple_fallback"
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_1_mvp\\processed_data\\brazilian_operators_structured_processed.csv"
+    },
+    "kaggle_equipment_failure": {
+      "status": "SUCCESS",
+      "rows_total": 5000,
+      "rows_train": 4000,
+      "rows_test": 1000,
+      "value_column": "quantity",
+      "value_mean": 0.0,
+      "value_std": 0.0,
+      "prophet_metrics": {
+        "mae": 0.0,
+        "rmse": 0.0
+      },
+      "prophet_status": "FAILED",
+      "prophet_error": "Unknown format code 'f' for object of type 'str'",
+      "reorder_point": {
+        "reorder_point": 0.0,
+        "safety_stock": 0.0,
+        "method": "simple_fallback"
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_1_mvp\\processed_data\\kaggle_equipment_failure_processed.csv"
+    },
+    "unified_dataset_with_factors": {
+      "status": "SUCCESS",
+      "rows_total": 5000,
+      "rows_train": 4000,
+      "rows_test": 1000,
+      "value_column": "quantity",
+      "value_mean": 10.6968881728716,
+      "value_std": 4.842785340424206,
+      "arima_metrics": {
+        "mae": 2.1663268370430533,
+        "rmse": 2.3574093973437615,
+        "mape": 17.883618655371883,
+        "r2": -5.4306769304923534
+      },
+      "arima_forecast_path": "data\\ml_market_intelligence\\phase_1_mvp\\forecasts\\unified_dataset_with_factors_arima_forecast.csv",
+      "arima_status": "SUCCESS",
+      "arima_forecast_periods": 30,
+      "prophet_status": "FAILED",
+      "prophet_error": "Error during optimization! Command 'C:\\Users\\mathe\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\prophet\\stan_model\\prophet_model.bin random seed=81960 data file=C:\\WINDOWS\\TEMP\\tmpku9yinqq\\pv6_i8al.json init=C:\\WINDOWS\\TEMP\\tmpku9yinqq\\8grext9f.json output file=C:\\WINDOWS\\TEMP\\tmpku9yinqq\\prophet_models4giokyw\\prophet_model-20251125051910.csv method=optimize algorithm=newton iter=10000' failed: ",
+      "reorder_point": {
+        "reorder_point": 185.2717197616576,
+        "safety_stock": 35.515285341455225,
+        "method": "simple_fallback"
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_1_mvp\\processed_data\\unified_dataset_with_factors_processed.csv"
+    },
+    "kaggle_daily_demand": {
+      "status": "SUCCESS",
+      "rows_total": 56,
+      "rows_train": 44,
+      "rows_test": 12,
+      "value_column": "quantity",
+      "value_mean": 283.475625,
+      "value_std": 61.962173785320616,
+      "arima_metrics": {
+        "mae": 53.83764462998206,
+        "rmse": 63.810811620496985,
+        "mape": 18.307903430625146,
+        "r2": -0.013004852900794672
+      },
+      "arima_forecast_path": "data\\ml_market_intelligence\\phase_1_mvp\\forecasts\\kaggle_daily_demand_arima_forecast.csv",
+      "arima_status": "SUCCESS",
+      "arima_forecast_periods": 12,
+      "prophet_status": "SKIPPED",
+      "prophet_error": "Insufficient data: 1 rows",
+      "reorder_point": {
+        "reorder_point": 4423.067551479054,
+        "safety_stock": 454.40880147905443,
+        "method": "simple_fallback"
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_1_mvp\\processed_data\\kaggle_daily_demand_processed.csv"
+    },
+    "brazilian_demand_factors": {
+      "status": "SUCCESS",
+      "rows_total": 2192,
+      "rows_train": 1753,
+      "rows_test": 439,
+      "value_column": "quantity",
+      "value_mean": 1.1012317518248176,
+      "value_std": 0.15074994979093198,
+      "arima_metrics": {
+        "mae": 0.12999999998664796,
+        "rmse": 0.1774823934819547,
+        "mape": 10.549450548274638,
+        "r2": -1.1575342463070815
+      },
+      "arima_forecast_path": "data\\ml_market_intelligence\\phase_1_mvp\\forecasts\\brazilian_demand_factors_arima_forecast.csv",
+      "arima_status": "SUCCESS",
+      "arima_forecast_periods": 30,
+      "prophet_status": "FAILED",
+      "prophet_error": "Error during optimization! Command 'C:\\Users\\mathe\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\prophet\\stan_model\\prophet_model.bin random seed=30904 data file=C:\\WINDOWS\\TEMP\\tmpku9yinqq\\x3xo9g2w.json init=C:\\WINDOWS\\TEMP\\tmpku9yinqq\\zy03clat.json output file=C:\\WINDOWS\\TEMP\\tmpku9yinqq\\prophet_modelknavif2p\\prophet_model-20251125051910.csv method=optimize algorithm=newton iter=10000' failed: ",
+      "reorder_point": {
+        "reorder_point": 16.522791665401886,
+        "safety_stock": 1.1055471398544412,
+        "method": "simple_fallback"
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_1_mvp\\processed_data\\brazilian_demand_factors_processed.csv"
+    },
+    "github_network_fault": {
+      "status": "SUCCESS",
+      "rows_total": 5000,
+      "rows_train": 4000,
+      "rows_test": 1000,
+      "value_column": "quantity",
+      "value_mean": 0.0,
+      "value_std": 0.0,
+      "prophet_status": "SKIPPED",
+      "prophet_error": "Insufficient data: 1 rows",
+      "reorder_point": {
+        "reorder_point": 0.0,
+        "safety_stock": 0.0,
+        "method": "simple_fallback"
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_1_mvp\\processed_data\\github_network_fault_processed.csv"
+    },
+    "kaggle_smart_logistics": {
+      "status": "SUCCESS",
+      "rows_total": 1000,
+      "rows_train": 800,
+      "rows_test": 200,
+      "value_column": "quantity",
+      "value_mean": 0.0,
+      "value_std": 0.0,
+      "prophet_metrics": {
+        "mae": 0.0,
+        "rmse": 0.0
+      },
+      "prophet_status": "FAILED",
+      "prophet_error": "Unknown format code 'f' for object of type 'str'",
+      "reorder_point": {
+        "reorder_point": 0.0,
+        "safety_stock": 0.0,
+        "method": "simple_fallback"
+      },
+      "processed_data_path": "data\\ml_market_intelligence\\phase_1_mvp\\processed_data\\kaggle_smart_logistics_processed.csv"
+    }
+  },
+  "summary": {
+    "total_datasets": 8,
+    "successful": 8,
+    "success_rate": 1.0
+  },
+  "end_time": "2025-11-25T05:19:10.594192"
+}

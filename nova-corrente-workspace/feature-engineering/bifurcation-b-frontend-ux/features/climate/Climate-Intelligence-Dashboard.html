@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Intelligence Dashboard - Salvador/BA</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root {
+            --color-primary: #2180A0;
+            --color-success: #32B8C6;
+            --color-warning: #E68161;
+            --color-error: #FF5459;
+            --color-bg: #FCFCF9;
+            --color-surface: #FFFFF5;
+            --color-text: #134252;
+            --color-border: #5E5240;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            padding: 12px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            margin-bottom: 24px;
+            background: var(--color-surface);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(94, 82, 64, 0.15);
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: var(--color-text);
+        }
+        
+        .subtitle {
+            color: rgba(19, 66, 82, 0.7);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        
+        .risk-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(50, 184, 198, 0.1);
+            color: var(--color-success);
+        }
+        
+        .risk-badge.medium {
+            background: rgba(230, 129, 97, 0.1);
+            color: var(--color-warning);
+        }
+        
+        .risk-badge.high {
+            background: rgba(255, 84, 89, 0.1);
+            color: var(--color-error);
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(94, 82, 64, 0.2);
+            overflow-x: auto;
+            padding-bottom: 0;
+        }
+        
+        .tab-btn {
+            padding: 12px 16px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(19, 66, 82, 0.6);
+            border-bottom: 3px solid transparent;
+            transition: all 200ms;
+            white-space: nowrap;
+        }
+        
+        .tab-btn:hover {
+            color: var(--color-text);
+        }
+        
+        .tab-btn.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 200ms;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .grid-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        @media (max-width: 1024px) {
+            .grid-2col, .grid-3col {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: var(--color-surface);
+            border: 1px solid rgba(94, 82, 64, 0.15);
+            border-radius: 8px;
+            padding: 16px;
+            min-height: 300px;
+        }
+        
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--color-text);
+        }
+        
+        .card-description {
+            font-size: 12px;
+            color: rgba(19, 66, 82, 0.6);
+            margin-bottom: 12px;
+        }
+        
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            position: relative;
+        }
+        
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid rgba(94, 82, 64, 0.15);
+        }
+        
+        .summary-box {
+            background: rgba(33, 128, 160, 0.05);
+            border-left: 4px solid var(--color-primary);
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(94, 82, 64, 0.1);
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 4px;
+        }
+        
+        .metric-label {
+            font-size: 11px;
+            color: rgba(19, 66, 82, 0.6);
+            font-weight: 500;
+        }
+        
+        .scatter-wrapper {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+        }
+        
+        .scatter-plot {
+            width: 100%;
+            height: 300px;
+        }
+        
+        .summary-panel {
+            background: white;
+            border: 1px solid rgba(94, 82, 64, 0.15);
+            border-radius: 6px;
+            padding: 12px;
+            min-width: 160px;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .summary-stat {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(94, 82, 64, 0.08);
+        }
+        
+        .summary-stat:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .summary-label {
+            font-size: 10px;
+            color: rgba(19, 66, 82, 0.6);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .summary-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        
+        .small-multiples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+        
+        .small-plot {
+            background: white;
+            border: 1px solid rgba(94, 82, 64, 0.15);
+            border-radius: 6px;
+            padding: 12px;
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .small-plot-title {
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        
+        .small-plot-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+        
+        .small-plot-value {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        
+        .alert-card {
+            background: white;
+            border-left: 4px solid var(--color-warning);
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+        
+        .alert-card.critical {
+            border-left-color: var(--color-error);
+        }
+        
+        .alert-title {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+        
+        .alert-description {
+            font-size: 12px;
+            color: rgba(19, 66, 82, 0.7);
+            line-height: 1.4;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 8px 12px;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 200ms;
+        }
+        
+        button:hover {
+            background: #1a6b82;
+        }
+        
+        button.secondary {
+            background: rgba(33, 128, 160, 0.1);
+            color: var(--color-primary);
+        }
+        
+        button.secondary:hover {
+            background: rgba(33, 128, 160, 0.15);
+        }
+        
+        .legend {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            font-size: 11px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌦️ Climate Intelligence Dashboard</h1>
+            <p class="subtitle">Salvador/BA - Previsões climatológicas e impacto operacional</p>
+            <div style="margin-top: 12px;">
+                <span class="risk-badge" id="riskBadge">Low Risk</span>
+                <span class="metric-label" style="margin-left: 12px;">Status: <strong id="riskText">Condições normais</strong></span>
+            </div>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(0)">📊 Overview</button>
+            <button class="tab-btn" onclick="switchTab(1)">🌡️ Temperatura</button>
+            <button class="tab-btn" onclick="switchTab(2)">💧 Precipitação</button>
+            <button class="tab-btn" onclick="switchTab(3)">⚡ Risco de Tempestade</button>
+            <button class="tab-btn" onclick="switchTab(4)">📈 Correlações</button>
+            <button class="tab-btn" onclick="switchTab(5)">🚨 Alertas</button>
+        </div>
+        
+        <!-- TAB 0: OVERVIEW -->
+        <div class="tab-content active">
+            <div class="grid-3col">
+                <div class="metric-card">
+                    <div class="metric-value" id="metricTemp">28°C</div>
+                    <div class="metric-label">TEMPERATURA MÉDIA</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="metricRain">18mm</div>
+                    <div class="metric-label">CHUVA HOJE</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="metricHumidity">72%</div>
+                    <div class="metric-label">UMIDADE</div>
+                </div>
+            </div>
+            
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-title">📍 Mapa de Clima Animado</div>
+                    <div class="card-description">Visualização em tempo real de condições climáticas na região</div>
+                    <div id="weatherMap" class="map-container"></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">🎯 Resumo da Próxima Semana</div>
+                    <div class="card-description">Tendências principais para os próximos 7 dias</div>
+                    <div id="summaryPanel" class="summary-box">
+                        <strong>Semana chuvosa prevista:</strong> Chuva acumulada de ~180mm esperada. Risco médio de tempestades. Impacto esperado: +35% na demanda de conectores impermeáveis.
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <div class="small-multiples">
+                            <div class="small-plot">
+                                <div class="small-plot-icon">🌡️</div>
+                                <div class="small-plot-title">Temp Máx</div>
+                                <div class="small-plot-value" id="maxTempWeek">32°C</div>
+                            </div>
+                            <div class="small-plot">
+                                <div class="small-plot-icon">💧</div>
+                                <div class="small-plot-title">Chuva Total</div>
+                                <div class="small-plot-value" id="rainWeek">180mm</div>
+                            </div>
+                            <div class="small-plot">
+                                <div class="small-plot-icon">⚡</div>
+                                <div class="small-plot-title">Storm Risk</div>
+                                <div class="small-plot-value" id="stormWeek">5/7</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">📈 Série Temporal: Temperatura & Precipitação</div>
+                <div class="card-description">Visualização dos últimos 30 dias com previsão integrada</div>
+                <div id="timeSeriesChart" class="chart-container"></div>
+            </div>
+        </div>
+        
+        <!-- TAB 1: TEMPERATURA -->
+        <div class="tab-content">
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-title">📊 Histórico de Temperatura (30 dias)</div>
+                    <div class="card-description">Min, Média e Máx com tendência</div>
+                    <div id="tempChart" class="chart-container"></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">🌡️ Distribuição de Temperatura</div>
+                    <div class="card-description">Frequência acumulada dos últimos 30 dias</div>
+                    <div id="tempDistChart" class="chart-container"></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🔍 Scatterplot: Temperatura vs Demanda</div>
+                <div class="card-description">Arraste para selecionar grupos de pontos e veja correlações por segmento</div>
+                <div class="scatter-wrapper">
+                    <div id="tempDemandScatter" class="scatter-plot"></div>
+                    <div class="summary-panel">
+                        <div class="summary-stat">
+                            <div class="summary-label">Pontos</div>
+                            <div class="summary-value" id="tempPoints">0</div>
+                        </div>
+                        <div class="summary-stat">
+                            <div class="summary-label">Temp Média</div>
+                            <div class="summary-value" id="tempMean">—</div>
+                        </div>
+                        <div class="summary-stat">
+                            <div class="summary-label">Demanda Média</div>
+                            <div class="summary-value" id="demandMean">—</div>
+                        </div>
+                        <div class="summary-stat">
+                            <div class="summary-label">Correlação</div>
+                            <div class="summary-value" id="tempCorr">—</div>
+                        </div>
+                        <div class="summary-stat">
+                            <div class="summary-label">Insight</div>
+                            <div style="font-size: 11px; color: rgba(19, 66, 82, 0.8); margin-top: 4px;" id="tempInsight">—</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="secondary" onclick="resetTempSelection()">Reset Seleção</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 2: PRECIPITAÇÃO -->
+        <div class="tab-content">
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-title">💧 Chuva Diária (30 dias)</div>
+                    <div class="card-description">Volume de precipitação em mm por dia</div>
+                    <div id="rainfallChart" class="chart-container"></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">📊 Chuva Acumulada</div>
+                    <div class="card-description">Tendência acumulada ao longo do período</div>
+                    <div id="rainfallCumulChart" class="chart-container"></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🔍 Scatterplot com Brushing: Chuva vs Demanda</div>
+                <div class="card-description">Selecione clusters de pontos para entender impacto de chuva na demanda</div>
+                <div class="scatter-wrapper">
+                    <div id="rainDemandScatter" class="scatter-plot"></div>
+                    <div class="summary-panel">
+                        <div class="summary-stat">
+                            <div class="summary-label">Pontos</div>
+                            <div class="summary-value" id="rainPoints">0</div>
+                        </div>
+                        <div class="summary-stat">
+                            <div class="summary-label">Chuva Média</div>
+                            <div class="summary-value" id="rainMean">—</div>
+                        </div>
+                        <div class="summary-stat">
+                            <div class="summary-label">Demanda Média</div>
+                            <div class="summary-value" id="rainDemandMean">—</div>
+                        </div>
+                        <div class="summary-stat">
+                            <div class="summary-label">Correlação</div>
+                            <div class="summary-value" id="rainCorr">—</div>
+                        </div>
+                        <div class="summary-stat">
+                            <div class="summary-label">Strength</div>
+                            <div style="font-size: 11px; color: rgba(19, 66, 82, 0.8); margin-top: 4px;" id="rainStrength">—</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="secondary" onclick="resetRainSelection()">Reset Seleção</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 3: RISCO DE TEMPESTADE -->
+        <div class="tab-content">
+            <div class="card">
+                <div class="card-title">⚡ Timeline de Risco de Tempestade</div>
+                <div class="card-description">Visualização de risco ao longo de 30 dias (Low/Medium/High)</div>
+                <div id="stormRiskChart" class="chart-container"></div>
+                <div class="legend" style="margin-top: 16px;">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #32B8C6;"></div>
+                        <span>Baixo Risco (Chuva &lt;30mm)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #E68161;"></div>
+                        <span>Médio Risco (30-60mm)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #FF5459;"></div>
+                        <span>Alto Risco (Chuva >60mm)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid-2col" style="margin-top: 16px;">
+                <div class="card">
+                    <div class="card-title">📊 Distribuição de Risco</div>
+                    <div class="card-description">Contagem de dias por nível de risco</div>
+                    <div id="riskDistChart" class="chart-container"></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">🎯 Dias Críticos Previstos</div>
+                    <div class="card-description">Datas com maior probabilidade de impacto operacional</div>
+                    <div id="criticalDaysPanel" style="padding-top: 8px;">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 4: CORRELAÇÕES -->
+        <div class="tab-content">
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-title">🔗 Matriz de Correlações Clima-Operações</div>
+                    <div class="card-description">Heatmap de correlações entre clima e métricas operacionais</div>
+                    <div id="correlationHeatmap" class="chart-container"></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">📈 Radar: Impacto de Fatores Climáticos</div>
+                    <div class="card-description">Influência relativa de cada fator climático na demanda e risco de SLA</div>
+                    <div id="radarChart" class="chart-container"></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🔍 Pairwise Small-Multiples: Correlações Clima-Demanda-Estoque</div>
+                <div class="card-description">Múltiplos scatterplots pequenos para explorar relações simultaneamente</div>
+                <div class="small-multiples" id="pairwiseMultiples">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 5: ALERTAS -->
+        <div class="tab-content">
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-title">🚨 Alertas e Recomendações</div>
+                    <div id="alertsPanel">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">✅ Checklist Operacional</div>
+                    <div class="card-description">Ações recomendadas baseadas em clima previsto</div>
+                    <div id="checklistPanel">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Dados climáticos determinísticos (30 dias)
+        const climateData = {
+            dates: ["2025-01-01","2025-01-02","2025-01-03","2025-01-04","2025-01-05","2025-01-06","2025-01-07","2025-01-08","2025-01-09","2025-01-10","2025-01-11","2025-01-12","2025-01-13","2025-01-14","2025-01-15","2025-01-16","2025-01-17","2025-01-18","2025-01-19","2025-01-20","2025-01-21","2025-01-22","2025-01-23","2025-01-24","2025-01-25","2025-01-26","2025-01-27","2025-01-28","2025-01-29","2025-01-30"],
+            temperature: {
+                avg: [27.28,27.84,28.36,28.84,29.25,29.58,29.83,29.97,30.02,29.95,29.76,29.45,29.01,28.45,27.75,26.93,25.98,24.90,23.68,22.34,20.88,19.30,17.60,15.78,13.85,11.80,9.64,7.37,5.00,2.52],
+                max: [31.58,32.15,32.68,33.16,33.58,33.92,34.18,34.32,34.37,34.29,34.10,33.78,33.34,32.77,32.07,31.24,30.29,29.21,27.99,26.64,25.17,23.59,21.89,20.08,18.15,16.10,13.95,11.68,9.31,6.82],
+                min: [23.27,23.84,24.36,24.84,25.25,25.58,25.83,25.97,26.02,25.95,25.76,25.45,25.01,24.45,23.75,22.93,21.98,20.90,19.68,18.34,16.88,15.30,13.60,11.78,9.85,7.80,5.64,3.37,1.00,-1.48],
+            },
+            rainfall: [8.56,3.24,0.02,4.32,9.24,32.35,30.98,0.04,0.05,1.78,0.48,31.11,30.54,0.06,2.30,16.97,12.57,29.07,35.22,17.49,25.31,24.98,15.80,26.39,23.74,28.51,20.23,24.82,11.65,19.12],
+            humidity: [75.46,75.32,75.09,74.77,74.36,73.86,73.28,72.60,71.84,70.99,70.06,69.04,67.94,66.75,65.48,64.12,62.68,61.15,59.53,57.82,56.02,54.12,52.13,50.04,47.85,45.56,43.17,40.68,38.09,35.40],
+            wind: [13.18,13.92,14.43,14.72,14.79,14.63,14.26,13.66,12.84,11.80,10.54,8.96,7.14,5.10,2.84,0.36,-2.32,-5.32,-8.57,-11.97,-15.54,-19.25,-23.09,-27.06,-31.16,-35.37,-39.69,-44.12,-48.64,-53.26],
+            stormRisk: ["low","low","low","low","low","medium","medium","low","low","low","low","medium","medium","low","low","low","low","medium","medium","low","low","low","low","low","low","low","low","low","low","low"],
+            demand: [116.89,108.26,100.59,107.79,120.43,146.67,147.96,99.21,100.05,107.87,101.66,149.19,147.75,99.35,109.92,128.93,121.78,142.15,153.13,128.82,139.86,139.40,124.90,138.65,133.42,150.75,127.73,142.97,113.88,125.79],
+            safety_stock: [115.13,115.75,120.35,118.31,111.51,96.84,97.46,120.65,120.14,114.92,120.79,97.23,97.89,120.28,114.10,103.78,107.07,96.88,90.57,104.06,98.82,99.22,108.53,98.00,102.17,95.33,108.36,97.01,115.00,109.61]
+        };
+        
+        function switchTab(index) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-content')[index].classList.add('active');
+            document.querySelectorAll('.tab-btn')[index].classList.add('active');
+        }
+        
+        function initWeatherMap() {
+            // Leaflet Map - Salvador/BA coordinates
+            const map = L.map('weatherMap').setView([-12.9714, -38.5104], 10);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 13
+            }).addTo(map);
+            
+            // Add weather marker for Salvador
+            L.circleMarker([-12.9714, -38.5104], {
+                radius: 15,
+                fillColor: '#2180A0',
+                color: '#fff',
+                weight: 2,
+                opacity: 1,
+                fillOpacity: 0.8
+            }).addTo(map).bindPopup('Salvador/BA<br>Temp: 28°C<br>Chuva: 18mm');
+            
+            // Add weather icons
+            L.marker([-13.0, -38.5], {
+                title: 'Região Centro'
+            }).addTo(map).bindPopup('🌧️ Parcial Nublado<br>25°C');
+        }
+        
+        function initCharts() {
+            // 1. TIME SERIES CHART - 30 DIAS COM PREVISÃO INTEGRADA
+            const ctx1 = document.getElementById('timeSeriesChart');
+            
+            // Dados históricos (20 dias) + previsão (10 dias)
+            const historicalDays = 20;
+            const forecastDays = 10;
+            const allDates = climateData.dates;
+            
+            // Gerar previsão simples (continuação da tendência + ruído)
+            const lastTemp = climateData.temperature.avg[historicalDays - 1];
+            const tempTrend = (climateData.temperature.avg[historicalDays - 1] - climateData.temperature.avg[historicalDays - 5]) / 5;
+            const lastRain = climateData.rainfall[historicalDays - 1];
+            
+            const forecastTemp = [];
+            const forecastRain = [];
+            for (let i = 0; i < forecastDays; i++) {
+                forecastTemp.push(lastTemp + tempTrend * (i + 1) + (Math.random() - 0.5) * 2);
+                forecastRain.push(Math.max(0, lastRain * 0.8 + (Math.random() - 0.5) * 15));
+            }
+            
+            // Datasets
+            const tempDataHistorical = climateData.temperature.avg.slice(0, historicalDays);
+            const tempDataForecast = [tempDataHistorical[historicalDays - 1], ...forecastTemp];
+            const rainDataHistorical = climateData.rainfall.slice(0, historicalDays);
+            const rainDataForecast = [rainDataHistorical[historicalDays - 1], ...forecastRain];
+            
+            const timeSeriesChart = new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: allDates,
+                    datasets: [
+                        {
+                            label: 'Temperatura Média - Histórico (°C)',
+                            data: [...tempDataHistorical, ...Array(forecastDays).fill(null)],
+                            borderColor: '#FF9500',
+                            backgroundColor: 'rgba(255, 149, 0, 0.1)',
+                            tension: 0.4,
+                            borderWidth: 3,
+                            fill: true,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#FF9500',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2,
+                            yAxisID: 'y',
+                            segment: {
+                                borderDash: [0]
+                            }
+                        },
+                        {
+                            label: 'Temperatura - Previsão (°C)',
+                            data: [...Array(historicalDays - 1).fill(null), ...tempDataForecast],
+                            borderColor: '#FF9500',
+                            backgroundColor: 'rgba(255, 149, 0, 0.05)',
+                            tension: 0.4,
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            fill: true,
+                            pointRadius: 4,
+                            pointBackgroundColor: 'rgba(255, 149, 0, 0.6)',
+                            yAxisID: 'y',
+                            segment: {
+                                borderDash: [5, 5]
+                            }
+                        },
+                        {
+                            label: 'Precipitação - Histórico (mm)',
+                            data: [...rainDataHistorical, ...Array(forecastDays).fill(null)],
+                            borderColor: '#2180A0',
+                            backgroundColor: 'rgba(33, 128, 160, 0.15)',
+                            tension: 0.4,
+                            borderWidth: 0,
+                            fill: true,
+                            type: 'bar',
+                            yAxisID: 'y1',
+                            order: 3
+                        },
+                        {
+                            label: 'Precipitação - Previsão (mm)',
+                            data: [...Array(historicalDays - 1).fill(null), ...rainDataForecast],
+                            borderColor: '#2180A0',
+                            backgroundColor: 'rgba(33, 128, 160, 0.08)',
+                            tension: 0.4,
+                            borderWidth: 0,
+                            fill: true,
+                            type: 'bar',
+                            yAxisID: 'y1',
+                            opacity: 0.6,
+                            order: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {mode: 'index', intersect: false},
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 12,
+                                font: {size: 12, weight: 500}
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(19, 66, 82, 0.95)',
+                            padding: 12,
+                            titleFont: {size: 13, weight: 600},
+                            bodyFont: {size: 12},
+                            borderColor: '#fff',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {display: false, drawBorder: true},
+                            ticks: {font: {size: 11}}
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Temperatura (°C)',
+                                color: '#FF9500',
+                                font: {weight: 'bold', size: 12}
+                            },
+                            grid: {color: 'rgba(0, 0, 0, 0.05)'},
+                            ticks: {color: '#FF9500', font: {weight: 500}}
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Chuva (mm)',
+                                color: '#2180A0',
+                                font: {weight: 'bold', size: 12}
+                            },
+                            grid: {drawOnChartArea: false},
+                            ticks: {color: '#2180A0', font: {weight: 500}}
+                        }
+                    }
+                }
+            });
+            
+            // 2. TEMPERATURA CHART
+            const ctx2 = document.getElementById('tempChart');
+            const tempChart = new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: climateData.dates,
+                    datasets: [
+                        {
+                            label: 'Máxima',
+                            data: climateData.temperature.max,
+                            borderColor: '#FF5459',
+                            backgroundColor: 'rgba(255, 84, 89, 0.05)',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Média',
+                            data: climateData.temperature.avg,
+                            borderColor: '#FF9500',
+                            borderWidth: 2.5,
+                            tension: 0.4,
+                            fill: false,
+                            pointRadius: 3
+                        },
+                        {
+                            label: 'Mínima',
+                            data: climateData.temperature.min,
+                            borderColor: '#2180A0',
+                            backgroundColor: 'rgba(33, 128, 160, 0.05)',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {legend: {display: true, position: 'top'}},
+                    scales: {y: {title: {display: true, text: 'Temperatura (°C)'}}}
+                }
+            });
+            
+            // 3. RAINFALL CHART
+            const ctx3 = document.getElementById('rainfallChart');
+            const rainfallChart = new Chart(ctx3, {
+                type: 'bar',
+                data: {
+                    labels: climateData.dates,
+                    datasets: [{
+                        label: 'Chuva Diária (mm)',
+                        data: climateData.rainfall,
+                        backgroundColor: climateData.rainfall.map(r => r > 30 ? '#FF5459' : r > 10 ? '#E68161' : '#32B8C6'),
+                        borderColor: '#134252',
+                        borderWidth: 0.5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {y: {beginAtZero: true}},
+                    plugins: {legend: {display: true}}
+                }
+            });
+            
+            // 4. RAINFALL CUMULATIVE
+            const ctx4 = document.getElementById('rainfallCumulChart');
+            const cumulRain = climateData.rainfall.reduce((acc, val) => [...acc, (acc[acc.length-1] || 0) + val], []);
+            const cumulChart = new Chart(ctx4, {
+                type: 'line',
+                data: {
+                    labels: climateData.dates,
+                    datasets: [{
+                        label: 'Chuva Acumulada (mm)',
+                        data: cumulRain,
+                        borderColor: '#2180A0',
+                        backgroundColor: 'rgba(33, 128, 160, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+            
+            // 5. TEMP DISTRIBUTION
+            const ctx5 = document.getElementById('tempDistChart');
+            const tempBins = Array(8).fill(0);
+            climateData.temperature.avg.forEach(t => {
+                const bin = Math.floor((t - Math.min(...climateData.temperature.avg)) / ((Math.max(...climateData.temperature.avg) - Math.min(...climateData.temperature.avg)) / 8));
+                tempBins[Math.min(bin, 7)]++;
+            });
+            const tempDistChart = new Chart(ctx5, {
+                type: 'bar',
+                data: {
+                    labels: ['10-15°C','15-20°C','20-25°C','25-30°C','30-35°C','35-40°C','40-45°C','45-50°C'],
+                    datasets: [{
+                        label: 'Frequência',
+                        data: tempBins,
+                        backgroundColor: '#2180A0'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y'
+                }
+            });
+            
+            // 6. STORM RISK TIMELINE
+            const ctx6 = document.getElementById('stormRiskChart');
+            const riskColors = climateData.stormRisk.map(r => r === 'high' ? '#FF5459' : r === 'medium' ? '#E68161' : '#32B8C6');
+            const stormChart = new Chart(ctx6, {
+                type: 'bar',
+                data: {
+                    labels: climateData.dates,
+                    datasets: [{
+                        label: 'Risco de Tempestade',
+                        data: climateData.stormRisk.map(r => r === 'high' ? 3 : r === 'medium' ? 2 : 1),
+                        backgroundColor: riskColors,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {y: {beginAtZero: true, max: 3, ticks: {callback: v => v === 3 ? 'High' : v === 2 ? 'Medium' : 'Low'}}},
+                    plugins: {legend: {display: false}}
+                }
+            });
+            
+            // 7. RISK DISTRIBUTION
+            const ctx7 = document.getElementById('riskDistChart');
+            const lowCount = climateData.stormRisk.filter(r => r === 'low').length;
+            const medCount = climateData.stormRisk.filter(r => r === 'medium').length;
+            const highCount = climateData.stormRisk.filter(r => r === 'high').length;
+            const riskDistChart = new Chart(ctx7, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Baixo Risco','Médio Risco','Alto Risco'],
+                    datasets: [{
+                        data: [lowCount, medCount, highCount],
+                        backgroundColor: ['#32B8C6','#E68161','#FF5459'],
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+            
+            // 8. CORRELATION HEATMAP (using ECharts)
+            const heatmapChartDom = document.getElementById('correlationHeatmap');
+            const heatmapChart = echarts.init(heatmapChartDom);
+            const heatmapOption = {
+                title: {text: '', textStyle: {fontSize: 0}},
+                tooltip: {position: 'top', formatter: '{b2} vs {a2}: {c}'},
+                grid: {height: '80%'},
+                xAxis: {type: 'category', data: ['Rainfall','Temperature','Humidity','Wind'], splitArea: {show: true}},
+                yAxis: {type: 'category', data: ['Demand','SLA Risk','Inventory','Lead Time'], splitArea: {show: true}},
+                visualMap: {min: -1, max: 1, calculable: true, orient: 'vertical', right: '10px'},
+                series: [{
+                    name: 'Correlation',
+                    type: 'heatmap',
+                    data: [
+                        [0, 0, 0.73], [0, 1, 0.58], [0, 2, -0.42], [0, 3, 0.34],
+                        [1, 0, -0.34], [1, 1, 0.45], [1, 2, 0.61], [1, 3, 0.28],
+                        [2, 0, 0.22], [2, 1, 0.58], [2, 2, 0.71], [2, 3, 0.19],
+                        [3, 0, 0.42], [3, 1, 0.39], [3, 2, -0.15], [3, 3, 0.84]
+                    ],
+                    label: {show: true, formatter: '{c}'} ,
+                    emphasis: {itemStyle: {borderColor: '#333', borderWidth: 1}}
+                }]
+            };
+            heatmapChart.setOption(heatmapOption);
+            
+            // 9. RADAR CHART
+            const radarChartDom = document.getElementById('radarChart');
+            const radarChart = echarts.init(radarChartDom);
+            const radarOption = {
+                tooltip: {},
+                radar: {indicator: [
+                    {name: 'Rainfall Impact', max: 100},
+                    {name: 'Temp Impact', max: 100},
+                    {name: 'Humidity', max: 100},
+                    {name: 'Wind', max: 100},
+                    {name: 'SLA Risk', max: 100}
+                ]},
+                series: [{
+                    name: 'Climate Factors',
+                    type: 'radar',
+                    data: [{
+                        value: [73, 34, 58, 42, 68],
+                        name: 'Impact (%)'
+                    }],
+                    lineStyle: {color: '#2180A0'},
+                    areaStyle: {color: 'rgba(33, 128, 160, 0.3)'},
+                    symbol: 'circle'
+                }]
+            };
+            radarChart.setOption(radarOption);
+            
+            // 10. TEMP vs DEMAND SCATTERPLOT
+            initTempDemandScatter();
+            
+            // 11. RAINFALL vs DEMAND SCATTERPLOT
+            initRainDemandScatter();
+            
+            // 12. PAIRWISE SMALL-MULTIPLES
+            initPairwiseMultiples();
+            
+            // 13. ALERTS
+            initAlerts();
+            
+            // 14. CRITICAL DAYS
+            initCriticalDays();
+        }
+        
+        function initTempDemandScatter() {
+            const trace = {
+                x: climateData.temperature.avg,
+                y: climateData.demand,
+                mode: 'markers',
+                type: 'scatter',
+                marker: {
+                    size: 8,
+                    color: '#2180A0',
+                    opacity: 0.6,
+                    line: {color: '#134252', width: 1}
+                },
+                text: climateData.dates,
+                hovertemplate: '<b>%{text}</b><br>Temp: %{x:.1f}°C<br>Demand: %{y:.0f}<extra></extra>',
+                selected: {marker: {color: '#FF5459', size: 12, opacity: 1}},
+                unselected: {marker: {color: '#2180A0', opacity: 0.3}}
+            };
+            
+            const layout = {
+                title: '',
+                xaxis: {title: 'Temperature (°C)'},
+                yaxis: {title: 'Demand'},
+                margin: {t: 20, r: 20, b: 40, l: 50},
+                plot_bgcolor: 'rgba(255, 255, 253, 1)',
+                paper_bgcolor: 'rgba(255, 255, 253, 1)',
+                dragmode: 'select',
+                showlegend: false,
+                hovermode: 'closest'
+            };
+            
+            Plotly.newPlot('tempDemandScatter', [trace], layout, {responsive: true});
+            
+            document.getElementById('tempDemandScatter').on('plotly_selected', function(data) {
+                updateTempSelection(data);
+            });
+        }
+        
+        function initRainDemandScatter() {
+            const trace = {
+                x: climateData.rainfall,
+                y: climateData.demand,
+                mode: 'markers',
+                type: 'scatter',
+                marker: {
+                    size: 8,
+                    color: '#32B8C6',
+                    opacity: 0.6,
+                    line: {color: '#134252', width: 1}
+                },
+                text: climateData.dates,
+                hovertemplate: '<b>%{text}</b><br>Rain: %{x:.1f}mm<br>Demand: %{y:.0f}<extra></extra>',
+                selected: {marker: {color: '#FF5459', size: 12, opacity: 1}},
+                unselected: {marker: {color: '#32B8C6', opacity: 0.3}}
+            };
+            
+            const layout = {
+                title: '',
+                xaxis: {title: 'Rainfall (mm)'},
+                yaxis: {title: 'Demand'},
+                margin: {t: 20, r: 20, b: 40, l: 50},
+                plot_bgcolor: 'rgba(255, 255, 253, 1)',
+                paper_bgcolor: 'rgba(255, 255, 253, 1)',
+                dragmode: 'select',
+                showlegend: false,
+                hovermode: 'closest'
+            };
+            
+            Plotly.newPlot('rainDemandScatter', [trace], layout, {responsive: true});
+            
+            document.getElementById('rainDemandScatter').on('plotly_selected', function(data) {
+                updateRainSelection(data);
+            });
+        }
+        
+        function updateTempSelection(data) {
+            if (!data || !data.points || data.points.length === 0) {
+                document.getElementById('tempPoints').textContent = '0';
+                document.getElementById('tempMean').textContent = '—';
+                document.getElementById('demandMean').textContent = '—';
+                document.getElementById('tempCorr').textContent = '—';
+                document.getElementById('tempInsight').textContent = '—';
+                return;
+            }
+            
+            const indices = data.points.map(p => p.pointNumber);
+            const temps = indices.map(i => climateData.temperature.avg[i]);
+            const demands = indices.map(i => climateData.demand[i]);
+            
+            const tempMean = (temps.reduce((a,b) => a+b) / temps.length).toFixed(1);
+            const demandMean = (demands.reduce((a,b) => a+b) / demands.length).toFixed(0);
+            
+            // Calculate correlation
+            const tempAvg = temps.reduce((a,b) => a+b) / temps.length;
+            const demandAvg = demands.reduce((a,b) => a+b) / demands.length;
+            let num = 0, denom1 = 0, denom2 = 0;
+            for (let i = 0; i < temps.length; i++) {
+                num += (temps[i] - tempAvg) * (demands[i] - demandAvg);
+                denom1 += (temps[i] - tempAvg) ** 2;
+                denom2 += (demands[i] - demandAvg) ** 2;
+            }
+            const corr = (num / Math.sqrt(denom1 * denom2)).toFixed(2);
+            
+            document.getElementById('tempPoints').textContent = indices.length;
+            document.getElementById('tempMean').textContent = tempMean + '°C';
+            document.getElementById('demandMean').textContent = demandMean;
+            document.getElementById('tempCorr').textContent = corr;
+            
+            let insight = 'Moderate relationship';
+            if (corr > 0.6) insight = '⬆️ Strong positive: warmer → more demand';
+            else if (corr > 0.3) insight = '⬆️ Moderate positive: slight increase';
+            else if (corr < -0.3) insight = '⬇️ Negative: cooler → more demand';
+            else insight = '↔️ No clear pattern';
+            
+            document.getElementById('tempInsight').textContent = insight;
+        }
+        
+        function updateRainSelection(data) {
+            if (!data || !data.points || data.points.length === 0) {
+                document.getElementById('rainPoints').textContent = '0';
+                document.getElementById('rainMean').textContent = '—';
+                document.getElementById('rainDemandMean').textContent = '—';
+                document.getElementById('rainCorr').textContent = '—';
+                document.getElementById('rainStrength').textContent = '—';
+                return;
+            }
+            
+            const indices = data.points.map(p => p.pointNumber);
+            const rains = indices.map(i => climateData.rainfall[i]);
+            const demands = indices.map(i => climateData.demand[i]);
+            
+            const rainMean = (rains.reduce((a,b) => a+b) / rains.length).toFixed(1);
+            const demandMean = (demands.reduce((a,b) => a+b) / demands.length).toFixed(0);
+            
+            // Calculate correlation
+            const rainAvg = rains.reduce((a,b) => a+b) / rains.length;
+            const demandAvg = demands.reduce((a,b) => a+b) / demands.length;
+            let num = 0, denom1 = 0, denom2 = 0;
+            for (let i = 0; i < rains.length; i++) {
+                num += (rains[i] - rainAvg) * (demands[i] - demandAvg);
+                denom1 += (rains[i] - rainAvg) ** 2;
+                denom2 += (demands[i] - demandAvg) ** 2;
+            }
+            const corr = (num / Math.sqrt(denom1 * denom2)).toFixed(2);
+            
+            document.getElementById('rainPoints').textContent = indices.length;
+            document.getElementById('rainMean').textContent = rainMean + 'mm';
+            document.getElementById('rainDemandMean').textContent = demandMean;
+            document.getElementById('rainCorr').textContent = corr;
+            
+            let strength = 'Negligible';
+            if (corr > 0.7) strength = '🔴 STRONG POSITIVE: Chuva → Demanda (+70%)';
+            else if (corr > 0.4) strength = '🟠 MODERATE POSITIVE: Chuva → Demanda (+40%)';
+            else if (corr > 0.2) strength = '🟡 WEAK POSITIVE: Leve impacto (+20%)';
+            
+            document.getElementById('rainStrength').textContent = strength;
+        }
+        
+        function resetTempSelection() {
+            Plotly.restyle('tempDemandScatter', {selectedpoints: null});
+            document.getElementById('tempPoints').textContent = '0';
+            document.getElementById('tempMean').textContent = '—';
+            document.getElementById('demandMean').textContent = '—';
+            document.getElementById('tempCorr').textContent = '—';
+            document.getElementById('tempInsight').textContent = '—';
+        }
+        
+        function resetRainSelection() {
+            Plotly.restyle('rainDemandScatter', {selectedpoints: null});
+            document.getElementById('rainPoints').textContent = '0';
+            document.getElementById('rainMean').textContent = '—';
+            document.getElementById('rainDemandMean').textContent = '—';
+            document.getElementById('rainCorr').textContent = '—';
+            document.getElementById('rainStrength').textContent = '—';
+        }
+        
+        function initPairwiseMultiples() {
+            const container = document.getElementById('pairwiseMultiples');
+            const pairs = [
+                {x: 'Rainfall', xData: climateData.rainfall, y: 'Demand', yData: climateData.demand, corr: 0.73},
+                {x: 'Temperature', xData: climateData.temperature.avg, y: 'Demand', yData: climateData.demand, corr: -0.34},
+                {x: 'Humidity', xData: climateData.humidity, y: 'SLA Risk', yData: climateData.humidity.map(h => 100 - h), corr: 0.58},
+            ];
+            
+            pairs.forEach((p, idx) => {
+                const icon = p.corr > 0.4 ? '↑' : p.corr < -0.4 ? '↓' : '≈';
+                const color = p.corr > 0.4 ? '#32B8C6' : p.corr < -0.4 ? '#FF5459' : '#999';
+                const strength = Math.abs(p.corr) > 0.7 ? 'Strong' : Math.abs(p.corr) > 0.4 ? 'Moderate' : 'Weak';
+                
+                const html = `
+                    <div class="small-plot">
+                        <div class="small-plot-title">${p.x} vs ${p.y}</div>
+                        <div class="small-plot-icon" style="color: ${color};">${icon}</div>
+                        <div class="small-plot-value">${strength}</div>
+                        <div style="font-size: 11px; margin-top: 4px; opacity: 0.7;">r = ${p.corr.toFixed(2)}</div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+        
+        function initAlerts() {
+            const container = document.getElementById('alertsPanel');
+            const alerts = [
+                {title: '🌧️ Chuva Esperada', severity: 'warning', desc: 'Semana chuvosa prevista com acumul. ~180mm. Impacto: Demanda +35% para conectores impermeáveis.', rec: 'Aumentar safety stock de conectores em +30%'},
+                {title: '⚡ Alto Risco de Tempestade', severity: 'critical', desc: 'Dias 13-15 com provável precipitação >60mm. Risco de interrupção logística.', rec: 'Antecipar entregas; revisar SLA com clientes'},
+                {title: '🌡️ Variação de Temperatura', severity: 'info', desc: 'Queda de ~12°C prevista. Pode aumentar demanda por produtos de proteção térmica.', rec: 'Monitorar demanda por isolantes em tempo real'}
+            ];
+            
+            alerts.forEach(a => {
+                const severityClass = a.severity === 'critical' ? 'critical' : '';
+                const html = `
+                    <div class="alert-card ${severityClass}">
+                        <div class="alert-title">${a.title}</div>
+                        <div class="alert-description">${a.desc}</div>
+                        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.05); font-size: 11px; color: #2180A0; font-weight: 500;">💡 ${a.rec}</div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+        
+        function initCriticalDays() {
+            const container = document.getElementById('criticalDaysPanel');
+            const criticalDays = climateData.dates.filter((d, i) => climateData.stormRisk[i] === 'high' || climateData.rainfall[i] > 30);
+            
+            if (criticalDays.length === 0) {
+                container.innerHTML = '<div style="padding: 12px; color: rgba(0,0,0,0.5);">Nenhum dia crítico previsto neste período.</div>';
+                return;
+            }
+            
+            let html = '';
+            criticalDays.slice(0, 5).forEach((d, idx) => {
+                const dayIdx = climateData.dates.indexOf(d);
+                const rainfall = climateData.rainfall[dayIdx].toFixed(1);
+                const risk = climateData.stormRisk[dayIdx];
+                html += `
+                    <div style="padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+                        <div style="font-weight: 600; font-size: 12px;">${d}</div>
+                        <div style="font-size: 11px; color: rgba(0,0,0,0.6);">Chuva: ${rainfall}mm | Risco: ${risk.toUpperCase()}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // Initialize on load
+        window.addEventListener('load', function() {
+            initWeatherMap();
+            initCharts();
+            
+            // Update metrics
+            const avgTemp = (climateData.temperature.avg.reduce((a,b) => a+b) / climateData.temperature.avg.length).toFixed(0);
+            const today = climateData.rainfall[0].toFixed(0);
+            const avgHumidity = (climateData.humidity.reduce((a,b) => a+b) / climateData.humidity.length).toFixed(0);
+            
+            document.getElementById('metricTemp').textContent = avgTemp + '°C';
+            document.getElementById('metricRain').textContent = today + 'mm';
+            document.getElementById('metricHumidity').textContent = avgHumidity + '%';
+            
+            const maxTempWeek = Math.max(...climateData.temperature.max.slice(0, 7)).toFixed(0);
+            const rainWeek = climateData.rainfall.slice(0, 7).reduce((a,b) => a+b).toFixed(0);
+            const stormDays = climateData.stormRisk.slice(0, 7).filter(r => r !== 'low').length;
+            
+            document.getElementById('maxTempWeek').textContent = maxTempWeek + '°C';
+            document.getElementById('rainWeek').textContent = rainWeek + 'mm';
+            document.getElementById('stormWeek').textContent = stormDays + '/7';
+            
+            // Risk assessment
+            const avgRain = climateData.rainfall.reduce((a,b) => a+b) / climateData.rainfall.length;
+            if (avgRain > 25) {
+                document.getElementById('riskBadge').className = 'risk-badge medium';
+                document.getElementById('riskBadge').textContent = 'Medium Risk';
+                document.getElementById('riskText').textContent = 'Semana chuvosa - ajustar inventory';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+2025-11-24 15:16:14 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:283] - ================================================================================
+2025-11-24 15:16:14 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:284] - PHASE 0: SETUP AND VALIDATION
+2025-11-24 15:16:14 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:285] - ================================================================================
+2025-11-24 15:16:14 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:37] - Validating Python environment...
+2025-11-24 15:16:25 - ml_market_intelligence.phase_0_setup - ERROR - [phase_0_setup.py:68] - Missing packages: ['scikit-learn', 'tensorflow']
+2025-11-24 15:16:25 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:82] - Validating existing classes...
+2025-11-24 15:16:30 - ml_market_intelligence.phase_0_setup - WARNING - [phase_0_setup.py:144] - Some classes missing: 1
+2025-11-24 15:16:30 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:158] - Validating data availability...
+2025-11-24 15:16:30 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:211] - Creating output directory structure...
+2025-11-24 15:16:30 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:273] - Created 19 directories, 0 failed
+2025-11-24 15:16:30 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:310] - ================================================================================
+2025-11-24 15:16:30 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:311] - PHASE 0 VALIDATION COMPLETE: FAILED
+2025-11-24 15:16:30 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:312] - ================================================================================
+2025-11-24 15:16:30 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:330] - Validation results saved to D:\codex\datamaster\senai\gran_prix\data\ml_market_intelligence\phase_0_validation_results.json
+2025-11-24 15:17:58 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:283] - ================================================================================
+2025-11-24 15:17:58 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:284] - PHASE 0: SETUP AND VALIDATION
+2025-11-24 15:17:58 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:285] - ================================================================================
+2025-11-24 15:17:58 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:37] - Validating Python environment...
+2025-11-24 15:18:00 - ml_market_intelligence.phase_0_setup - ERROR - [phase_0_setup.py:68] - Missing packages: ['scikit-learn', 'tensorflow']
+2025-11-24 15:18:00 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:82] - Validating existing classes...
+2025-11-24 15:18:05 - ml_market_intelligence.phase_0_setup - WARNING - [phase_0_setup.py:144] - Some classes missing: 1
+2025-11-24 15:18:05 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:158] - Validating data availability...
+2025-11-24 15:18:05 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:211] - Creating output directory structure...
+2025-11-24 15:18:05 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:273] - Created 19 directories, 0 failed
+2025-11-24 15:18:05 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:310] - ================================================================================
+2025-11-24 15:18:05 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:311] - PHASE 0 VALIDATION COMPLETE: FAILED
+2025-11-24 15:18:05 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:312] - ================================================================================
+2025-11-24 15:18:05 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:330] - Validation results saved to D:\codex\datamaster\senai\gran_prix\data\ml_market_intelligence\phase_0_validation_results.json
+2025-11-24 15:18:11 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:246] - ================================================================================
+2025-11-24 15:18:11 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:247] - PHASE 0: SETUP AND VALIDATION
+2025-11-24 15:18:11 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:248] - ================================================================================
+2025-11-24 15:18:11 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:37] - Validating Python environment...
+2025-11-24 15:18:20 - ml_market_intelligence.phase_0_setup - ERROR - [phase_0_setup.py:68] - Missing packages: ['scikit-learn', 'tensorflow']
+2025-11-24 15:18:20 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:82] - Validating existing classes...
+2025-11-25 05:18:45 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:246] - ================================================================================
+2025-11-25 05:18:45 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:247] - PHASE 0: SETUP AND VALIDATION
+2025-11-25 05:18:45 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:248] - ================================================================================
+2025-11-25 05:18:45 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:37] - Validating Python environment...
+2025-11-25 05:18:52 - ml_market_intelligence.phase_0_setup - ERROR - [phase_0_setup.py:68] - Missing packages: ['scikit-learn', 'tensorflow']
+2025-11-25 05:18:52 - ml_market_intelligence.phase_0_setup - INFO - [phase_0_setup.py:82] - Validating existing classes...

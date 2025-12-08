@@ -1,0 +1,364 @@
+{
+  "generation_date": "2025-12-06T01:28:20.407819",
+  "total_towers": 18000,
+  "coverage_gaps": {
+    "total_gaps": 43,
+    "high_priority_gaps": 33,
+    "gaps_by_region": {
+      "High": 33,
+      "Medium": 10,
+      "Low": 0
+    }
+  },
+  "external_matches": {
+    "total_external_towers": 0,
+    "matched_count": 0,
+    "unmatched_count": 0
+  },
+  "suggestions": [
+    {
+      "latitude": -24.506779,
+      "longitude": -48.22317240019193,
+      "nearest_tower_distance_km": 27.11180544341862,
+      "nearest_tower_id": "NCA-009792",
+      "priority_score": 0.5422361088683725,
+      "priority": "Medium"
+    },
+    {
+      "latitude": -24.24307498015891,
+      "longitude": -48.508001,
+      "nearest_tower_distance_km": 27.751254530278803,
+      "nearest_tower_id": "NCA-009435",
+      "priority_score": 0.555025090605576,
+      "priority": "Medium"
+    },
+    {
+      "latitude": -24.24307498015891,
+      "longitude": -48.22317240019193,
+      "nearest_tower_distance_km": 39.1066913880983,
+      "nearest_tower_id": "NCA-009971",
+      "priority_score": 0.7821338277619659,
+      "priority": "High"
+    },
+    {
+      "latitude": -24.24307498015891,
+      "longitude": -46.51420080134349,
+      "nearest_tower_distance_km": 35.57158914587402,
+      "nearest_tower_id": "NCA-004108",
+      "priority_score": 0.7114317829174804,
+      "priority": "High"
+    },
+    {
+      "latitude": -24.24307498015891,
+      "longitude": -46.22937220153542,
+      "nearest_tower_distance_km": 32.330280184588936,
+      "nearest_tower_id": "NCA-004394",
+      "priority_score": 0.6466056036917788,
+      "priority": "High"
+    },
+    {
+      "latitude": -24.24307498015891,
+      "longitude": -45.94454360172735,
+      "nearest_tower_distance_km": 49.64312077146025,
+      "nearest_tower_id": "NCA-004231",
+      "priority_score": 0.992862415429205,
+      "priority": "High"
+    },
+    {
+      "latitude": -23.979370960317816,
+      "longitude": -46.799029401151564,
+      "nearest_tower_distance_km": 46.67974043520721,
+      "nearest_tower_id": "NCA-004481",
+      "priority_score": 0.9335948087041441,
+      "priority": "High"
+    },
+    {
+      "latitude": -23.979370960317816,
+      "longitude": -45.94454360172735,
+      "nearest_tower_distance_km": 38.761713207507775,
+      "nearest_tower_id": "NCA-003994",
+      "priority_score": 0.7752342641501555,
+      "priority": "High"
+    },
+    {
+      "latitude": -23.715666940476723,
+      "longitude": -47.08385800095964,
+      "nearest_tower_distance_km": 47.8131923236132,
+      "nearest_tower_id": "NCA-000915",
+      "priority_score": 0.956263846472264,
+      "priority": "High"
+    },
+    {
+      "latitude": -23.715666940476723,
+      "longitude": -46.799029401151564,
+      "nearest_tower_distance_km": 23.323761408979856,
+      "nearest_tower_id": "NCA-001034",
+      "priority_score": 0.46647522817959713,
+      "priority": "Medium"
+    },
+    {
+      "latitude": -23.715666940476723,
+      "longitude": -46.51420080134349,
+      "nearest_tower_distance_km": 20.388473798506602,
+      "nearest_tower_id": "NCA-001784",
+      "priority_score": 0.407769475970132,
+      "priority": "Medium"
+    },
+    {
+      "latitude": -23.715666940476723,
+      "longitude": -46.22937220153542,
+      "nearest_tower_distance_km": 28.470232197825062,
+      "nearest_tower_id": "NCA-003969",
+      "priority_score": 0.5694046439565013,
+      "priority": "Medium"
+    },
+    {
+      "latitude": -23.715666940476723,
+      "longitude": -45.94454360172735,
+      "nearest_tower_distance_km": 47.27223718036734,
+      "nearest_tower_id": "NCA-003969",
+      "priority_score": 0.9454447436073469,
+      "priority": "High"
+    },
+    {
+      "latitude": -23.45196292063563,
+      "longitude": -47.08385800095964,
+      "nearest_tower_distance_km": 45.61159775329328,
+      "nearest_tower_id": "NCA-000025",
+      "priority_score": 0.9122319550658656,
+      "priority": "High"
+    },
+    {
+      "latitude": -23.45196292063563,
+      "longitude": -46.22937220153542,
+      "nearest_tower_distance_km": 41.06606131901279,
+      "nearest_tower_id": "NCA-000682",
+      "priority_score": 0.8213212263802557,
+      "priority": "High"
+    },
+    {
+      "latitude": -23.188258900794537,
+      "longitude": -47.36868660076771,
+      "nearest_tower_distance_km": 43.440649447286404,
+      "nearest_tower_id": "NCA-003283",
+      "priority_score": 0.8688129889457281,
+      "priority": "High"
+    },
+    {
+      "latitude": -23.188258900794537,
+      "longitude": -47.08385800095964,
+      "nearest_tower_distance_km": 30.508120238006807,
+      "nearest_tower_id": "NCA-003222",
+      "priority_score": 0.6101624047601362,
+      "priority": "High"
+    },
+    {
+      "latitude": -23.188258900794537,
+      "longitude": -46.799029401151564,
+      "nearest_tower_distance_km": 40.33412752708255,
+      "nearest_tower_id": "NCA-003494",
+      "priority_score": 0.8066825505416511,
+      "priority": "High"
+    },
+    {
+      "latitude": -23.188258900794537,
+      "longitude": -46.51420080134349,
+      "nearest_tower_distance_km": 40.45171629552123,
+      "nearest_tower_id": "NCA-000749",
+      "priority_score": 0.8090343259104246,
+      "priority": "High"
+    },
+    {
+      "latitude": -23.188258900794537,
+      "longitude": -43.38108620345469,
+      "nearest_tower_distance_km": 36.81633213494826,
+      "nearest_tower_id": "NCA-007359",
+      "priority_score": 0.7363266426989652,
+      "priority": "High"
+    },
+    {
+      "latitude": -23.188258900794537,
+      "longitude": -43.09625760364662,
+      "nearest_tower_distance_km": 31.185438043235198,
+      "nearest_tower_id": "NCA-007613",
+      "priority_score": 0.623708760864704,
+      "priority": "High"
+    },
+    {
+      "latitude": -23.188258900794537,
+      "longitude": -42.81142900383855,
+      "nearest_tower_distance_km": 47.393123451778806,
+      "nearest_tower_id": "NCA-007758",
+      "priority_score": 0.9478624690355761,
+      "priority": "High"
+    },
+    {
+      "latitude": -22.924554880953444,
+      "longitude": -47.36868660076771,
+      "nearest_tower_distance_km": 30.741819493142497,
+      "nearest_tower_id": "NCA-003569",
+      "priority_score": 0.6148363898628499,
+      "priority": "High"
+    },
+    {
+      "latitude": -22.924554880953444,
+      "longitude": -46.799029401151564,
+      "nearest_tower_distance_km": 25.812026451167874,
+      "nearest_tower_id": "NCA-003525",
+      "priority_score": 0.5162405290233575,
+      "priority": "Medium"
+    },
+    {
+      "latitude": -22.924554880953444,
+      "longitude": -43.665914803262766,
+      "nearest_tower_distance_km": 49.456947581808734,
+      "nearest_tower_id": "NCA-007621",
+      "priority_score": 0.9891389516361747,
+      "priority": "High"
+    },
+    {
+      "latitude": -22.924554880953444,
+      "longitude": -43.38108620345469,
+      "nearest_tower_distance_km": 20.34559262404954,
+      "nearest_tower_id": "NCA-007621",
+      "priority_score": 0.4069118524809908,
+      "priority": "Medium"
+    },
+    {
+      "latitude": -22.924554880953444,
+      "longitude": -42.81142900383855,
+      "nearest_tower_distance_km": 35.993021645068936,
+      "nearest_tower_id": "NCA-008603",
+      "priority_score": 0.7198604329013787,
+      "priority": "High"
+    },
+    {
+      "latitude": -22.66085086111235,
+      "longitude": -47.36868660076771,
+      "nearest_tower_distance_km": 40.76960149817632,
+      "nearest_tower_id": "NCA-003569",
+      "priority_score": 0.8153920299635264,
+      "priority": "High"
+    },
+    {
+      "latitude": -22.66085086111235,
+      "longitude": -47.08385800095964,
+      "nearest_tower_distance_km": 26.346986617762727,
+      "nearest_tower_id": "NCA-003645",
+      "priority_score": 0.5269397323552546,
+      "priority": "Medium"
+    },
+    {
+      "latitude": -22.66085086111235,
+      "longitude": -46.799029401151564,
+      "nearest_tower_distance_km": 37.18191192384445,
+      "nearest_tower_id": "NCA-003890",
+      "priority_score": 0.743638238476889,
+      "priority": "High"
+    },
+    {
+      "latitude": -22.66085086111235,
+      "longitude": -43.38108620345469,
+      "nearest_tower_distance_km": 33.625206463831006,
+      "nearest_tower_id": "NCA-007322",
+      "priority_score": 0.6725041292766201,
+      "priority": "High"
+    },
+    {
+      "latitude": -22.66085086111235,
+      "longitude": -43.09625760364662,
+      "nearest_tower_distance_km": 27.415208259342915,
+      "nearest_tower_id": "NCA-007391",
+      "priority_score": 0.5483041651868583,
+      "priority": "Medium"
+    },
+    {
+      "latitude": -22.66085086111235,
+      "longitude": -42.81142900383855,
+      "nearest_tower_distance_km": 45.07026958167257,
+      "nearest_tower_id": "NCA-008344",
+      "priority_score": 0.9014053916334513,
+      "priority": "High"
+    },
+    {
+      "latitude": -21.60603478174798,
+      "longitude": -44.805229202495056,
+      "nearest_tower_distance_km": 44.31450449691068,
+      "nearest_tower_id": "NCA-006502",
+      "priority_score": 0.8862900899382136,
+      "priority": "High"
+    },
+    {
+      "latitude": -21.342330761906886,
+      "longitude": -45.09005780230313,
+      "nearest_tower_distance_km": 33.07046773824336,
+      "nearest_tower_id": "NCA-006863",
+      "priority_score": 0.6614093547648672,
+      "priority": "High"
+    },
+    {
+      "latitude": -21.342330761906886,
+      "longitude": -44.52040060268698,
+      "nearest_tower_distance_km": 32.133566797714344,
+      "nearest_tower_id": "NCA-007147",
+      "priority_score": 0.6426713359542869,
+      "priority": "High"
+    },
+    {
+      "latitude": -21.078626742065794,
+      "longitude": -45.09005780230313,
+      "nearest_tower_distance_km": 32.25996987337433,
+      "nearest_tower_id": "NCA-006601",
+      "priority_score": 0.6451993974674867,
+      "priority": "High"
+    },
+    {
+      "latitude": -21.078626742065794,
+      "longitude": -44.52040060268698,
+      "nearest_tower_distance_km": 31.20673113013613,
+      "nearest_tower_id": "NCA-006859",
+      "priority_score": 0.6241346226027226,
+      "priority": "High"
+    },
+    {
+      "latitude": -20.8149227222247,
+      "longitude": -44.805229202495056,
+      "nearest_tower_distance_km": 42.05415464164974,
+      "nearest_tower_id": "NCA-007061",
+      "priority_score": 0.8410830928329948,
+      "priority": "High"
+    },
+    {
+      "latitude": -20.551218702383608,
+      "longitude": -40.53280020537397,
+      "nearest_tower_distance_km": 34.018696198325195,
+      "nearest_tower_id": "NCA-009088",
+      "priority_score": 0.6803739239665039,
+      "priority": "High"
+    },
+    {
+      "latitude": -20.287514682542515,
+      "longitude": -43.95074340307084,
+      "nearest_tower_distance_km": 39.82522490744773,
+      "nearest_tower_id": "NCA-004997",
+      "priority_score": 0.7965044981489546,
+      "priority": "High"
+    },
+    {
+      "latitude": -20.287514682542515,
+      "longitude": -43.665914803262766,
+      "nearest_tower_distance_km": 48.45468355721262,
+      "nearest_tower_id": "NCA-005486",
+      "priority_score": 0.9690936711442524,
+      "priority": "High"
+    },
+    {
+      "latitude": -20.287514682542515,
+      "longitude": -40.53280020537397,
+      "nearest_tower_distance_km": 22.355085470562862,
+      "nearest_tower_id": "NCA-009328",
+      "priority_score": 0.44710170941125726,
+      "priority": "Medium"
+    }
+  ]
+}

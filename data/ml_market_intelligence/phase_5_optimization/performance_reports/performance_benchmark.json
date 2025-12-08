@@ -1,0 +1,22 @@
+{
+  "timestamp": "2025-11-25T12:04:24.779615",
+  "benchmarks": {
+    "model_loading": {
+      "time_seconds": 1.6805331707000732,
+      "status": "SUCCESS"
+    },
+    "data_processing": {
+      "time_seconds": 0.0018777847290039062,
+      "rows_per_second": 53254.2407313357,
+      "status": "SUCCESS"
+    },
+    "forecast_generation": {
+      "time_seconds": 0.0047380924224853516,
+      "forecasts_per_second": 6331.662054043174,
+      "status": "SUCCESS"
+    }
+  },
+  "recommendations": [
+    "Model loading time is high (>1s). Consider lazy loading or caching."
+  ]
+}

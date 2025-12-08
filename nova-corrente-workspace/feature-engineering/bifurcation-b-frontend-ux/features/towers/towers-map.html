@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Corrente - Tower Mapping Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <style>
+        :root {
+            --color-primary: #208091;
+            --color-primary-hover: #1a6b78;
+            --color-success: #2bb381;
+            --color-warning: #e6815f;
+            --color-error: #c0152f;
+            --color-bg: #f5f5f5;
+            --color-surface: #ffffff;
+            --color-text: #1a1a1a;
+            --color-text-secondary: #666666;
+            --color-border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 320px;
+            background: var(--color-surface);
+            border-right: 1px solid var(--color-border);
+            overflow-y: auto;
+            padding: 20px;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--color-primary);
+        }
+
+        .header p {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+            padding: 16px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+        }
+
+        .stat-card.success {
+            background: linear-gradient(135deg, var(--color-success) 0%, #21a370 100%);
+        }
+
+        .stat-card.warning {
+            background: linear-gradient(135deg, var(--color-warning) 0%, #d66f46 100%);
+        }
+
+        .stat-card.error {
+            background: linear-gradient(135deg, var(--color-error) 0%, #a0101e 100%);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .filter-section {
+            margin-bottom: 24px;
+        }
+
+        .filter-section h3 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            user-select: none;
+        }
+
+        .checkbox-label input {
+            cursor: pointer;
+            accent-color: var(--color-primary);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .badge.active {
+            background: var(--color-success);
+            color: white;
+        }
+
+        .badge.maintenance {
+            background: var(--color-warning);
+            color: white;
+        }
+
+        .badge.inactive {
+            background: #cccccc;
+            color: white;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(32, 128, 145, 0.1);
+        }
+
+        .tower-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tower-item {
+            padding: 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 12px;
+        }
+
+        .tower-item:hover {
+            background: var(--color-bg);
+            border-color: var(--color-primary);
+        }
+
+        .tower-item.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .tower-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .tower-info {
+            font-size: 11px;
+            opacity: 0.75;
+        }
+
+        .tower-item.active .tower-info {
+            opacity: 0.9;
+        }
+
+        .map-container {
+            flex: 1;
+            position: relative;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+
+        .map-legend {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: var(--color-surface);
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            font-size: 12px;
+            z-index: 400;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .legend-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.active {
+            background: var(--color-success);
+        }
+
+        .legend-dot.maintenance {
+            background: var(--color-warning);
+        }
+
+        .legend-dot.inactive {
+            background: #999999;
+        }
+
+        .info-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--color-surface);
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 400;
+            max-width: 300px;
+            font-size: 12px;
+        }
+
+        .info-panel h3 {
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            color: var(--color-text-secondary);
+        }
+
+        .info-value {
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                max-height: 40%;
+                border-right: none;
+                border-bottom: 1px solid var(--color-border);
+            }
+
+            .map-container {
+                height: 60%;
+            }
+
+            .info-panel {
+                max-width: 90%;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="header">
+                <h1>🗼 Nova Corrente</h1>
+                <p>Tower Maintenance Network</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalTowers">18,000</div>
+                    <div class="stat-label">Total Towers</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-value" id="activeTowers">4,836</div>
+                    <div class="stat-label">Active</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-value" id="maintenanceTowers">13,856</div>
+                    <div class="stat-label">Maintenance</div>
+                </div>
+                <div class="stat-card error">
+                    <div class="stat-value" id="inactiveTowers">334</div>
+                    <div class="stat-label">Inactive</div>
+                </div>
+            </div>
+
+            <input type="text" class="search-box" id="searchBox" placeholder="Search towers...">
+
+            <div class="filter-section">
+                <h3>Status Filter</h3>
+                <div class="filter-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterActive" checked> Active <span class="badge active">✓</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterMaintenance" checked> Under Maintenance <span class="badge maintenance">⚙</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterInactive" checked> Inactive <span class="badge inactive">○</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Zone Filter</h3>
+                <div class="filter-group" id="zoneFilterGroup">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Maintenance Priority</h3>
+                <div class="filter-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterHighPriority" checked> High
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterMediumPriority" checked> Medium
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterLowPriority" checked> Low
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Recent Towers</h3>
+                <div class="tower-list" id="towerList"></div>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <div id="map"></div>
+
+            <div class="map-legend">
+                <div class="legend-item">
+                    <div class="legend-dot active"></div>
+                    <span>Active Tower</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot maintenance"></div>
+                    <span>Under Maintenance</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot inactive"></div>
+                    <span>Inactive</span>
+                </div>
+            </div>
+
+            <div class="info-panel" id="infoPanel" style="display: none;">
+                <h3 id="panelTitle">Tower Information</h3>
+                <div id="panelContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize map
+        const map = L.map('map').setView([-14.235, -51.925], 4);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Nova Corrente maintenance zones - CONSTRAINED to Southeast, South, Northeast, Central-West (NO North Region)
+        const maintenanceZones = [
+            // SOUTHEAST (54% of network)
+            { name: 'São Paulo Metro', center: [-23.5505, -46.6333], radius: 1.8, towers: 3123, type: 'metropolitan' },
+            { name: 'São Paulo Interior', center: [-22.9056, -47.0608], radius: 1.2, towers: 830, type: 'tech' },
+            { name: 'Santos Litoral', center: [-23.9608, -46.3334], radius: 0.9, towers: 553, type: 'logistics' },
+            { name: 'Minas Gerais Centro', center: [-19.9167, -43.9345], radius: 1.6, towers: 1938, type: 'industrial' },
+            { name: 'Minas Gerais Sul', center: [-21.2, -44.8], radius: 1.0, towers: 830, type: 'regional' },
+            { name: 'Rio de Janeiro', center: [-22.9068, -43.1729], radius: 1.2, towers: 1523, type: 'metropolitan' },
+            { name: 'Espírito Santo', center: [-20.3155, -40.3128], radius: 0.9, towers: 623, type: 'regional' },
+            // SOUTH (29% of network)
+            { name: 'São Paulo Sudoeste', center: [-24.5, -48.5], radius: 1.1, towers: 1038, type: 'metropolitan' },
+            { name: 'Paraná', center: [-25.4290, -49.2671], radius: 1.3, towers: 1246, type: 'metropolitan' },
+            { name: 'Santa Catarina', center: [-27.5969, -48.5494], radius: 1.2, towers: 1107, type: 'metropolitan' },
+            { name: 'Rio Grande do Sul', center: [-30.0277, -51.2287], radius: 1.4, towers: 1176, type: 'metropolitan' },
+            // NORTHEAST (11% of network)
+            { name: 'Bahia', center: [-12.9714, -38.5014], radius: 1.1, towers: 1038, type: 'metropolitan' },
+            { name: 'Pernambuco', center: [-8.0476, -34.8770], radius: 0.95, towers: 761, type: 'metropolitan' },
+            { name: 'Ceará', center: [-3.7319, -38.5269], radius: 1.0, towers: 692, type: 'metropolitan' },
+            // CENTRAL-WEST (6% of network)
+            { name: 'Brasília DF', center: [-15.7942, -47.8822], radius: 0.8, towers: 623, type: 'institutional' },
+            { name: 'Goiás', center: [-15.8267, -48.9385], radius: 0.7, towers: 415, type: 'regional' },
+            { name: 'Mato Grosso do Sul', center: [-20.0, -55.5], radius: 0.8, towers: 484, type: 'regional' }
+        ];
+
+        // Gaussian random distribution helper
+        function gaussianRandom(mean = 0, stdev = 1) {
+            const u = 1 - Math.random();
+            const v = Math.random();
+            const z = Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+            return z * stdev + mean;
+        }
+
+        // Generate synthetic tower data with maintenance zone clustering
+        function generateTowerData() {
+            const towers = [];
+            let id = 1;
+
+            maintenanceZones.forEach(zone => {
+                for (let i = 0; i < zone.towers; i++) {
+                    // Gaussian distribution around zone center
+                    const angle = Math.random() * 2 * Math.PI;
+                    const distance = Math.abs(gaussianRandom(0, zone.radius / 3));
+                    
+                    const lat = zone.center[0] + (distance * Math.cos(angle));
+                    const lng = zone.center[1] + (distance * Math.sin(angle));
+                    
+                    // Status distribution weighted toward maintenance
+                    const rand = Math.random();
+                    let status;
+                    if (rand < 0.70) status = 'maintenance';
+                    else if (rand < 0.95) status = 'active';
+                    else status = 'inactive';
+
+                    towers.push({
+                        id: `NCA-${String(id).padStart(6, '0')}`,
+                        lat: parseFloat(lat.toFixed(5)),
+                        lng: parseFloat(lng.toFixed(5)),
+                        zone: zone.name,
+                        zoneType: zone.type,
+                        region: zone.name.split(' ')[0],
+                        status: status,
+                        height: 18 + Math.floor(Math.random() * 47),
+                        lastMaintenance: `${String(Math.floor(Math.random() * 12) + 1).padStart(2, '0')}/${String(Math.floor(Math.random() * 28) + 1).padStart(2, '0')}/2024`,
+                        nextMaintenance: `${String(Math.floor(Math.random() * 12) + 1).padStart(2, '0')}/${String(Math.floor(Math.random() * 28) + 1).padStart(2, '0')}/2025`,
+                        operatorCount: Math.floor(Math.random() * 5) + 2,
+                        signalStrength: Math.floor(Math.random() * 34) + 65,
+                        uptime: Math.round((Math.random() * 7.8 + 92) * 10) / 10,
+                        priority: ['High', 'Medium', 'Low'][Math.floor(Math.random() * 3)]
+                    });
+                    id++;
+                }
+            });
+
+            return towers;
+        }
+
+        const towers = generateTowerData();
+        const markers = {};
+        let selectedTowerId = null;
+
+        // Color map for status
+        const statusColors = {
+            active: '#2bb381',
+            maintenance: '#e6815f',
+            inactive: '#999999'
+        };
+
+        // Add markers to map
+        function addMarkersToMap(filteredTowers) {
+            // Clear existing markers
+            Object.values(markers).forEach(marker => map.removeLayer(marker));
+            Object.keys(markers).forEach(key => delete markers[key]);
+
+            filteredTowers.forEach(tower => {
+                const marker = L.circleMarker([tower.lat, tower.lng], {
+                    radius: 6,
+                    fillColor: statusColors[tower.status],
+                    color: '#fff',
+                    weight: 2,
+                    opacity: 0.8,
+                    fillOpacity: 0.8
+                });
+
+                marker.bindPopup(`
+                    <div style="font-size: 12px;">
+                        <strong>${tower.id}</strong><br>
+                        Region: ${tower.region}<br>
+                        Height: ${tower.height}m<br>
+                        Status: <strong>${tower.status.toUpperCase()}</strong>
+                    </div>
+                `);
+
+                marker.on('click', () => showTowerInfo(tower));
+                markers[tower.id] = marker;
+                marker.addTo(map);
+            });
+        }
+
+        // Show tower information in panel
+        function showTowerInfo(tower) {
+            selectedTowerId = tower.id;
+            const panel = document.getElementById('infoPanel');
+            const title = document.getElementById('panelTitle');
+            const content = document.getElementById('panelContent');
+
+            title.textContent = tower.id;
+            content.innerHTML = `
+                <div class="info-row">
+                    <span class="info-label">Zone:</span>
+                    <span class="info-value">${tower.zone}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Type:</span>
+                    <span class="info-value">${tower.zoneType}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Status:</span>
+                    <span class="info-value" style="color: ${statusColors[tower.status]}">${tower.status.toUpperCase()}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Priority:</span>
+                    <span class="info-value">${tower.priority}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Height:</span>
+                    <span class="info-value">${tower.height}m</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Signal Strength:</span>
+                    <span class="info-value">${tower.signalStrength}%</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Uptime:</span>
+                    <span class="info-value">${tower.uptime}%</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Operators:</span>
+                    <span class="info-value">${tower.operatorCount}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Last Maintenance:</span>
+                    <span class="info-value">${tower.lastMaintenance}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Next Maintenance:</span>
+                    <span class="info-value">${tower.nextMaintenance}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Coordinates:</span>
+                    <span class="info-value">${tower.lat.toFixed(4)}, ${tower.lng.toFixed(4)}</span>
+                </div>
+            `;
+            panel.style.display = 'block';
+
+            // Highlight marker
+            const marker = markers[tower.id];
+            if (marker) {
+                marker.setRadius(10);
+                marker.setStyle({ weight: 3 });
+            }
+        }
+
+        // Filter towers
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            const filters = {
+                active: document.getElementById('filterActive').checked,
+                maintenance: document.getElementById('filterMaintenance').checked,
+                inactive: document.getElementById('filterInactive').checked,
+                high: document.getElementById('filterHighPriority')?.checked ?? true,
+                medium: document.getElementById('filterMediumPriority')?.checked ?? true,
+                low: document.getElementById('filterLowPriority')?.checked ?? true
+            };
+
+            const zoneFilters = {};
+            maintenanceZones.forEach(zone => {
+                const elemId = 'filter' + zone.name.replace(/\s+/g, '');
+                const elem = document.getElementById(elemId);
+                zoneFilters[zone.name] = elem?.checked ?? true;
+            });
+
+            const filtered = towers.filter(tower => {
+                const statusMatch = filters[tower.status];
+                const priorityMatch = filters[tower.priority.toLowerCase()];
+                const zoneMatch = zoneFilters[tower.zone];
+                const searchMatch = tower.id.toLowerCase().includes(searchTerm) || 
+                                  tower.zone.toLowerCase().includes(searchTerm);
+                
+                return statusMatch && priorityMatch && zoneMatch && searchMatch;
+            });
+
+            addMarkersToMap(filtered);
+            updateTowerList(filtered.slice(0, 10));
+            updateStats(filtered);
+        }
+
+        // Initialize zone filters with proper state names
+        function initializeZoneFilters() {
+            const zoneGroup = document.getElementById('zoneFilterGroup');
+            const stateMap = {
+                'São Paulo Metro': 'SP - São Paulo',
+                'São Paulo Interior': 'SP - São Paulo',
+                'Santos Litoral': 'SP - Santos',
+                'Minas Gerais Centro': 'MG - Minas Gerais',
+                'Minas Gerais Sul': 'MG - Minas Gerais',
+                'Rio de Janeiro': 'RJ - Rio de Janeiro',
+                'Espírito Santo': 'ES - Espírito Santo',
+                'São Paulo Sudoeste': 'SP - São Paulo',
+                'Paraná': 'PR - Paraná',
+                'Santa Catarina': 'SC - Santa Catarina',
+                'Rio Grande do Sul': 'RS - Rio Grande do Sul',
+                'Bahia': 'BA - Bahia',
+                'Pernambuco': 'PE - Pernambuco',
+                'Ceará': 'CE - Ceará',
+                'Brasília DF': 'DF - Brasília',
+                'Goiás': 'GO - Goiás',
+                'Mato Grosso do Sul': 'MS - Mato Grosso do Sul'
+            };
+            
+            const uniqueStates = new Map();
+            maintenanceZones.forEach(zone => {
+                const stateName = stateMap[zone.name] || zone.name;
+                if (!uniqueStates.has(stateName)) {
+                    uniqueStates.set(stateName, zone.name);
+                }
+            });
+
+            uniqueStates.forEach((zoneName, stateName) => {
+                const label = document.createElement('label');
+                label.className = 'checkbox-label';
+                
+                const input = document.createElement('input');
+                input.type = 'checkbox';
+                input.id = 'filter' + zoneName.replace(/\s+/g, '');
+                input.checked = true;
+                input.addEventListener('change', applyFilters);
+                
+                label.appendChild(input);
+                label.appendChild(document.createTextNode(stateName));
+                zoneGroup.appendChild(label);
+            });
+        }
+
+        // Update tower list in sidebar
+        function updateTowerList(filteredTowers) {
+            const list = document.getElementById('towerList');
+            list.innerHTML = '';
+
+            filteredTowers.forEach(tower => {
+                const item = document.createElement('div');
+                item.className = 'tower-item';
+                if (tower.id === selectedTowerId) item.classList.add('active');
+                
+                item.innerHTML = `
+                    <div class="tower-name">${tower.id}</div>
+                    <div class="tower-info">${tower.region} • ${tower.status.toUpperCase()}</div>
+                `;
+                
+                item.addEventListener('click', () => showTowerInfo(tower));
+                list.appendChild(item);
+            });
+        }
+
+        // Update statistics
+        function updateStats(filteredTowers) {
+            const active = filteredTowers.filter(t => t.status === 'active').length;
+            const maintenance = filteredTowers.filter(t => t.status === 'maintenance').length;
+            const inactive = filteredTowers.filter(t => t.status === 'inactive').length;
+
+            document.getElementById('activeTowers').textContent = active.toLocaleString('pt-BR');
+            document.getElementById('maintenanceTowers').textContent = maintenance.toLocaleString('pt-BR');
+            document.getElementById('inactiveTowers').textContent = inactive.toLocaleString('pt-BR');
+        }
+
+        // Event listeners for filters
+        document.getElementById('searchBox').addEventListener('input', applyFilters);
+        document.getElementById('filterActive').addEventListener('change', applyFilters);
+        document.getElementById('filterMaintenance').addEventListener('change', applyFilters);
+        document.getElementById('filterInactive').addEventListener('change', applyFilters);
+        document.getElementById('filterHighPriority').addEventListener('change', applyFilters);
+        document.getElementById('filterMediumPriority').addEventListener('change', applyFilters);
+        document.getElementById('filterLowPriority').addEventListener('change', applyFilters);
+
+        // Initial load
+        initializeZoneFilters();
+        addMarkersToMap(towers);
+        updateTowerList(towers.slice(0, 10));
+        updateStats(towers);
+    </script>
+</body>
+</html>

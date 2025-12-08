@@ -1,0 +1,16 @@
+{
+  "phase": "phase_0",
+  "start_time": "2025-11-25T03:59:36.058758",
+  "status": "SUCCESS",
+  "directories_created": 19,
+  "python_version": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "project_root": "D:\\codex\\datamaster\\senai\\gran_prix",
+  "datasets_available": 4,
+  "available_datasets": [
+    "data/processed/zenodo_broadband_brazil_preprocessed.csv",
+    "data/processed/brazilian_operators_structured_preprocessed.csv",
+    "data/processed/kaggle_equipment_failure_preprocessed.csv",
+    "data/processed/unified_dataset_with_factors.csv"
+  ],
+  "end_time": "2025-11-25T03:59:36.059279"
+}

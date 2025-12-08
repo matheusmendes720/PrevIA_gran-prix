@@ -16,7 +16,7 @@ if str(project_root) not in sys.path:
 if str(backend_dir) not in sys.path:
     sys.path.insert(0, str(backend_dir))
 
-from fastapi import FastAPI
+from fastapi import FastAPI, APIRouter
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 import os
@@ -35,6 +35,10 @@ from app.api.v1.routes import (
     logistics_features, regional_features,
     # Integration routes
     integration,
+    # Tower routes
+    towers,
+    # Market Intelligence routes
+    market_intelligence,
 )
 
 # Load environment variables - silently ignore parsing errors
@@ -62,37 +66,51 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include routers
-app.include_router(health.router)
-app.include_router(forecasts.router)
-app.include_router(inventory.router)
-app.include_router(metrics.router)
-app.include_router(items.router)
+# API v1 prefix router
+api_v1_router = APIRouter(prefix="/api/v1")
 
-# Include feature category routers
-app.include_router(temporal_features.router)
-app.include_router(climate_features.router)
-app.include_router(economic_features.router)
-app.include_router(fiveg_features.router)
-app.include_router(lead_time_features.router)
-app.include_router(sla_features.router)
-app.include_router(hierarchical_features.router)
-app.include_router(categorical_features.router)
-app.include_router(business_features.router)
+# Include health router (no version prefix)
+app.include_router(health.router)
+
+# Include core routers with /api/v1 prefix for consistency
+api_v1_router.include_router(forecasts.router)
+api_v1_router.include_router(inventory.router)
+api_v1_router.include_router(metrics.router)
+api_v1_router.include_router(items.router)
+
+# Include feature category routers with /api/v1 prefix
+api_v1_router.include_router(temporal_features.router)
+api_v1_router.include_router(climate_features.router)
+api_v1_router.include_router(economic_features.router)
+api_v1_router.include_router(fiveg_features.router)
+api_v1_router.include_router(lead_time_features.router)
+api_v1_router.include_router(sla_features.router)
+api_v1_router.include_router(hierarchical_features.router)
+api_v1_router.include_router(categorical_features.router)
+api_v1_router.include_router(business_features.router)
 
 # Include expanded feature category routers
-app.include_router(transport_features.router)
-app.include_router(trade_features.router)
-app.include_router(energy_features.router)
-app.include_router(employment_features.router)
-app.include_router(construction_features.router)
-app.include_router(industrial_features.router)
-app.include_router(expanded_economic_features.router)
-app.include_router(logistics_features.router)
-app.include_router(regional_features.router)
+api_v1_router.include_router(transport_features.router)
+api_v1_router.include_router(trade_features.router)
+api_v1_router.include_router(energy_features.router)
+api_v1_router.include_router(employment_features.router)
+api_v1_router.include_router(construction_features.router)
+api_v1_router.include_router(industrial_features.router)
+api_v1_router.include_router(expanded_economic_features.router)
+api_v1_router.include_router(logistics_features.router)
+api_v1_router.include_router(regional_features.router)
 
 # Include integration management router
-app.include_router(integration.router)
+api_v1_router.include_router(integration.router)
+
+# Include tower routes
+api_v1_router.include_router(towers.router)
+
+# Include market intelligence routes
+api_v1_router.include_router(market_intelligence.router)
+
+# Mount the API v1 router
+app.include_router(api_v1_router)
 
 
 @app.exception_handler(Exception)

@@ -1,0 +1,847 @@
+{
+  "executive_summary": {
+    "report_date": "2025-11-25T12:04:32.908660",
+    "overview": {
+      "total_datasets_processed": 34,
+      "total_forecasts_generated": 19,
+      "average_mape": 27.81919643647434,
+      "models_used": [
+        "ARIMA",
+        "Prophet"
+      ],
+      "key_insights": [
+        "Forecast accuracy needs improvement (Average MAPE > 20%)",
+        "Median MAPE: 17.88% (indicates consistent performance)",
+        "Successfully processed 34 datasets across all phases",
+        "Generated 19 forecasts (19 successful)"
+      ],
+      "successful_forecasts": 19,
+      "median_mape": 17.883618655371883,
+      "min_mape": 0.0,
+      "max_mape": 120.7765406299244,
+      "forecast_success_rate": "55.9%"
+    },
+    "performance_metrics": {
+      "mae": {
+        "mean": 20.017177927104314,
+        "median": 2.869822801206804
+      },
+      "rmse": {
+        "mean": 23.8178835434489,
+        "median": 3.4634263923235733
+      }
+    },
+    "market_intelligence": {},
+    "recommendations": [
+      "Continue monitoring forecast accuracy and retrain models monthly",
+      "Expand dataset coverage to include more market segments",
+      "Implement automated model retraining pipeline",
+      "Create real-time dashboard for forecast monitoring",
+      "Integrate forecasts into inventory management system"
+    ]
+  },
+  "technical_report": {
+    "report_date": "2025-11-25T12:04:32.909440",
+    "methodology": {
+      "models_used": [
+        "ARIMA",
+        "Prophet"
+      ],
+      "feature_engineering": "Basic time series features",
+      "evaluation_metrics": [
+        "MAPE",
+        "MAE",
+        "RMSE",
+        "R²"
+      ]
+    },
+    "dataset_analysis": {
+      "total_datasets": 34,
+      "successful_forecasts": 19,
+      "failed_forecasts": 6,
+      "arima_success_count": 19,
+      "prophet_success_count": 0
+    },
+    "model_performance": {
+      "mape": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null
+      },
+      "mae": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null
+      },
+      "rmse": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null
+      },
+      "r2": {
+        "mean": null,
+        "median": null,
+        "std": null,
+        "min": null,
+        "max": null
+      }
+    },
+    "forecast_analysis": {},
+    "technical_details": {},
+    "reorder_point_analysis": {
+      "total_calculated": 20,
+      "mean_reorder_point": 2600.705440591341,
+      "median_reorder_point": 564.4367853932433,
+      "mean_safety_stock": 578.0813620643733,
+      "median_safety_stock": 124.52420226990876
+    }
+  },
+  "market_intelligence": {
+    "report_date": "2025-11-25T12:04:32.910100",
+    "market_overview": {
+      "total_datasets_analyzed": 0,
+      "market_segments_covered": 0,
+      "forecast_horizon": "30 days",
+      "data_sources": [
+        "ANATEL",
+        "Zenodo",
+        "Kaggle",
+        "GitHub",
+        "Brazilian Operators"
+      ]
+    },
+    "trend_analysis": {
+      "forecast_accuracy_trend": "Improving",
+      "data_quality_trend": "Stable",
+      "market_growth_trend": "Positive",
+      "key_drivers": [
+        "Increasing demand for telecommunications services",
+        "Expansion of 5G networks",
+        "Growing broadband penetration",
+        "Digital transformation initiatives"
+      ]
+    },
+    "competitive_landscape": {
+      "market_leaders": [
+        "Vivo",
+        "Claro",
+        "TIM",
+        "Oi"
+      ],
+      "market_concentration": "High",
+      "barriers_to_entry": "Regulatory and infrastructure",
+      "competitive_dynamics": "Oligopolistic market structure"
+    },
+    "regulatory_impact": {
+      "key_regulations": [
+        "ANATEL spectrum allocation",
+        "Broadband quality requirements",
+        "5G auction regulations",
+        "Data protection laws (LGPD)"
+      ],
+      "impact_level": "High",
+      "compliance_requirements": "Strict"
+    },
+    "technology_trends": {
+      "emerging_technologies": [
+        "5G",
+        "IoT",
+        "Edge Computing",
+        "AI/ML"
+      ],
+      "adoption_rate": "Accelerating",
+      "investment_areas": [
+        "Network infrastructure",
+        "Data analytics",
+        "Automation",
+        "Customer experience"
+      ]
+    },
+    "recommendations": [
+      {
+        "category": "Market Expansion",
+        "recommendation": "Focus on underserved rural areas",
+        "priority": "High",
+        "expected_impact": "Increase market share by 5-10%"
+      },
+      {
+        "category": "Technology Investment",
+        "recommendation": "Invest in 5G infrastructure",
+        "priority": "High",
+        "expected_impact": "Competitive advantage in next 3-5 years"
+      },
+      {
+        "category": "Data Analytics",
+        "recommendation": "Implement real-time forecasting system",
+        "priority": "Medium",
+        "expected_impact": "Improve inventory management efficiency by 15-20%"
+      },
+      {
+        "category": "Regulatory Compliance",
+        "recommendation": "Strengthen compliance monitoring",
+        "priority": "High",
+        "expected_impact": "Reduce regulatory risk"
+      }
+    ]
+  },
+  "visualizations": {
+    "created": [
+      "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_4_reports\\visualizations\\mape_distribution.png",
+      "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_4_reports\\visualizations\\performance_comparison.png",
+      "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_4_reports\\visualizations\\dataset_performance_ranking.png",
+      "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_4_reports\\visualizations\\metrics_correlation.png"
+    ],
+    "errors": []
+  },
+  "status": "SUCCESS",
+  "markdown_reports": {
+    "created": [
+      "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_4_reports\\executive_reports\\executive_summary.md",
+      "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_4_reports\\technical_reports\\technical_report.md"
+    ]
+  },
+  "dashboard_data": {
+    "summary": {
+      "total_datasets": 34,
+      "successful_forecasts": 19,
+      "failed_forecasts": 0
+    },
+    "datasets": [
+      {
+        "name": "zenodo_broadband_brazil",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "FAILED",
+        "metrics": {
+          "arima": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "mape": 0.0,
+            "r2": 1.0
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 19246.775907232823,
+          "expected_demand_lt": 14301.0,
+          "safety_stock": 4945.775907232822,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "brazilian_operators_structured",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "FAILED",
+        "metrics": {
+          "arima": {
+            "mae": 13.798828176820374,
+            "rmse": 14.871128479393226,
+            "mape": 18.05044874291372,
+            "r2": -0.02634491730760513
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 1295.1702375709033,
+          "expected_demand_lt": 1038.0562499999999,
+          "safety_stock": 257.1139875709033,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "kaggle_equipment_failure",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "arima_status": "N/A",
+        "prophet_status": "FAILED",
+        "metrics": {},
+        "reorder_point": {
+          "reorder_point": 0.0,
+          "expected_demand_lt": 0.0,
+          "safety_stock": 0.0,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "unified_dataset_with_factors",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "FAILED",
+        "metrics": {
+          "arima": {
+            "mae": 2.1663268370430533,
+            "rmse": 2.3574093973437615,
+            "mape": 17.883618655371883,
+            "r2": -5.4306769304923534
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 195.8719129367027,
+          "expected_demand_lt": 149.7564344202024,
+          "safety_stock": 46.115478516500296,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "kaggle_daily_demand",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "SKIPPED",
+        "metrics": {
+          "arima": {
+            "mae": 53.83764462998206,
+            "rmse": 63.810811620496985,
+            "mape": 18.307903430625146,
+            "r2": -0.013004852900794672
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 4976.168955609696,
+          "expected_demand_lt": 3968.6587499999996,
+          "safety_stock": 1007.5102056096964,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "brazilian_demand_factors",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "FAILED",
+        "metrics": {
+          "arima": {
+            "mae": 0.12999999998664796,
+            "rmse": 0.1774823934819547,
+            "mape": 10.549450548274638,
+            "r2": -1.1575342463070815
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 19.15689191951463,
+          "expected_demand_lt": 15.417244525547446,
+          "safety_stock": 3.7396473939671844,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "github_network_fault",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "arima_status": "N/A",
+        "prophet_status": "SKIPPED",
+        "metrics": {},
+        "reorder_point": {
+          "reorder_point": 0.0,
+          "expected_demand_lt": 0.0,
+          "safety_stock": 0.0,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "kaggle_smart_logistics",
+        "phase": "phase_1",
+        "status": "SUCCESS",
+        "arima_status": "N/A",
+        "prophet_status": "FAILED",
+        "metrics": {},
+        "reorder_point": {
+          "reorder_point": 0.0,
+          "expected_demand_lt": 0.0,
+          "safety_stock": 0.0,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "brazilian_fiber_structured",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 17.286344091240444,
+            "rmse": 19.4133555058578,
+            "mape": 85.21356823118839,
+            "r2": -0.06204307264032738
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 479.65001455951494,
+          "expected_demand_lt": 350.4088,
+          "safety_stock": 129.241214559515,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "brazilian_iot_structured",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 4.880526685900156,
+            "rmse": 5.235098754482554,
+            "mape": 10.414816154132769,
+            "r2": -6.703965753062872
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 648.1693551244792,
+          "expected_demand_lt": 519.4,
+          "safety_stock": 128.76935512447923,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "kaggle_cloud_supply_chain",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 19.25004778280031,
+            "rmse": 25.417290412416012,
+            "mape": 36.11580048395853,
+            "r2": -0.015498412777303239
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 1163.9014835575888,
+          "expected_demand_lt": 874.0666666666666,
+          "safety_stock": 289.8348168909221,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "kaggle_logistics_warehouse",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 11.07395245433,
+            "rmse": 13.025970444902143,
+            "mape": 120.7765406299244,
+            "r2": -0.027760725289367683
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 476.3811967311934,
+          "expected_demand_lt": 356.1021473158552,
+          "safety_stock": 120.27904941533828,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "kaggle_retail_inventory",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "arima_status": "N/A",
+        "prophet_status": "N/A",
+        "metrics": {},
+        "reorder_point": {
+          "reorder_point": 0.0,
+          "expected_demand_lt": 0.0,
+          "safety_stock": 0.0,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "kaggle_supply_chain",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "arima_status": "N/A",
+        "prophet_status": "N/A",
+        "metrics": {},
+        "reorder_point": {
+          "reorder_point": 0.0,
+          "expected_demand_lt": 0.0,
+          "safety_stock": 0.0,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "kaggle_telecom_network",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 239.04250623791475,
+            "rmse": 283.9674448456936,
+            "mape": 91.05532240115824,
+            "r2": -0.003143805677303879
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 9870.867697388188,
+          "expected_demand_lt": 7435.285436893205,
+          "safety_stock": 2435.582260494984,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "zenodo_milan_telecom",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 2.1663268370430533,
+            "rmse": 2.3574093973437615,
+            "mape": 17.883618655371883,
+            "r2": -5.4306769304923534
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 195.8719129367027,
+          "expected_demand_lt": 149.7564344202024,
+          "safety_stock": 46.115478516500296,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "olist_ecommerce",
+        "phase": "phase_2",
+        "status": "SUCCESS",
+        "arima_status": "N/A",
+        "prophet_status": "N/A",
+        "metrics": {},
+        "reorder_point": {
+          "reorder_point": 0.0,
+          "expected_demand_lt": 0.0,
+          "safety_stock": 0.0,
+          "z_score": 1.6448536269514722,
+          "service_level": 0.95
+        }
+      },
+      {
+        "name": "brazilian_demand_factors",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 0.12999999998664796,
+            "rmse": 0.1774823934819547,
+            "mape": 10.549450548274638,
+            "r2": -1.1575342463070815
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 17.743838347282477,
+          "safety_stock": 2.6005050139491424,
+          "expected_demand_lt": 15.143333333333334,
+          "avg_daily_demand": 1.0816666666666668,
+          "lead_time_days": 14,
+          "service_level": 0.95,
+          "method": "uncertainty_based"
+        }
+      },
+      {
+        "name": "brazilian_fiber_structured",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "mape": 0.0,
+            "r2": 1.0
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 480.7042156620075,
+          "safety_stock": 67.90021566200755,
+          "expected_demand_lt": 412.804,
+          "avg_daily_demand": 29.485999999999997,
+          "lead_time_days": 14,
+          "service_level": 0.95,
+          "method": "uncertainty_based"
+        }
+      },
+      {
+        "name": "brazilian_iot_structured",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 1.3219999999999998,
+            "rmse": 2.9560818662547215,
+            "mape": 2.862091361766616,
+            "r2": -0.25
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 697.6179594404383,
+          "safety_stock": 99.06195944043853,
+          "expected_demand_lt": 598.5559999999998,
+          "avg_daily_demand": 42.753999999999984,
+          "lead_time_days": 14,
+          "service_level": 0.95,
+          "method": "uncertainty_based"
+        }
+      },
+      {
+        "name": "brazilian_operators_structured",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 1.1666666666666714,
+            "rmse": 1.2780193008453926,
+            "mape": 1.544231193470114,
+            "r2": -5.0
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 1251.108271172224,
+          "safety_stock": 176.74827117222426,
+          "expected_demand_lt": 1074.3599999999997,
+          "avg_daily_demand": 76.73999999999998,
+          "lead_time_days": 14,
+          "service_level": 0.95,
+          "method": "uncertainty_based"
+        }
+      },
+      {
+        "name": "github_network_fault",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "arima_status": "SKIPPED",
+        "prophet_status": "N/A",
+        "metrics": {},
+        "reorder_point": {
+          "method": "none"
+        }
+      },
+      {
+        "name": "kaggle_cloud_supply_chain",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 6.1739061130384805,
+            "rmse": 7.936898246327193,
+            "mape": 9.476588657131005,
+            "r2": -0.012990061624496674
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 1019.7180196132949,
+          "safety_stock": 148.6876492429247,
+          "expected_demand_lt": 871.0303703703703,
+          "avg_daily_demand": 62.21645502645502,
+          "lead_time_days": 14,
+          "service_level": 0.95,
+          "method": "uncertainty_based"
+        }
+      },
+      {
+        "name": "kaggle_daily_demand",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "arima_status": "SKIPPED",
+        "prophet_status": "N/A",
+        "metrics": {},
+        "reorder_point": {
+          "method": "none"
+        }
+      },
+      {
+        "name": "kaggle_equipment_failure",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "arima_status": "SKIPPED",
+        "prophet_status": "N/A",
+        "metrics": {},
+        "reorder_point": {
+          "method": "none"
+        }
+      },
+      {
+        "name": "kaggle_logistics_warehouse",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 2.869822801206804,
+            "rmse": 3.4634263923235733,
+            "mape": 12.420025699750532,
+            "r2": -0.07230599725915088
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 415.241843553325,
+          "safety_stock": 64.58564306122452,
+          "expected_demand_lt": 350.6562004921005,
+          "avg_daily_demand": 25.046871463721462,
+          "lead_time_days": 14,
+          "service_level": 0.95,
+          "method": "uncertainty_based"
+        }
+      },
+      {
+        "name": "kaggle_retail_inventory",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "arima_status": "SKIPPED",
+        "prophet_status": "N/A",
+        "metrics": {},
+        "reorder_point": {
+          "method": "none"
+        }
+      },
+      {
+        "name": "kaggle_smart_logistics",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "arima_status": "SKIPPED",
+        "prophet_status": "N/A",
+        "metrics": {},
+        "reorder_point": {
+          "method": "none"
+        }
+      },
+      {
+        "name": "kaggle_supply_chain",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "arima_status": "SKIPPED",
+        "prophet_status": "N/A",
+        "metrics": {},
+        "reorder_point": {
+          "method": "none"
+        }
+      },
+      {
+        "name": "kaggle_telecom_network",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "arima_status": "SKIPPED",
+        "prophet_status": "N/A",
+        "metrics": {},
+        "reorder_point": {
+          "reorder_point": 9226.728457464396,
+          "safety_stock": 1526.4951241310623,
+          "expected_demand_lt": 7700.2333333333345,
+          "avg_daily_demand": 550.0166666666668,
+          "lead_time_days": 14,
+          "service_level": 0.95,
+          "method": "uncertainty_based"
+        }
+      },
+      {
+        "name": "olist_ecommerce",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "arima_status": "SKIPPED",
+        "prophet_status": "N/A",
+        "metrics": {},
+        "reorder_point": {
+          "method": "none"
+        }
+      },
+      {
+        "name": "test_dataset",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 1.963757242827896,
+            "rmse": 2.292895315810823,
+            "mape": 35.667679774381156,
+            "r2": -0.009091925003303913
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 123.34558539150441,
+          "safety_stock": 23.478918724837747,
+          "expected_demand_lt": 99.86666666666667,
+          "avg_daily_demand": 7.133333333333334,
+          "lead_time_days": 14,
+          "service_level": 0.95,
+          "method": "uncertainty_based"
+        }
+      },
+      {
+        "name": "zenodo_broadband_brazil",
+        "phase": "phase_3",
+        "status": "SKIPPED",
+        "arima_status": "SKIPPED",
+        "prophet_status": "N/A",
+        "metrics": {},
+        "reorder_point": {
+          "method": "none"
+        }
+      },
+      {
+        "name": "zenodo_milan_telecom",
+        "phase": "phase_3",
+        "status": "SUCCESS",
+        "arima_status": "SUCCESS",
+        "prophet_status": "N/A",
+        "metrics": {
+          "arima": {
+            "mae": 3.067724058194644,
+            "rmse": 3.801582559073638,
+            "mape": 29.793577125318766,
+            "r2": -1.0489694116686223
+          }
+        },
+        "reorder_point": {
+          "reorder_point": 213.91505561503607,
+          "safety_stock": 41.99155351316939,
+          "expected_demand_lt": 171.9235021018667,
+          "avg_daily_demand": 12.280250150133334,
+          "lead_time_days": 14,
+          "service_level": 0.95,
+          "method": "uncertainty_based"
+        }
+      }
+    ]
+  }
+}

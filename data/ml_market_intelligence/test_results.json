@@ -1,0 +1,14 @@
+{
+  "timestamp": "2025-11-25T10:27:20.221523",
+  "tests_run": 7,
+  "failures": 1,
+  "errors": 0,
+  "success": false,
+  "failures_detail": [
+    [
+      "test_metrics_exist (__main__.TestModelPerformance.test_metrics_exist)",
+      "Traceback (most recent call last):\n  File \"D:\\codex\\datamaster\\senai\\gran_prix\\scripts\\ml_market_intelligence\\test_suite.py\", line 98, in test_metrics_exist\n    self.assertTrue(\n    ~~~~~~~~~~~~~~~^\n        has_metrics,\n        ^^^^^^^^^^^^\n        f\"Dataset {ds_name} has no metrics\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: False is not true : Dataset zenodo_broadband_brazil has no metrics\n"
+    ]
+  ],
+  "errors_detail": []
+}

@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hierarchical Features - Demand Analytics</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --color-white: rgba(255, 255, 255, 1);
+      --color-black: rgba(0, 0, 0, 1);
+      --color-cream-50: rgba(252, 252, 249, 1);
+      --color-cream-100: rgba(255, 255, 253, 1);
+      --color-gray-200: rgba(245, 245, 245, 1);
+      --color-gray-300: rgba(167, 169, 169, 1);
+      --color-gray-400: rgba(119, 124, 124, 1);
+      --color-slate-500: rgba(98, 108, 113, 1);
+      --color-brown-600: rgba(94, 82, 64, 1);
+      --color-charcoal-700: rgba(31, 33, 33, 1);
+      --color-charcoal-800: rgba(38, 40, 40, 1);
+      --color-slate-900: rgba(19, 52, 59, 1);
+      --color-teal-300: rgba(50, 184, 198, 1);
+      --color-teal-400: rgba(45, 166, 178, 1);
+      --color-teal-500: rgba(33, 128, 141, 1);
+      --color-teal-600: rgba(29, 116, 128, 1);
+      --color-teal-700: rgba(26, 104, 115, 1);
+      --color-red-400: rgba(255, 84, 89, 1);
+      --color-red-500: rgba(192, 21, 47, 1);
+      --color-orange-400: rgba(230, 129, 97, 1);
+      --color-orange-500: rgba(168, 75, 47, 1);
+      --color-green-500: rgba(34, 197, 94, 1);
+
+      --color-background: var(--color-charcoal-700);
+      --color-surface: var(--color-charcoal-800);
+      --color-text: var(--color-gray-200);
+      --color-text-secondary: rgba(167, 169, 169, 0.7);
+      --color-primary: var(--color-teal-300);
+      --color-border: rgba(119, 124, 124, 0.3);
+      --color-focus-ring: rgba(50, 184, 198, 0.4);
+
+      --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-family-mono: 'Monaco', 'Menlo', monospace;
+      --space-8: 8px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+      --radius-base: 8px;
+      --radius-lg: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-family-base);
+      background: var(--color-background);
+      color: var(--color-text);
+      margin: 0;
+      padding: var(--space-16);
+      line-height: 1.5;
+    }
+
+    .header {
+      margin-bottom: var(--space-32);
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: var(--space-24);
+    }
+
+    .header h1 {
+      margin: 0 0 var(--space-8) 0;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .header p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: 14px;
+    }
+
+    .narrative-box {
+      background: rgba(50, 184, 198, 0.08);
+      border-left: 4px solid var(--color-primary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-20);
+      margin-bottom: var(--space-32);
+      line-height: 1.8;
+    }
+
+    .narrative-box h3 {
+      margin: 0 0 var(--space-12) 0;
+      color: var(--color-primary);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .narrative-box p {
+      margin: 0 0 var(--space-12) 0;
+      color: var(--color-text);
+      font-size: 13px;
+    }
+
+    .narrative-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-red {
+      color: var(--color-red-400);
+      font-weight: 600;
+    }
+
+    .highlight-green {
+      color: var(--color-green-500);
+      font-weight: 600;
+    }
+
+    /* AGGREGATION TABS */
+    .tabs-container {
+      display: flex;
+      gap: var(--space-12);
+      margin-bottom: var(--space-24);
+      border-bottom: 1px solid var(--color-border);
+      flex-wrap: wrap;
+    }
+
+    .tab-button {
+      padding: var(--space-12) var(--space-20);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+      bottom: -1px;
+    }
+
+    .tab-button:hover {
+      color: var(--color-primary);
+    }
+
+    .tab-button.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+
+    /* SUMMARY BANNER */
+    .summary-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-16);
+      margin-bottom: var(--space-32);
+    }
+
+    .metric-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-16);
+      position: relative;
+      cursor: help;
+      transition: all 0.3s ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 12px rgba(50, 184, 198, 0.2);
+    }
+
+    .metric-card .label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-8);
+      letter-spacing: 0.5px;
+    }
+
+    .metric-card .value {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-4);
+    }
+
+    .metric-card .unit {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+    }
+
+    .tooltip-icon {
+      position: absolute;
+      top: var(--space-12);
+      right: var(--space-12);
+      width: 18px;
+      height: 18px;
+      background: rgba(50, 184, 198, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--color-primary);
+      font-weight: bold;
+    }
+
+    .metric-card:hover .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .tooltip-text {
+      visibility: hidden;
+      opacity: 0;
+      background: var(--color-charcoal-700);
+      color: var(--color-text);
+      text-align: center;
+      border-radius: var(--radius-base);
+      padding: var(--space-12);
+      position: absolute;
+      z-index: 1000;
+      bottom: -70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      font-size: 11px;
+      border: 1px solid var(--color-primary);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* CHARTS GRID */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: var(--space-24);
+      margin-bottom: var(--space-32);
+    }
+
+    .chart-container {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-20);
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: var(--space-16);
+      color: var(--color-text);
+    }
+
+    .chart-canvas {
+      max-height: 300px;
+      position: relative;
+    }
+
+    /* VARIANCE TABLE */
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: var(--space-32) 0 var(--space-16) 0;
+      color: var(--color-text);
+      border-bottom: 2px solid var(--color-primary);
+      padding-bottom: var(--space-12);
+    }
+
+    .table-container {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-32);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table thead {
+      background: rgba(50, 184, 198, 0.1);
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    .table th {
+      padding: var(--space-12) var(--space-16);
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .table th:hover {
+      background: rgba(50, 184, 198, 0.15);
+    }
+
+    .table td {
+      padding: var(--space-12) var(--space-16);
+      border-bottom: 1px solid var(--color-border);
+      font-size: 12px;
+    }
+
+    .table tbody tr:hover {
+      background: rgba(50, 184, 198, 0.05);
+      cursor: pointer;
+    }
+
+    .table tbody tr.row-variance-high {
+      background: rgba(255, 84, 89, 0.05);
+    }
+
+    .variance-positive {
+      color: var(--color-orange-400);
+      font-weight: 600;
+    }
+
+    .variance-negative {
+      color: var(--color-green-500);
+      font-weight: 600;
+    }
+
+    .risk-high { color: var(--color-red-400); }
+    .risk-medium { color: var(--color-orange-400); }
+    .risk-low { color: var(--color-green-500); }
+
+    /* INSIGHTS CAROUSEL */
+    .insights-carousel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-24);
+      margin-bottom: var(--space-32);
+    }
+
+    .carousel-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: var(--space-16);
+      color: var(--color-primary);
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-16);
+    }
+
+    .carousel-nav {
+      display: flex;
+      gap: var(--space-8);
+    }
+
+    .carousel-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(50, 184, 198, 0.2);
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary);
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-btn:hover {
+      background: var(--color-primary);
+      color: var(--color-charcoal-700);
+    }
+
+    .insight-card {
+      background: rgba(50, 184, 198, 0.08);
+      border-left: 4px solid var(--color-primary);
+      padding: var(--space-16);
+      border-radius: var(--radius-base);
+    }
+
+    .insight-title {
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-8);
+      font-size: 13px;
+    }
+
+    .insight-description {
+      font-size: 12px;
+      color: var(--color-text);
+      margin-bottom: var(--space-8);
+    }
+
+    .insight-recommendation {
+      font-size: 12px;
+      color: var(--color-teal-300);
+      font-weight: 500;
+    }
+
+    /* DRILL DOWN PANEL */
+    .drilldown-panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-20);
+      margin-bottom: var(--space-32);
+    }
+
+    .drilldown-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-16);
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: var(--space-16);
+    }
+
+    .drilldown-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .drilldown-breadcrumb {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+    }
+
+    .children-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: var(--space-16);
+    }
+
+    .child-card {
+      background: rgba(50, 184, 198, 0.05);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      padding: var(--space-12);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .child-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 2px 8px rgba(50, 184, 198, 0.15);
+    }
+
+    .child-name {
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-8);
+      font-size: 12px;
+    }
+
+    .child-metric {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      margin-bottom: var(--space-4);
+      color: var(--color-text-secondary);
+    }
+
+    .child-value {
+      color: var(--color-text);
+      font-weight: 500;
+    }
+
+    /* CRITICAL PATH */
+    .critical-path-container {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-20);
+      margin-bottom: var(--space-32);
+    }
+
+    .critical-path-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: var(--space-16);
+      color: var(--color-primary);
+    }
+
+    .path-flow {
+      display: flex;
+      align-items: center;
+      gap: var(--space-12);
+      flex-wrap: wrap;
+    }
+
+    .path-node {
+      background: rgba(50, 184, 198, 0.15);
+      border: 1px solid var(--color-primary);
+      border-radius: var(--radius-base);
+      padding: var(--space-12);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-primary);
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .path-arrow {
+      color: var(--color-primary);
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* NAVIGATION CTA */
+    .navigation-cta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-16);
+      margin-bottom: var(--space-32);
+    }
+
+    .cta-button {
+      background: var(--color-surface);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-16);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .cta-button:hover {
+      background: rgba(50, 184, 198, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .cta-icon {
+      font-size: 24px;
+      margin-bottom: var(--space-8);
+    }
+
+    .cta-text {
+      color: var(--color-primary);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .cta-subtext {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      margin-top: var(--space-8);
+    }
+
+    @media (max-width: 768px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-banner {
+        grid-template-columns: 1fr;
+      }
+      .children-grid {
+        grid-template-columns: 1fr;
+      }
+      .path-flow {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>📊 Features Hierárquicas</h1>
+    <p>Análise multi-nível de demanda: Família → Site/Torre → Fornecedor</p>
+  </div>
+
+  <!-- NARRATIVE: SITUATION OVERVIEW -->
+  <div class="narrative-box">
+    <h3>📈 Situação Geral - Análise Hierárquica em Foco</h3>
+    <p>
+      <strong>Demanda total agregada: 12.450 un</strong>, com variância de <span class="highlight-red">+18% vs. previsão</span>. 
+      <strong>Conectores mostram volatilidade crítica</strong> (+25% em Salvador Centro) impulsionada por manutenção emergencial pós-tempestade. 
+      <strong>Fornecedor A apresenta lead time crescente</strong> (+3 dias), amplificando risco de SLA em 2.8%.
+    </p>
+    <p>
+      <strong>Insights Operacionais:</strong> Drill-down revela que <span class="highlight-red">3 torres (Salvador Centro, Recife Norte, Belo Horizonte Oeste)</span> 
+      representam 62% da variância. Ativar buffer stock de 30% reduz risco de violação. Considerar fornecedor backup para conectores.
+    </p>
+  </div>
+
+  <!-- AGGREGATION TABS -->
+  <div class="tabs-container">
+    <button class="tab-button active" onclick="switchTab('family')">📦 Por Família</button>
+    <button class="tab-button" onclick="switchTab('site')">🏢 Por Site/Torre</button>
+    <button class="tab-button" onclick="switchTab('supplier')">🤝 Por Fornecedor</button>
+  </div>
+
+  <!-- SUMMARY METRICS -->
+  <div class="summary-banner">
+    <div class="metric-card">
+      <div class="tooltip-icon">?</div>
+      <div class="label">Demanda Total</div>
+      <div class="value">12,450</div>
+      <div class="unit">unidades | Período: 30d</div>
+      <div class="tooltip-text"><strong>Demanda agregada</strong> de todos os níveis da hierarquia para o período.</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="tooltip-icon">?</div>
+      <div class="label">Variância Top-Level</div>
+      <div class="value" style="color: var(--color-orange-400);">+18%</div>
+      <div class="unit">vs. Previsão | Alerta</div>
+      <div class="tooltip-text"><strong>Divergência</strong> entre previsão e realização. >15% indica anomalia significativa.</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="tooltip-icon">?</div>
+      <div class="label">Torres Críticas</div>
+      <div class="value">3</div>
+      <div class="unit">de 18 | 62% da variância</div>
+      <div class="tooltip-text"><strong>Hotspots identificados</strong> que concentram volatilidade. Foco em mitigação.</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="tooltip-icon">?</div>
+      <div class="label">Impacto SLA</div>
+      <div class="value" style="color: var(--color-red-400);">2.8%</div>
+      <div class="unit">Risco de Violação | Crítico</div>
+      <div class="tooltip-text"><strong>Risco de SLA</strong> propagado hierarquicamente: lead time + demanda.</div>
+    </div>
+  </div>
+
+  <!-- CHARTS SECTION -->
+  <div class="section-title">📊 Gráficos de Demanda vs. Previsão</div>
+  <div class="charts-grid">
+    <div class="chart-container">
+      <div class="chart-title">Demanda vs. Previsão por Família</div>
+      <div class="chart-canvas">
+        <canvas id="familyChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-title">Variância por Nível Hierárquico (%)</div>
+      <div class="chart-canvas">
+        <canvas id="varianceChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- VARIANCE TABLE -->
+  <div class="section-title">📋 Tabela de Variância e Impacto SLA</div>
+  <div class="table-container">
+    <table class="table" id="varianceTable">
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)">Nome</th>
+          <th onclick="sortTable(1)">Nível</th>
+          <th onclick="sortTable(2)">Demanda</th>
+          <th onclick="sortTable(3)">Previsão</th>
+          <th onclick="sortTable(4)">Variância %</th>
+          <th onclick="sortTable(5)">Impacto SLA %</th>
+          <th>Risco</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <!-- Will be populated by JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- INSIGHTS CAROUSEL -->
+  <div class="insights-carousel">
+    <div class="carousel-controls">
+      <div class="carousel-title">💡 Insights Operacionais</div>
+      <div class="carousel-nav">
+        <button class="carousel-btn" onclick="prevInsight()">←</button>
+        <span id="carouselIndicator" style="color: var(--color-text-secondary); font-size: 12px; min-width: 40px; text-align: center;"></span>
+        <button class="carousel-btn" onclick="nextInsight()">→</button>
+      </div>
+    </div>
+    <div id="insightCard" class="insight-card">
+      <!-- Will be populated by JS -->
+    </div>
+  </div>
+
+  <!-- CRITICAL PATH -->
+  <div class="critical-path-container">
+    <div class="critical-path-title">🔗 Caminho Crítico - Propagação de Risco</div>
+    <div class="path-flow" id="criticalPath">
+      <!-- Will be populated by JS -->
+    </div>
+  </div>
+
+  <!-- DRILL DOWN PANEL -->
+  <div class="drilldown-panel" id="drilldownPanel" style="display: none;">
+    <div class="drilldown-header">
+      <div>
+        <div class="drilldown-title" id="drilldownTitle">Detalhes - Selecionado</div>
+        <div class="drilldown-breadcrumb" id="drilldownBreadcrumb"></div>
+      </div>
+      <button onclick="closeDrilldown()" style="background: none; border: none; color: var(--color-primary); cursor: pointer; font-size: 16px;">×</button>
+    </div>
+    <div class="children-grid" id="childrenGrid">
+      <!-- Will be populated by JS -->
+    </div>
+  </div>
+
+  <!-- NAVIGATION CTA -->
+  <div class="section-title">🔗 Explorar Relacionados</div>
+  <div class="navigation-cta">
+    <div class="cta-button" onclick="navigateTo('lead-time')">
+      <div class="cta-icon">⏱️</div>
+      <div class="cta-text">Lead Time Analysis</div>
+      <div class="cta-subtext">Investigar impacto de fornecedores no lead time</div>
+    </div>
+    <div class="cta-button" onclick="navigateTo('sla')">
+      <div class="cta-icon">🎯</div>
+      <div class="cta-text">SLA Dashboard</div>
+      <div class="cta-subtext">Monitorar risco de penalidades contratuais</div>
+    </div>
+    <div class="cta-button" onclick="navigateTo('clustering')">
+      <div class="cta-icon">🗂️</div>
+      <div class="cta-text">Clustering & Segmentação</div>
+      <div class="cta-subtext">Agrupar padrões de demanda similares</div>
+    </div>
+  </div>
+
+  <script>
+    // MOCK PAYLOAD
+    const mockPayload = {
+      nodes: [
+        // FAMILIES
+        { level: 'family', id: 'f1', name: 'Conectores', parentId: null, demand: 4800, forecast: 3850, variancePct: 24.6, slaImpact: 3.2 },
+        { level: 'family', id: 'f2', name: 'Cabos', parentId: null, demand: 3500, forecast: 3200, variancePct: 9.4, slaImpact: 1.5 },
+        { level: 'family', id: 'f3', name: 'Refrigeração', parentId: null, demand: 4150, forecast: 4100, variancePct: 1.2, slaImpact: 0.8 },
+        
+        // SITES - Conectores
+        { level: 'site', id: 's1', name: 'Salvador Centro', parentId: 'f1', demand: 1800, forecast: 1440, variancePct: 25.0, slaImpact: 2.8 },
+        { level: 'site', id: 's2', name: 'Salvador Norte', parentId: 'f1', demand: 1200, forecast: 1080, variancePct: 11.1, slaImpact: 1.2 },
+        { level: 'site', id: 's3', name: 'Recife Norte', parentId: 'f1', demand: 1100, forecast: 1000, variancePct: 10.0, slaImpact: 0.9 },
+        { level: 'site', id: 's4', name: 'Belo Horizonte Oeste', parentId: 'f1', demand: 700, forecast: 330, variancePct: 112.1, slaImpact: 3.5 },
+        
+        // SITES - Cabos
+        { level: 'site', id: 's5', name: 'Salvador Centro', parentId: 'f2', demand: 1200, forecast: 1100, variancePct: 9.1, slaImpact: 1.2 },
+        { level: 'site', id: 's6', name: 'Recife Norte', parentId: 'f2', demand: 1100, forecast: 1000, variancePct: 10.0, slaImpact: 1.3 },
+        { level: 'site', id: 's7', name: 'Belo Horizonte Oeste', parentId: 'f2', demand: 1200, forecast: 1100, variancePct: 9.1, slaImpact: 1.0 },
+        
+        // SITES - Refrigeração
+        { level: 'site', id: 's8', name: 'Salvador Centro', parentId: 'f3', demand: 1800, forecast: 1900, variancePct: -5.3, slaImpact: 0.5 },
+        { level: 'site', id: 's9', name: 'Salvador Norte', parentId: 'f3', demand: 1200, forecast: 1200, variancePct: 0.0, slaImpact: 0.3 },
+        { level: 'site', id: 's10', name: 'Recife Norte', parentId: 'f3', demand: 1150, forecast: 1000, variancePct: 15.0, slaImpact: 1.5 },
+        
+        // SUPPLIERS
+        { level: 'supplier', id: 'sup1', name: 'Supplier A', parentId: 'f1', demand: 4800, forecast: 4500, variancePct: 6.7, slaImpact: 2.1 },
+        { level: 'supplier', id: 'sup2', name: 'Supplier B', parentId: 'f1', demand: 1800, forecast: 1600, variancePct: 12.5, slaImpact: 1.8 },
+        { level: 'supplier', id: 'sup3', name: 'Supplier C', parentId: 'f2', demand: 3500, forecast: 3200, variancePct: 9.4, slaImpact: 1.5 },
+        { level: 'supplier', id: 'sup4', name: 'Supplier A', parentId: 'f3', demand: 2500, forecast: 2450, variancePct: 2.0, slaImpact: 0.8 },
+        { level: 'supplier', id: 'sup5', name: 'Supplier B', parentId: 'f3', demand: 1650, forecast: 1650, variancePct: 0.0, slaImpact: 0.8 }
+      ],
+      insights: [
+        {
+          level: 'family',
+          title: '🔌 Conectores em Volatilidade Crítica',
+          description: 'Família Conectores apresenta variância de +24.6% vs previsão, impulsionada por manutenção emergencial em Salvador Centro (+25%). Lead time de Supplier A aumentou +3 dias.',
+          recommendation: 'Aumentar buffer stock em 30% (360 un adicionais). Ativar Supplier B como backup imediato. Revisar SLA com clientes afetados.'
+        },
+        {
+          level: 'site',
+          title: '🚨 Salvador Centro - Hotspot de Demanda',
+          description: 'Torre apresenta +25% de demanda acima da previsão em Conectores e Refrigeração (-5.3%, oversupply). Padrão sazonal mascarado por tempestade em 18-22/11.',
+          recommendation: 'Redistribuir refrigeração para Salvador Norte (supply +1.2K un). Manter conectores em alta prontidão por 14 dias. Monitorar clima.'
+        },
+        {
+          level: 'supplier',
+          title: '⚠️ Supplier A - Lead Time Crítico',
+          description: 'Lead time crescente (+3 dias) para conectores impacta 40% do portfólio. Confiabilidade em queda (histórico: 62% vs 88% esperado). Backlog de 6 pedidos.',
+          recommendation: 'Renegociar SLA + penalidades com Supplier A. Mover 30% de volume para Supplier B. Ativar fornecedor terciário em 48h.'
+        },
+        {
+          level: 'family',
+          title: '✅ Refrigeração - Situação Controlada',
+          description: 'Variância baixa (+1.2%) e distribuição balanceada entre sites. Demanda previsível com padrão sazonal estável. SLA impact mínimo (0.8%).',
+          recommendation: 'Manter estratégia atual. Oportunidade: Otimizar estoque em Salvador Centro (transferir 200 un para Recife Norte).'
+        }
+      ],
+      summary: {
+        totalDemand: 12450,
+        varianceTopLevel: 18.2,
+        criticalPath: ['Conectores', 'Salvador Centro', 'Supplier A'],
+        narrative: 'Demanda agregada 12,450 un. Conectores mostram +24.6% variância crítica. Salvador Centro e Belo Horizonte Oeste são hotspots de volatilidade. Supplier A em risco elevado.'
+      }
+    };
+
+    let currentTab = 'family';
+    let currentInsightIdx = 0;
+    let currentDrilldownNode = null;
+    let sortColumn = -1;
+    let sortAscending = true;
+
+    // Initialize
+    function init() {
+      populateTable();
+      updateInsightCard();
+      updateCriticalPath();
+      initCharts();
+    }
+
+    // TAB SWITCHING
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      populateTable();
+      initCharts();
+    }
+
+    // TABLE POPULATION & SORTING
+    function populateTable() {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+      let filtered = mockPayload.nodes.filter(n => n.level === currentTab);
+      
+      if (sortColumn >= 0) {
+        filtered.sort((a, b) => {
+          let aVal = Object.values(a)[sortColumn];
+          let bVal = Object.values(b)[sortColumn];
+          return sortAscending ? (aVal > bVal ? 1 : -1) : (aVal < bVal ? 1 : -1);
+        });
+      }
+
+      filtered.forEach(node => {
+        const row = document.createElement('tr');
+        if (Math.abs(node.variancePct) > 15) row.classList.add('row-variance-high');
+        
+        const varianceClass = node.variancePct > 0 ? 'variance-positive' : 'variance-negative';
+        const riskClass = node.slaImpact > 2.5 ? 'risk-high' : node.slaImpact > 1.5 ? 'risk-medium' : 'risk-low';
+        const riskLabel = node.slaImpact > 2.5 ? '🔴 Alto' : node.slaImpact > 1.5 ? '🟡 Médio' : '🟢 Baixo';
+
+        row.innerHTML = `
+          <td style="cursor: pointer; color: var(--color-primary); font-weight: 600;" onclick="drilldown('${node.id}', '${node.name}')">${node.name}</td>
+          <td>${node.level.charAt(0).toUpperCase() + node.level.slice(1)}</td>
+          <td>${node.demand.toLocaleString()}</td>
+          <td>${node.forecast.toLocaleString()}</td>
+          <td class="${varianceClass}">${node.variancePct > 0 ? '+' : ''}${node.variancePct.toFixed(1)}%</td>
+          <td>${node.slaImpact.toFixed(2)}%</td>
+          <td class="${riskClass}">${riskLabel}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function sortTable(col) {
+      sortColumn = col;
+      sortAscending = !sortAscending;
+      populateTable();
+    }
+
+    // INSIGHTS CAROUSEL
+    function updateInsightCard() {
+      const insight = mockPayload.insights[currentInsightIdx];
+      const card = document.getElementById('insightCard');
+      card.innerHTML = `
+        <div class="insight-title">${insight.title}</div>
+        <div class="insight-description">${insight.description}</div>
+        <div class="insight-recommendation"><strong>💡 Recomendação:</strong> ${insight.recommendation}</div>
+      `;
+      document.getElementById('carouselIndicator').textContent = `${currentInsightIdx + 1} / ${mockPayload.insights.length}`;
+    }
+
+    function nextInsight() {
+      currentInsightIdx = (currentInsightIdx + 1) % mockPayload.insights.length;
+      updateInsightCard();
+    }
+
+    function prevInsight() {
+      currentInsightIdx = (currentInsightIdx - 1 + mockPayload.insights.length) % mockPayload.insights.length;
+      updateInsightCard();
+    }
+
+    // CRITICAL PATH
+    function updateCriticalPath() {
+      const path = mockPayload.summary.criticalPath;
+      const container = document.getElementById('criticalPath');
+      container.innerHTML = path.map((node, idx) => `
+        <div class="path-node">${node}</div>
+        ${idx < path.length - 1 ? '<div class="path-arrow">→</div>' : ''}
+      `).join('');
+    }
+
+    // DRILL DOWN
+    function drilldown(nodeId, nodeName) {
+      currentDrilldownNode = nodeId;
+      const node = mockPayload.nodes.find(n => n.id === nodeId);
+      const children = mockPayload.nodes.filter(n => n.parentId === nodeId);
+      
+      document.getElementById('drilldownPanel').style.display = 'block';
+      document.getElementById('drilldownTitle').textContent = `📍 ${nodeName}`;
+      document.getElementById('drilldownBreadcrumb').textContent = `Demanda: ${node.demand} un | Variância: ${node.variancePct.toFixed(1)}% | SLA Impact: ${node.slaImpact.toFixed(2)}%`;
+      
+      const grid = document.getElementById('childrenGrid');
+      grid.innerHTML = children.map(child => `
+        <div class="child-card" onclick="drilldown('${child.id}', '${child.name}')">
+          <div class="child-name">${child.name}</div>
+          <div class="child-metric">
+            <span>Demanda:</span>
+            <span class="child-value">${child.demand}</span>
+          </div>
+          <div class="child-metric">
+            <span>Previsão:</span>
+            <span class="child-value">${child.forecast}</span>
+          </div>
+          <div class="child-metric">
+            <span>Variância:</span>
+            <span class="child-value" style="color: ${child.variancePct > 0 ? 'var(--color-orange-400)' : 'var(--color-green-500)'}">${child.variancePct > 0 ? '+' : ''}${child.variancePct.toFixed(1)}%</span>
+          </div>
+        </div>
+      `).join('');
+      
+      window.scrollTo({ top: document.getElementById('drilldownPanel').offsetTop - 200, behavior: 'smooth' });
+    }
+
+    function closeDrilldown() {
+      document.getElementById('drilldownPanel').style.display = 'none';
+    }
+
+    // NAVIGATION
+    function navigateTo(feature) {
+      alert(`Navigating to /features/${feature}`);
+    }
+
+    // CHARTS
+    function initCharts() {
+      const familyCtx = document.getElementById('familyChart');
+      if (familyCtx) familyCtx.parentElement.parentElement.remove();
+      
+      // Recreate chart containers
+      const chartsGrid = document.querySelector('.charts-grid');
+      if (chartsGrid) {
+        chartsGrid.innerHTML = `
+          <div class="chart-container">
+            <div class="chart-title">Demanda vs. Previsão por ${currentTab === 'family' ? 'Família' : currentTab === 'site' ? 'Site' : 'Fornecedor'}</div>
+            <div class="chart-canvas"><canvas id="familyChart"></canvas></div>
+          </div>
+          <div class="chart-container">
+            <div class="chart-title">Variância por Nível Hierárquico (%)</div>
+            <div class="chart-canvas"><canvas id="varianceChart"></canvas></div>
+          </div>
+        `;
+
+        let filtered = mockPayload.nodes.filter(n => n.level === currentTab);
+        
+        const familyChart = new Chart(document.getElementById('familyChart'), {
+          type: 'bar',
+          data: {
+            labels: filtered.map(n => n.name),
+            datasets: [
+              {
+                label: 'Demanda Real',
+                data: filtered.map(n => n.demand),
+                backgroundColor: 'rgba(50, 184, 198, 0.7)',
+                borderColor: 'rgba(50, 184, 198, 1)',
+                borderWidth: 1
+              },
+              {
+                label: 'Previsão',
+                data: filtered.map(n => n.forecast),
+                backgroundColor: 'rgba(230, 129, 97, 0.7)',
+                borderColor: 'rgba(230, 129, 97, 1)',
+                borderWidth: 1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            scales: {
+              y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } },
+              x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.1)' } }
+            },
+            plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } }
+          }
+        });
+
+        const varianceChart = new Chart(document.getElementById('varianceChart'), {
+          type: 'bar',
+          data: {
+            labels: filtered.map(n => n.name),
+            datasets: [{
+              label: 'Variância %',
+              data: filtered.map(n => n.variancePct),
+              backgroundColor: filtered.map(n => n.variancePct > 15 ? 'rgba(255, 84, 89, 0.7)' : n.variancePct < -15 ? 'rgba(34, 197, 94, 0.7)' : 'rgba(230, 129, 97, 0.7)'),
+              borderColor: filtered.map(n => n.variancePct > 15 ? 'rgba(192, 21, 47, 1)' : n.variancePct < -15 ? 'rgba(21, 128, 61, 1)' : 'rgba(168, 75, 47, 1)'),
+              borderWidth: 1
+            }]
+          },
+          options: {
+            indexAxis: undefined,
+            responsive: true,
+            maintainAspectRatio: true,
+            scales: {
+              y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } },
+              x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.1)' } }
+            },
+            plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } }
+          }
+        });
+      }
+    }
+
+    // Initialize on load
+    init();
+  </script>
+
+</body>
+</html>

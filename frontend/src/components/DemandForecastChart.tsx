@@ -11,8 +11,8 @@ interface DemandForecastChartProps {
 const DemandForecastChart: React.FC<DemandForecastChartProps> = ({ data }) => {
   return (
     <Card className="h-full">
-      <h3 className="text-xl font-bold text-brand-lightest-slate mb-4">Previsão de Demanda (Últimos 30 Dias)</h3>
-      <div className="h-96">
+      <h3 className="text-lg font-bold text-brand-lightest-slate mb-3">Previsão de Demanda (Últimos 30 Dias)</h3>
+      <div className="h-80">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
             <defs>

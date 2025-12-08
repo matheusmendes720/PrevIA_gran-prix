@@ -1,0 +1,350 @@
+{
+  "phase": "phase_3_complete",
+  "start_time": "2025-11-25T05:19:13.109736",
+  "datasets": {
+    "brazilian_demand_factors": {
+      "status": "SUCCESS",
+      "arima_status": "SUCCESS",
+      "reorder_point": {
+        "reorder_point": 17.743838347282477,
+        "safety_stock": 2.6005050139491424,
+        "expected_demand_lt": 15.143333333333334,
+        "avg_daily_demand": 1.0816666666666668,
+        "lead_time_days": 14,
+        "service_level": 0.95,
+        "method": "uncertainty_based"
+      },
+      "arima_metrics": {
+        "mae": 0.12999999998664796,
+        "rmse": 0.1774823934819547,
+        "mape": 10.549450548274638,
+        "r2": -1.1575342463070815
+      },
+      "arima_forecast_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\forecasts\\brazilian_demand_factors_arima_forecast.csv",
+      "rows_total": 2192,
+      "rows_train": 1753,
+      "rows_test": 439,
+      "value_column": "quantity",
+      "value_mean": 1.1012317518248176,
+      "value_std": 0.15074994979093198,
+      "processed_data_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\processed_data\\brazilian_demand_factors_processed.csv"
+    },
+    "brazilian_fiber_structured": {
+      "status": "SUCCESS",
+      "arima_status": "SUCCESS",
+      "reorder_point": {
+        "reorder_point": 480.7042156620075,
+        "safety_stock": 67.90021566200755,
+        "expected_demand_lt": 412.804,
+        "avg_daily_demand": 29.485999999999997,
+        "lead_time_days": 14,
+        "service_level": 0.95,
+        "method": "uncertainty_based"
+      },
+      "arima_metrics": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "mape": 0.0,
+        "r2": 1.0
+      },
+      "arima_forecast_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\forecasts\\brazilian_fiber_structured_arima_forecast.csv",
+      "rows_total": 100,
+      "rows_train": 1389,
+      "rows_test": 348,
+      "value_column": "quantity",
+      "value_mean": 24.66926885434657,
+      "value_std": 5.61288888933427,
+      "processed_data_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\processed_data\\brazilian_fiber_structured_processed.csv"
+    },
+    "brazilian_iot_structured": {
+      "status": "SUCCESS",
+      "arima_status": "SUCCESS",
+      "reorder_point": {
+        "reorder_point": 697.6179594404383,
+        "safety_stock": 99.06195944043853,
+        "expected_demand_lt": 598.5559999999998,
+        "avg_daily_demand": 42.753999999999984,
+        "lead_time_days": 14,
+        "service_level": 0.95,
+        "method": "uncertainty_based"
+      },
+      "arima_metrics": {
+        "mae": 1.3219999999999998,
+        "rmse": 2.9560818662547215,
+        "mape": 2.862091361766616,
+        "r2": -0.25
+      },
+      "arima_forecast_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\forecasts\\brazilian_iot_structured_arima_forecast.csv",
+      "rows_total": 60,
+      "rows_train": 1437,
+      "rows_test": 360,
+      "value_column": "quantity",
+      "value_mean": 36.981480244852534,
+      "value_std": 6.61696911077877,
+      "processed_data_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\processed_data\\brazilian_iot_structured_processed.csv"
+    },
+    "brazilian_operators_structured": {
+      "status": "SUCCESS",
+      "arima_status": "SUCCESS",
+      "reorder_point": {
+        "reorder_point": 1251.108271172224,
+        "safety_stock": 176.74827117222426,
+        "expected_demand_lt": 1074.3599999999997,
+        "avg_daily_demand": 76.73999999999998,
+        "lead_time_days": 14,
+        "service_level": 0.95,
+        "method": "uncertainty_based"
+      },
+      "arima_metrics": {
+        "mae": 1.1666666666666714,
+        "rmse": 1.2780193008453926,
+        "mape": 1.544231193470114,
+        "r2": -5.0
+      },
+      "arima_forecast_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\forecasts\\brazilian_operators_structured_arima_forecast.csv",
+      "rows_total": 288,
+      "rows_train": 1729,
+      "rows_test": 433,
+      "value_column": "quantity",
+      "value_mean": 74.12305735430157,
+      "value_std": 1.9782643628573153,
+      "processed_data_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\processed_data\\brazilian_operators_structured_processed.csv"
+    },
+    "github_network_fault": {
+      "status": "SKIPPED",
+      "arima_status": "SKIPPED",
+      "reorder_point": {
+        "method": "none"
+      },
+      "error": "Value column has no variation"
+    },
+    "kaggle_cloud_supply_chain": {
+      "status": "SUCCESS",
+      "arima_status": "SUCCESS",
+      "reorder_point": {
+        "reorder_point": 1019.7180196132949,
+        "safety_stock": 148.6876492429247,
+        "expected_demand_lt": 871.0303703703703,
+        "avg_daily_demand": 62.21645502645502,
+        "lead_time_days": 14,
+        "service_level": 0.95,
+        "method": "uncertainty_based"
+      },
+      "arima_metrics": {
+        "mae": 6.1739061130384805,
+        "rmse": 7.936898246327193,
+        "mape": 9.476588657131005,
+        "r2": -0.012990061624496674
+      },
+      "arima_forecast_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\forecasts\\kaggle_cloud_supply_chain_arima_forecast.csv",
+      "rows_total": 1530,
+      "rows_train": 144,
+      "rows_test": 36,
+      "value_column": "quantity",
+      "value_mean": 63.11736111111111,
+      "value_std": 7.358324992046323,
+      "processed_data_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\processed_data\\kaggle_cloud_supply_chain_processed.csv"
+    },
+    "kaggle_daily_demand": {
+      "status": "SKIPPED",
+      "arima_status": "SKIPPED",
+      "reorder_point": {
+        "method": "none"
+      },
+      "error": "Insufficient data after TS prep: 1 rows"
+    },
+    "kaggle_equipment_failure": {
+      "status": "SKIPPED",
+      "arima_status": "SKIPPED",
+      "reorder_point": {
+        "method": "none"
+      },
+      "error": "Value column has no variation"
+    },
+    "kaggle_logistics_warehouse": {
+      "status": "SUCCESS",
+      "arima_status": "SUCCESS",
+      "reorder_point": {
+        "reorder_point": 415.241843553325,
+        "safety_stock": 64.58564306122452,
+        "expected_demand_lt": 350.6562004921005,
+        "avg_daily_demand": 25.046871463721462,
+        "lead_time_days": 14,
+        "service_level": 0.95,
+        "method": "uncertainty_based"
+      },
+      "arima_metrics": {
+        "mae": 2.869822801206804,
+        "rmse": 3.4634263923235733,
+        "mape": 12.420025699750532,
+        "r2": -0.07230599725915088
+      },
+      "arima_forecast_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\forecasts\\kaggle_logistics_warehouse_arima_forecast.csv",
+      "rows_total": 3204,
+      "rows_train": 292,
+      "rows_test": 73,
+      "value_column": "quantity",
+      "value_mean": 25.4390733593629,
+      "value_std": 5.156496076240976,
+      "processed_data_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\processed_data\\kaggle_logistics_warehouse_processed.csv"
+    },
+    "kaggle_retail_inventory": {
+      "status": "SKIPPED",
+      "arima_status": "SKIPPED",
+      "reorder_point": {
+        "method": "none"
+      },
+      "error": "Value column has no variation"
+    },
+    "kaggle_smart_logistics": {
+      "status": "SKIPPED",
+      "arima_status": "SKIPPED",
+      "reorder_point": {
+        "method": "none"
+      },
+      "error": "Value column has no variation"
+    },
+    "kaggle_supply_chain": {
+      "status": "SKIPPED",
+      "arima_status": "SKIPPED",
+      "reorder_point": {
+        "method": "none"
+      },
+      "error": "Value column has no variation"
+    },
+    "kaggle_telecom_network": {
+      "status": "SUCCESS",
+      "arima_status": "SKIPPED",
+      "reorder_point": {
+        "reorder_point": 9226.728457464396,
+        "safety_stock": 1526.4951241310623,
+        "expected_demand_lt": 7700.2333333333345,
+        "avg_daily_demand": 550.0166666666668,
+        "lead_time_days": 14,
+        "service_level": 0.95,
+        "method": "uncertainty_based"
+      },
+      "rows_total": 3605,
+      "rows_train": 24,
+      "rows_test": 7,
+      "value_column": "quantity",
+      "value_mean": 555.4000000000001,
+      "value_std": 138.14622204992315,
+      "processed_data_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\processed_data\\kaggle_telecom_network_processed.csv"
+    },
+    "olist_ecommerce": {
+      "status": "SKIPPED",
+      "arima_status": "SKIPPED",
+      "reorder_point": {
+        "method": "none"
+      },
+      "error": "Value column has no variation"
+    },
+    "test_dataset": {
+      "status": "SUCCESS",
+      "arima_status": "SUCCESS",
+      "reorder_point": {
+        "reorder_point": 123.34558539150441,
+        "safety_stock": 23.478918724837747,
+        "expected_demand_lt": 99.86666666666667,
+        "avg_daily_demand": 7.133333333333334,
+        "lead_time_days": 14,
+        "service_level": 0.95,
+        "method": "uncertainty_based"
+      },
+      "arima_metrics": {
+        "mae": 1.963757242827896,
+        "rmse": 2.292895315810823,
+        "mape": 35.667679774381156,
+        "r2": -0.009091925003303913
+      },
+      "arima_forecast_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\forecasts\\test_dataset_arima_forecast.csv",
+      "rows_total": 730,
+      "rows_train": 584,
+      "rows_test": 146,
+      "value_column": "quantity",
+      "value_mean": 6.928767123287671,
+      "value_std": 2.513146746851136,
+      "processed_data_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\processed_data\\test_dataset_processed.csv"
+    },
+    "zenodo_broadband_brazil": {
+      "status": "SKIPPED",
+      "arima_status": "SKIPPED",
+      "reorder_point": {
+        "method": "none"
+      },
+      "error": "Insufficient data after TS prep: 1 rows"
+    },
+    "zenodo_milan_telecom": {
+      "status": "SUCCESS",
+      "arima_status": "SUCCESS",
+      "reorder_point": {
+        "reorder_point": 213.91505561503607,
+        "safety_stock": 41.99155351316939,
+        "expected_demand_lt": 171.9235021018667,
+        "avg_daily_demand": 12.280250150133334,
+        "lead_time_days": 14,
+        "service_level": 0.95,
+        "method": "uncertainty_based"
+      },
+      "arima_metrics": {
+        "mae": 3.067724058194644,
+        "rmse": 3.801582559073638,
+        "mape": 29.793577125318766,
+        "r2": -1.0489694116686223
+      },
+      "arima_forecast_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\forecasts\\zenodo_milan_telecom_arima_forecast.csv",
+      "rows_total": 115880,
+      "rows_train": 64,
+      "rows_test": 17,
+      "value_column": "quantity",
+      "value_mean": 12.165160193567901,
+      "value_std": 3.9908183382689812,
+      "processed_data_path": "D:\\codex\\datamaster\\senai\\gran_prix\\data\\ml_market_intelligence\\phase_3_complete\\processed_data\\zenodo_milan_telecom_processed.csv"
+    }
+  },
+  "summary": {
+    "total_datasets": 17,
+    "processed": 9,
+    "successful": 9,
+    "failed": 0,
+    "skipped": 8,
+    "success_rate": 0.5294117647058824,
+    "failed_datasets": [],
+    "skipped_datasets": [
+      {
+        "name": "github_network_fault",
+        "error": "Value column has no variation"
+      },
+      {
+        "name": "kaggle_daily_demand",
+        "error": "Insufficient data after TS prep: 1 rows"
+      },
+      {
+        "name": "kaggle_equipment_failure",
+        "error": "Value column has no variation"
+      },
+      {
+        "name": "kaggle_retail_inventory",
+        "error": "Value column has no variation"
+      },
+      {
+        "name": "kaggle_smart_logistics",
+        "error": "Value column has no variation"
+      },
+      {
+        "name": "kaggle_supply_chain",
+        "error": "Value column has no variation"
+      },
+      {
+        "name": "olist_ecommerce",
+        "error": "Value column has no variation"
+      },
+      {
+        "name": "zenodo_broadband_brazil",
+        "error": "Insufficient data after TS prep: 1 rows"
+      }
+    ]
+  },
+  "end_time": "2025-11-25T05:19:14.046680"
+}

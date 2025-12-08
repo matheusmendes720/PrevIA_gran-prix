@@ -1,0 +1,18 @@
+{
+  "datasets_analyzed": 26,
+  "total_mape_improvement": 0,
+  "inventory_savings": -105.7198663677877,
+  "stockout_reduction": -676.6071447538415,
+  "operational_efficiency": -1409.5982182371695,
+  "total_annual_savings": -2191.925229358799,
+  "average_mape": 27.81919643647434,
+  "baseline_mape": 25.0,
+  "mape_improvement": 0,
+  "roi": {
+    "total_savings": -2191.925229358799,
+    "implementation_cost": 50000,
+    "net_benefit": -52191.9252293588,
+    "roi_percent": -104.3838504587176,
+    "payback_period_months": Infinity
+  }
+}

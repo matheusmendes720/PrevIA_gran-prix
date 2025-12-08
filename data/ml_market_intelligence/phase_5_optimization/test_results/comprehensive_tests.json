@@ -1,0 +1,35 @@
+{
+  "timestamp": "2025-11-25T12:04:26.512501",
+  "tests": {
+    "model_import": {
+      "status": "PASSED",
+      "message": "ARIMAModel imported successfully"
+    },
+    "model_initialization": {
+      "status": "PASSED",
+      "message": "ARIMAModel initialized successfully"
+    },
+    "model_fitting": {
+      "status": "PASSED",
+      "message": "Model fit successfully"
+    },
+    "forecast_generation": {
+      "status": "PASSED",
+      "message": "Forecast generated successfully",
+      "forecast_shape": [
+        10,
+        4
+      ]
+    },
+    "data_validation": {
+      "status": "PASSED",
+      "message": "Data validation working correctly"
+    }
+  },
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  }
+}

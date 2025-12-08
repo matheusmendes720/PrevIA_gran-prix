@@ -1,0 +1,25 @@
+{
+  "backups": [
+    {
+      "name": "full_backup_20251125_102720",
+      "timestamp": "2025-11-25T10:27:20.703973",
+      "includes": {
+        "reports": true,
+        "data": true,
+        "models": false
+      },
+      "files": [
+        "reports\\custom_reports",
+        "reports\\data_storytelling",
+        "reports\\benchmarking",
+        "reports\\strategic_recommendations",
+        "reports\\alerts",
+        "data\\phase_1_mvp",
+        "data\\phase_2_expansion",
+        "data\\phase_3_complete",
+        "data\\ml_market_intelligence",
+        "data\\ml_market_intelligence"
+      ]
+    }
+  ]
+}

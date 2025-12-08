@@ -1,0 +1,220 @@
+# ML Market Intelligence - Comprehensive Manual Reports
+
+**Generated:** 2025-11-25  
+**Project:** Nova Corrente - Grand Prix SENAI  
+**Location:** `data/ml_market_intelligence/custom_reports/comprehensive_manual_reports/`
+
+---
+
+## Overview
+
+This directory contains comprehensive manual reports covering all aspects of the ML Market Intelligence pipeline execution, from initial setup through optimization and deployment.
+
+---
+
+## Available Reports
+
+### 1. 📊 Executive Summary Report
+**File:** `executive_summary_report.md`  
+**Best For:** Quick overview, executive presentations, stakeholder updates  
+**Reading Time:** ~10 minutes
+
+**Key Content:**
+- High-level statistics and metrics
+- Phase status summary
+- Key achievements per phase
+- Performance metrics overview
+- Business impact summary
+- Key insights and recommendations
+
+---
+
+### 2. 📈 Phase-by-Phase Analysis Report
+**File:** `phase_analysis_report.md`  
+**Best For:** Detailed phase analysis, project tracking, technical review  
+**Reading Time:** ~20 minutes
+
+**Key Content:**
+- Detailed breakdown of Phase 0-5
+- Success and failure analysis
+- Dataset processing details
+- Metrics per phase
+- Cross-phase analysis
+- Lessons learned
+
+---
+
+### 3. 🔧 Technical Performance Report
+**File:** `technical_performance_report.md`  
+**Best For:** Data scientists, ML engineers, technical teams  
+**Reading Time:** ~25 minutes
+
+**Key Content:**
+- ARIMA model performance analysis
+- Prophet model performance
+- Benchmarking results
+- Dataset performance analysis
+- Forecast accuracy metrics
+- Reorder point analysis
+- Performance optimization
+- Technical recommendations
+
+---
+
+### 4. 💼 Business Impact Report
+**File:** `business_impact_report.md`  
+**Best For:** Business stakeholders, executives, decision makers  
+**Reading Time:** ~15 minutes
+
+**Key Content:**
+- Financial impact analysis
+- ROI analysis and calculations
+- Business metrics breakdown
+- Strategic recommendations
+- Market intelligence insights
+- Business value summary
+
+---
+
+### 5. 📋 Comprehensive Results Report
+**File:** `comprehensive_results_report.md`  
+**Best For:** Complete reference, detailed analysis, documentation  
+**Reading Time:** ~30 minutes
+
+**Key Content:**
+- Complete dataset inventory
+- All forecast results
+- Complete model metrics
+- Complete business metrics
+- System performance metrics
+- Error analysis
+- Success stories
+- Lessons learned
+
+---
+
+### 6. 🗂️ Master Index Report
+**File:** `master_index_report.md`  
+**Best For:** Navigation, quick reference, report discovery  
+**Reading Time:** ~5 minutes
+
+**Key Content:**
+- Navigation guide to all reports
+- Report descriptions and purposes
+- Recommended reading order
+- Quick statistics
+- Report generation details
+
+---
+
+## Quick Start Guide
+
+### For Executives
+1. Start with **Executive Summary Report**
+2. Review **Business Impact Report** for ROI and value
+3. Check **Master Index** for specific topics
+
+### For Technical Teams
+1. Review **Technical Performance Report** for model metrics
+2. Deep dive into **Phase-by-Phase Analysis** for implementation details
+3. Reference **Comprehensive Results Report** for complete data
+
+### For Project Managers
+1. Read **Executive Summary** for overview
+2. Review **Phase-by-Phase Analysis** for progress tracking
+3. Check **Master Index** for specific metrics
+
+---
+
+## Report Statistics
+
+- **Total Reports:** 6 comprehensive reports
+- **Total Datasets Analyzed:** 30
+- **Total Forecasts Generated:** 14
+- **Overall Success Rate:** 46.7%
+- **Average MAPE:** 33.13%
+
+---
+
+## Regenerating Reports
+
+To regenerate all reports with the latest data:
+
+```bash
+python scripts/ml_market_intelligence/generate_comprehensive_manual_reports.py
+```
+
+Reports will be automatically updated in this directory.
+
+---
+
+## Report Structure
+
+All reports follow a consistent structure:
+- **Header:** Generation date, project name, status
+- **Executive Summary:** High-level overview
+- **Detailed Sections:** In-depth analysis
+- **Recommendations:** Actionable insights
+- **Footer:** Generation metadata
+
+---
+
+## Data Sources
+
+Reports are generated from:
+- Phase 0-5 execution results (JSON)
+- Master execution results
+- Complete pipeline results
+- Benchmarking data
+- Business metrics
+- Strategic recommendations
+- AutoML results
+
+---
+
+## Notes
+
+- All reports are in Markdown format for easy viewing
+- Reports can be converted to PDF or HTML using standard tools
+- Data is extracted from JSON result files in the ML Market Intelligence data directory
+- Reports are regenerated automatically when the script is run
+
+---
+
+## Contact
+
+For questions or issues with the reports, refer to:
+- Project documentation: `docs/proj/strategy/ml-market-intelligence-session/`
+- Script source: `scripts/ml_market_intelligence/generate_comprehensive_manual_reports.py`
+
+---
+
+**Last Updated:** 2025-11-25  
+**Generated by:** ML Market Intelligence - Comprehensive Report Generator
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

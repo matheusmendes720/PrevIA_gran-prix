@@ -1,0 +1,125 @@
+{
+  "timestamp": "2025-11-25T10:30:12.676815",
+  "best_models": {
+    "zenodo_broadband_brazil": {
+      "model": "ARIMA",
+      "score": 1.0,
+      "mape": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "r2": 1.0
+    },
+    "brazilian_operators_structured": {
+      "model": "ARIMA",
+      "score": 0.7890868014509428,
+      "mape": 1.544231193470114,
+      "mae": 1.1666666666666714,
+      "rmse": 1.2780193008453926,
+      "r2": -5.0
+    },
+    "kaggle_equipment_failure": {
+      "model": "PROPHET",
+      "score": 0.4,
+      "mape": NaN,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "r2": NaN
+    },
+    "unified_dataset_with_factors": {
+      "model": "ARIMA",
+      "score": 0.7304706985048051,
+      "mape": 17.883618655371883,
+      "mae": 2.1663268370430533,
+      "rmse": 2.3574093973437615,
+      "r2": -5.4306769304923534
+    },
+    "kaggle_daily_demand": {
+      "model": "ARIMA",
+      "score": 0.5902000811777832,
+      "mape": 18.307903430625146,
+      "mae": 53.83764462998206,
+      "rmse": 63.810811620496985,
+      "r2": -0.013004852900794672
+    },
+    "brazilian_demand_factors": {
+      "model": "ARIMA",
+      "score": 0.7612150275068542,
+      "mape": 10.549450548274638,
+      "mae": 0.12999999998664796,
+      "rmse": 0.1774823934819547,
+      "r2": -1.1575342463070815
+    },
+    "kaggle_smart_logistics": {
+      "model": "PROPHET",
+      "score": 0.4,
+      "mape": NaN,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "r2": NaN
+    },
+    "brazilian_fiber_structured": {
+      "model": "ARIMA",
+      "score": 1.0,
+      "mape": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "r2": 1.0
+    },
+    "brazilian_iot_structured": {
+      "model": "ARIMA",
+      "score": 0.7805182644920281,
+      "mape": 2.862091361766616,
+      "mae": 1.3219999999999998,
+      "rmse": 2.9560818662547215,
+      "r2": -0.25
+    },
+    "kaggle_cloud_supply_chain": {
+      "model": "ARIMA",
+      "score": 0.739038569893919,
+      "mape": 9.476588657131005,
+      "mae": 6.1739061130384805,
+      "rmse": 7.936898246327193,
+      "r2": -0.012990061624496674
+    },
+    "kaggle_logistics_warehouse": {
+      "model": "ARIMA",
+      "score": 0.7435339932948675,
+      "mape": 12.420025699750532,
+      "mae": 2.869822801206804,
+      "rmse": 3.4634263923235733,
+      "r2": -0.07230599725915088
+    },
+    "kaggle_telecom_network": {
+      "model": "ARIMA",
+      "score": 0.32044084535645395,
+      "mape": 91.05532240115824,
+      "mae": 239.04250623791475,
+      "rmse": 283.9674448456936,
+      "r2": -0.003143805677303879
+    },
+    "zenodo_milan_telecom": {
+      "model": "ARIMA",
+      "score": 0.7304706985048051,
+      "mape": 17.883618655371883,
+      "mae": 2.1663268370430533,
+      "rmse": 2.3574093973437615,
+      "r2": -5.4306769304923534
+    },
+    "test_dataset": {
+      "model": "ARIMA",
+      "score": 0.6865032199188925,
+      "mape": 35.667679774381156,
+      "mae": 1.963757242827896,
+      "rmse": 2.292895315810823,
+      "r2": -0.009091925003303913
+    }
+  },
+  "model_usage": {
+    "ARIMA": 12,
+    "PROPHET": 2
+  },
+  "recommendations": {
+    "decision_tree": "Use dataset characteristics to select model",
+    "default_model": "ARIMA"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "total_reports": 6,
+  "reports": [
+    "executive_summary_report.md",
+    "phase_analysis_report.md",
+    "technical_performance_report.md",
+    "business_impact_report.md",
+    "comprehensive_results_report.md",
+    "master_index_report.md"
+  ],
+  "additional_files": [
+    "README.md",
+    "QUICK_REFERENCE.md"
+  ]
+}

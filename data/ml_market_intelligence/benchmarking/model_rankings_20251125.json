@@ -1,0 +1,46 @@
+{
+  "by_composite_score": {
+    "ARIMA": {
+      "('mape', 'mean')": 27.8192,
+      "('mape', 'median')": 17.8836,
+      "('mape', 'std')": 33.9818,
+      "('mape', 'count')": 19,
+      "('mae', 'mean')": 20.0172,
+      "('mae', 'median')": 2.8698,
+      "('rmse', 'mean')": 23.8179,
+      "('rmse', 'median')": 3.4634,
+      "('r2', 'mean')": -1.2853,
+      "('r2', 'median')": -0.062,
+      "('composite_score', '')": -0.2256056491799835
+    },
+    "PROPHET": {
+      "('mape', 'mean')": NaN,
+      "('mape', 'median')": NaN,
+      "('mape', 'std')": NaN,
+      "('mape', 'count')": 0,
+      "('mae', 'mean')": 0.0,
+      "('mae', 'median')": 0.0,
+      "('rmse', 'mean')": 0.0,
+      "('rmse', 'median')": 0.0,
+      "('r2', 'mean')": NaN,
+      "('r2', 'median')": NaN,
+      "('composite_score', '')": NaN
+    }
+  },
+  "by_mape": {
+    "ARIMA": 27.81919643647434,
+    "PROPHET": NaN
+  },
+  "by_mae": {
+    "PROPHET": 0.0,
+    "ARIMA": 20.017177927104314
+  },
+  "by_rmse": {
+    "PROPHET": 0.0,
+    "ARIMA": 23.817883543448897
+  },
+  "by_r2": {
+    "ARIMA": -1.2853442783584221,
+    "PROPHET": NaN
+  }
+}

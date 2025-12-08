@@ -84,8 +84,8 @@ const PrescriptiveRecommendationsEnhanced: React.FC = () => {
         return (
             <Card className="h-full flex flex-col">
                 <div className="flex justify-between items-center mb-3">
-                    <h3 className="text-xl font-bold text-brand-lightest-slate">Dicas Preditivas</h3>
-                    <LightBulbIcon className="w-6 h-6 text-yellow-400" />
+                    <h3 className="text-lg font-bold text-brand-lightest-slate">Dicas Preditivas</h3>
+                    <LightBulbIcon className="w-5 h-5 text-yellow-400" />
                 </div>
                 <div className="w-full flex items-center justify-center min-h-[400px]">
                     <div className="text-brand-lightest-slate text-lg">Carregando recomendações...</div>
@@ -103,9 +103,9 @@ const PrescriptiveRecommendationsEnhanced: React.FC = () => {
                 </div>
                 <LightBulbIcon className="w-6 h-6 text-yellow-400" />
             </div>
-            <div className="space-y-4 overflow-y-auto pr-2 flex-grow -mr-2">
+            <div className="space-y-3 overflow-y-auto pr-2 flex-grow -mr-2">
                 {recommendations.map(rec => (
-                    <div key={rec.id} className="p-4 bg-brand-light-navy/40 rounded-lg transition-all hover:bg-brand-light-navy/60">
+                    <div key={rec.id} className="p-3 bg-brand-light-navy/40 rounded-lg transition-all hover:bg-brand-light-navy/60">
                         <div className="flex justify-between items-start mb-2">
                             <h4 className="font-semibold text-brand-light-slate leading-tight">{rec.title}</h4>
                             <PriorityBadge priority={rec.priority} />
