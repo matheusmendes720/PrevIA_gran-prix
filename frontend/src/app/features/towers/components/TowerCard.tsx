@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useState, memo } from 'react';
-import { mlFeaturesService, PredictiveAnalytics } from '@/services/mlFeaturesService';
-import { Tower } from '../utils/towerTransform';
+import { getMockPredictiveAnalytics, PredictiveAnalytics } from '../utils/mockMLFeatures';
+import { Tower } from '../utils/mockTowerData';
 
 interface TowerCardProps {
   tower: Tower;
@@ -16,10 +16,10 @@ function TowerCard({ tower, selected, onClick, onHover }: TowerCardProps) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const loadAnalytics = async () => {
+    const loadAnalytics = () => {
       setLoading(true);
       try {
-        const data = await mlFeaturesService.getPredictiveAnalytics(tower.id);
+        const data = getMockPredictiveAnalytics(tower.id);
         setAnalytics(data);
       } catch (error) {
         console.error('Error loading analytics:', error);
@@ -167,7 +167,7 @@ function TowerCard({ tower, selected, onClick, onHover }: TowerCardProps) {
       <div className="grid grid-cols-2 gap-2 pt-2 border-t border-brand-cyan/20">
         <div>
           <div className="text-brand-slate text-xs">Height</div>
-          <div className="font-semibold">{tower.height}m</div>
+          <div className="font-semibold">{tower.height.toFixed(1)}m</div>
         </div>
         <div>
           <div className="text-brand-slate text-xs">Uptime</div>
@@ -175,7 +175,7 @@ function TowerCard({ tower, selected, onClick, onHover }: TowerCardProps) {
         </div>
         <div>
           <div className="text-brand-slate text-xs">Signal</div>
-          <div className="font-semibold">{tower.signalStrength}%</div>
+          <div className="font-semibold">{tower.signalStrength.toFixed(1)}%</div>
         </div>
         <div>
           <div className="text-brand-slate text-xs">Operators</div>

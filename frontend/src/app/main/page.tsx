@@ -21,6 +21,7 @@ export default function MainPage() {
   const [activePage, setActivePage] = useState('Dashboard');
   const [searchTerm, setSearchTerm] = useState('');
   const [analyticsTargetState, setAnalyticsTargetState] = useState<string | null>(null);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   // Check for target page from sessionStorage when component mounts
   useEffect(() => {
@@ -62,15 +63,20 @@ export default function MainPage() {
     <ToastProvider>
       <div className="min-h-screen text-brand-lightest-slate font-sans">
         <div className="flex">
-          <Sidebar activePage={activePage} setActivePage={handlePageChange} />
-          <main className="flex-1 p-4 sm:p-6 lg:p-8">
+          <Sidebar 
+            activePage={activePage} 
+            setActivePage={handlePageChange}
+            isCollapsed={isSidebarCollapsed}
+            onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+          />
+          <main className="flex-1 p-3 sm:p-4 lg:p-5">
             <Header
               title={currentPageDetails.title}
               subtitle={currentPageDetails.subtitle}
               searchTerm={searchTerm}
               setSearchTerm={setSearchTerm}
             />
-            <div className="mt-6 animate-fade-in-up" key={activePage}>
+            <div className="mt-4 animate-fade-in-up" key={activePage}>
               {renderContent()}
             </div>
           </main>

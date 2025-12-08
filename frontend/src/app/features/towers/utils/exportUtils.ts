@@ -3,7 +3,7 @@
  * Functions to export tower data in various formats
  */
 
-import { Tower } from './towerTransform';
+import { Tower } from './mockTowerData';
 
 export function exportToCSV(towers: Tower[], filename: string = 'towers-export.csv') {
   if (towers.length === 0) {

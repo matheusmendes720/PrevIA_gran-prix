@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useMemo } from 'react';
+import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import Script from 'next/script';
 import { apiClient } from '../../../lib/api';
 import { useRouter } from 'next/navigation';
@@ -196,6 +196,202 @@ const MOCK_INSIGHTS: BusinessInsight[] = [
   },
 ];
 
+// Mock data for Market Intelligence (fallback) - moved outside component
+const MOCK_MARKET_CLUSTERS: MarketCluster[] = [
+  { name: 'High Performance', datasets: 45, avgMAPE: 8.5, avgR2: 0.92, topPerformers: [], status: 'excellent' },
+  { name: 'Medium Performance', datasets: 32, avgMAPE: 15.2, avgR2: 0.78, topPerformers: [], status: 'good' },
+  { name: 'Low Performance', datasets: 18, avgMAPE: 28.7, avgR2: 0.65, topPerformers: [], status: 'needs_improvement' },
+  { name: 'Emerging', datasets: 12, avgMAPE: 22.3, avgR2: 0.71, topPerformers: [], status: 'good' },
+];
+
+const MOCK_BUSINESS_METRICS: MIBusinessMetrics = {
+  datasets_analyzed: 107,
+  roi_percent: 245.5,
+  total_annual_savings: -1250000,
+  payback_period_months: 6,
+  inventory_savings: -450000,
+  stockout_reduction: -380000,
+  operational_efficiency: -420000,
+  average_mape: 12.8,
+  baseline_mape: 25.0,
+  mape_improvement: 48.8,
+};
+
+const MOCK_TEMPORAL_TRENDS: PhaseMetrics[] = [
+  { phase: 'phase_1', avgMAPE: 18.5, mapeStd: 3.2, avgR2: 0.72, datasets: 35 },
+  { phase: 'phase_2', avgMAPE: 15.2, mapeStd: 2.8, avgR2: 0.78, datasets: 42 },
+  { phase: 'phase_3', avgMAPE: 12.8, mapeStd: 2.1, avgR2: 0.85, datasets: 50 },
+];
+
+const MOCK_PREDICTIVE_ANALYSIS: PredictiveAnalysis = {
+  predictedMAPE: 10.5,
+  predictedR2: 0.88,
+  trend: 'improving',
+  historical: MOCK_TEMPORAL_TRENDS,
+};
+
+const MOCK_STRATEGIC_RECOMMENDATIONS: StrategicRecommendation[] = [
+  {
+    id: 'rec-1',
+    category: 'Inventory Optimization',
+    priority: 'critical',
+    recommendation: 'Reduzir estoque de segurança em 15% para famílias de baixa demanda',
+    actionItems: [
+      'Revisar políticas de reorder point para 20 datasets identificados',
+      'Implementar modelo de previsão mais preciso para estas famílias',
+      'Monitorar stockout rate semanalmente por 4 semanas',
+    ],
+    impact: 'Economia estimada de R$ 450k/ano em capital imobilizado',
+    deadline: '2024-12-31',
+    status: 'pending',
+  },
+  {
+    id: 'rec-2',
+    category: 'Supplier Diversification',
+    priority: 'high',
+    recommendation: 'Diversificar fornecedores para materiais críticos Tier 1',
+    actionItems: [
+      'Identificar 3 fornecedores alternativos para top 10 materiais críticos',
+      'Negociar contratos de backup com lead time < 7 dias',
+      'Implementar sistema de alerta para dependência única de fornecedor',
+    ],
+    impact: 'Redução de risco de stockout em 60% para materiais críticos',
+    deadline: '2025-01-15',
+    status: 'pending',
+  },
+  {
+    id: 'rec-3',
+    category: 'ML Model Improvement',
+    priority: 'high',
+    recommendation: 'Retreinar modelos para clusters de baixa performance',
+    actionItems: [
+      'Coletar dados adicionais para 18 datasets do cluster "Low Performance"',
+      'Aplicar feature engineering específico para padrões sazonais',
+      'Validar novos modelos com cross-validation temporal',
+    ],
+    impact: 'Melhoria esperada de MAPE de 28.7% para 18% no cluster',
+    deadline: '2025-01-30',
+    status: 'in_progress',
+  },
+  {
+    id: 'rec-4',
+    category: 'SLA Compliance',
+    priority: 'medium',
+    recommendation: 'Aumentar visitas preventivas em Tier 3 em 30%',
+    actionItems: [
+      'Contratar 2 técnicos adicionais para suporte Tier 3',
+      'Implementar roteamento otimizado para reduzir tempo de deslocamento',
+      'Criar dashboard de monitoramento de SLA em tempo real',
+    ],
+    impact: 'Redução de exposição a penalidades de R$ 234k para R$ 120k',
+    deadline: '2025-02-15',
+    status: 'pending',
+  },
+  {
+    id: 'rec-5',
+    category: 'Data Quality',
+    priority: 'medium',
+    recommendation: 'Implementar validação automática de dados de entrada',
+    actionItems: [
+      'Criar pipeline de validação para detectar outliers e valores faltantes',
+      'Implementar alertas automáticos para dados inconsistentes',
+      'Documentar processos de limpeza de dados',
+    ],
+    impact: 'Melhoria de 5-8% na precisão dos modelos ML',
+    deadline: '2025-01-20',
+    status: 'pending',
+  },
+];
+
+const MOCK_ALERTS: MarketIntelligenceAlert[] = [
+  {
+    id: 'alert-1',
+    severity: 'CRITICAL',
+    category: 'Model Performance',
+    dataset: 'MATERIAL_ELETRICO_TIER1',
+    model: 'LSTM_v2',
+    metric: 'MAPE',
+    value: 32.5,
+    threshold: 20.0,
+    message: 'MAPE acima do threshold crítico. Modelo requer retreinamento imediato.',
+    recommendation: 'Retreinar modelo com dados mais recentes e aplicar feature engineering adicional.',
+    status: 'pending',
+  },
+  {
+    id: 'alert-2',
+    severity: 'CRITICAL',
+    category: 'Data Quality',
+    dataset: 'FERRO_ACO_TIER2',
+    model: 'Prophet_v1',
+    metric: 'Missing Data',
+    value: 15.2,
+    threshold: 5.0,
+    message: '15.2% de dados faltantes detectados no último mês. Impacta precisão do modelo.',
+    recommendation: 'Investigar causa raiz dos dados faltantes e implementar imputação robusta.',
+    status: 'acknowledged',
+  },
+  {
+    id: 'alert-3',
+    severity: 'HIGH',
+    category: 'Forecast Accuracy',
+    dataset: 'EPI_TIER1',
+    model: 'XGBoost_v3',
+    metric: 'R²',
+    value: 0.58,
+    threshold: 0.70,
+    message: 'R² abaixo do threshold. Modelo não está capturando padrões adequadamente.',
+    recommendation: 'Revisar features e considerar adicionar variáveis externas (sazonalidade, eventos).',
+    status: 'in_progress',
+  },
+  {
+    id: 'alert-4',
+    severity: 'HIGH',
+    category: 'Model Drift',
+    dataset: 'MATERIAL_CIVIL_TIER2',
+    model: 'ARIMA_v2',
+    metric: 'Drift Score',
+    value: 0.42,
+    threshold: 0.30,
+    message: 'Detectado drift significativo no modelo. Distribuição de dados mudou.',
+    recommendation: 'Retreinar modelo com dados recentes e validar performance em dados de teste.',
+    status: 'pending',
+  },
+  {
+    id: 'alert-5',
+    severity: 'MEDIUM',
+    category: 'Forecast Accuracy',
+    dataset: 'FERRAMENTAS_TIER3',
+    model: 'Linear_Regression_v1',
+    metric: 'MAPE',
+    value: 18.5,
+    threshold: 15.0,
+    message: 'MAPE ligeiramente acima do threshold. Monitorar tendência.',
+    recommendation: 'Ajustar hiperparâmetros ou considerar modelo mais complexo se degradação continuar.',
+    status: 'pending',
+  },
+  {
+    id: 'alert-6',
+    severity: 'MEDIUM',
+    category: 'Data Quality',
+    dataset: 'MATERIAL_ELETRICO_TIER3',
+    model: 'Prophet_v1',
+    metric: 'Outliers',
+    value: 8.3,
+    threshold: 5.0,
+    message: '8.3% de outliers detectados. Pode indicar mudança no padrão de demanda.',
+    recommendation: 'Investigar outliers para determinar se são erros de dados ou mudanças reais.',
+    status: 'pending',
+  },
+];
+
+const MOCK_ALERTS_SUMMARY: AlertsSummary = {
+  total: MOCK_ALERTS.length,
+  critical: MOCK_ALERTS.filter(a => a.severity === 'CRITICAL').length,
+  high: MOCK_ALERTS.filter(a => a.severity === 'HIGH').length,
+  medium: MOCK_ALERTS.filter(a => a.severity === 'MEDIUM').length,
+  low: MOCK_ALERTS.filter(a => a.severity === 'LOW').length,
+};
+
 export default function BusinessFeaturesPage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isChartLoaded, setIsChartLoaded] = useState(false);
@@ -204,6 +400,9 @@ export default function BusinessFeaturesPage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<'overview' | 'families' | 'tiers' | 'market-intelligence' | 'strategic-recommendations' | 'business-metrics' | 'temporal-trends' | 'predictive-analytics' | 'alerts'>('overview');
   const [currentInsightIdx, setCurrentInsightIdx] = useState(0);
+  
+  // Chart instances refs - store all chart instances to properly destroy them
+  const chartRefs = useRef<{ [key: string]: any }>({});
   
   // Market Intelligence state
   const [marketClusters, setMarketClusters] = useState<MarketCluster[]>([]);
@@ -233,21 +432,27 @@ export default function BusinessFeaturesPage() {
         // Fetch clusters
         if (activeTab === 'market-intelligence') {
           const clustersRes = await apiClient.getMarketClusters();
-          if (clustersRes.status === 'success') {
-            setMarketClusters(clustersRes.data || []);
+          if (clustersRes.status === 'success' && clustersRes.data && clustersRes.data.length > 0) {
+            setMarketClusters(clustersRes.data);
+          } else {
+            setMarketClusters(MOCK_MARKET_CLUSTERS);
           }
 
           const performersRes = await apiClient.getTopPerformers(10);
-          if (performersRes.status === 'success') {
-            setTopPerformers(performersRes.data || []);
+          if (performersRes.status === 'success' && performersRes.data && performersRes.data.length > 0) {
+            setTopPerformers(performersRes.data);
+          } else {
+            setTopPerformers([]);
           }
         }
 
         // Fetch strategic recommendations
         if (activeTab === 'strategic-recommendations') {
           const recRes = await apiClient.getStrategicRecommendations();
-          if (recRes.status === 'success' && recRes.data) {
-            setStrategicRecommendations(recRes.data.recommendations || []);
+          if (recRes.status === 'success' && recRes.data && recRes.data.recommendations && recRes.data.recommendations.length > 0) {
+            setStrategicRecommendations(recRes.data.recommendations);
+          } else {
+            setStrategicRecommendations(MOCK_STRATEGIC_RECOMMENDATIONS);
           }
         }
 
@@ -256,14 +461,18 @@ export default function BusinessFeaturesPage() {
           const metricsRes = await apiClient.getBusinessMetrics();
           if (metricsRes.status === 'success' && metricsRes.data) {
             setBusinessMetrics(metricsRes.data);
+          } else {
+            setBusinessMetrics(MOCK_BUSINESS_METRICS);
           }
         }
 
         // Fetch temporal trends
         if (activeTab === 'temporal-trends') {
           const trendsRes = await apiClient.getTemporalTrends();
-          if (trendsRes.status === 'success') {
-            setTemporalTrends(trendsRes.data || []);
+          if (trendsRes.status === 'success' && trendsRes.data && trendsRes.data.length > 0) {
+            setTemporalTrends(trendsRes.data);
+          } else {
+            setTemporalTrends(MOCK_TEMPORAL_TRENDS);
           }
         }
 
@@ -272,19 +481,39 @@ export default function BusinessFeaturesPage() {
           const predRes = await apiClient.getPredictiveAnalysis();
           if (predRes.status === 'success' && predRes.data) {
             setPredictiveAnalysis(predRes.data);
+          } else {
+            setPredictiveAnalysis(MOCK_PREDICTIVE_ANALYSIS);
           }
         }
 
         // Fetch alerts
         if (activeTab === 'alerts') {
           const alertsRes = await apiClient.getMarketIntelligenceAlerts();
-          if (alertsRes.status === 'success' && alertsRes.data) {
-            setAlerts(alertsRes.data.alerts || []);
+          if (alertsRes.status === 'success' && alertsRes.data && alertsRes.data.alerts && alertsRes.data.alerts.length > 0) {
+            setAlerts(alertsRes.data.alerts);
             setAlertsSummary(alertsRes.data.summary || null);
+          } else {
+            setAlerts(MOCK_ALERTS);
+            setAlertsSummary(MOCK_ALERTS_SUMMARY);
           }
         }
       } catch (error: any) {
         console.error('Error fetching market intelligence data:', error);
+        // Set mock data on error
+        if (activeTab === 'market-intelligence') {
+          setMarketClusters(MOCK_MARKET_CLUSTERS);
+        } else if (activeTab === 'strategic-recommendations') {
+          setStrategicRecommendations(MOCK_STRATEGIC_RECOMMENDATIONS);
+        } else if (activeTab === 'business-metrics') {
+          setBusinessMetrics(MOCK_BUSINESS_METRICS);
+        } else if (activeTab === 'temporal-trends') {
+          setTemporalTrends(MOCK_TEMPORAL_TRENDS);
+        } else if (activeTab === 'predictive-analytics') {
+          setPredictiveAnalysis(MOCK_PREDICTIVE_ANALYSIS);
+        } else if (activeTab === 'alerts') {
+          setAlerts(MOCK_ALERTS);
+          setAlertsSummary(MOCK_ALERTS_SUMMARY);
+        }
       } finally {
         setMiLoading(false);
       }
@@ -478,28 +707,89 @@ export default function BusinessFeaturesPage() {
     initPage();
   }, [isChartLoaded]);
 
-  // Initialize charts when data is ready
-  useEffect(() => {
-    if (!isInitialized || !isChartLoaded) return;
-    if (['overview', 'families', 'tiers'].includes(activeTab) && apiData.loading) return;
+  // Helper function to safely destroy and create chart
+  const createOrUpdateChart = (canvasId: string, config: any) => {
+    if (typeof (window as any).Chart === 'undefined') {
+      console.warn('Chart.js not available');
+      return null;
+    }
 
-    const initCharts = () => {
-      console.log('📊 Initializing charts for tab:', activeTab);
-      // Destroy existing charts
-      const chartElements = containerRef.current?.querySelectorAll('canvas');
-      chartElements?.forEach(canvas => {
-        const chartInstance = (canvas as any).chartInstance;
-        if (chartInstance) {
-          chartInstance.destroy();
-        }
+    const Chart = (window as any).Chart;
+    const canvas = document.getElementById(canvasId) as HTMLCanvasElement;
+    
+    if (!canvas) {
+      console.warn('Canvas not found:', canvasId);
+      return null;
+    }
+
+    // Destroy existing chart if it exists (from refs)
+    if (chartRefs.current[canvasId]) {
+      try {
+        chartRefs.current[canvasId].destroy();
+        delete chartRefs.current[canvasId];
+      } catch (e) {
+        console.warn('Error destroying chart:', canvasId, e);
+      }
+    }
+
+    // Also check if canvas has a chart attached directly
+    const existing = (canvas as any).chart;
+    if (existing) {
+      try {
+        existing.destroy();
+        (canvas as any).chart = null;
+      } catch (e) {
+        console.warn('Error destroying canvas chart:', e);
+      }
+    }
+
+    // Create new chart
+    try {
+      const chart = new Chart(canvas, {
+        ...config,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          ...config.options,
+        },
       });
+      chartRefs.current[canvasId] = chart;
+      (canvas as any).chart = chart;
+      console.log('✅ Chart created:', canvasId);
+      return chart;
+    } catch (e) {
+      console.error('Error creating chart:', canvasId, e);
+      return null;
+    }
+  };
 
-      // Top 5 Families Revenue Chart
-      const familiesCtx = document.getElementById('familiesRevenueChart') as HTMLCanvasElement;
-      if (familiesCtx && typeof (window as any).Chart !== 'undefined') {
-        console.log('📊 Creating families revenue chart with', apiData.families.length, 'families');
-        const Chart = (window as any).Chart;
-        const chartInstance = new Chart(familiesCtx, {
+  // Function to initialize charts for current tab - memoized with useCallback
+  const initializeChartsForTab = useCallback(() => {
+    if (!isInitialized || !isChartLoaded) {
+      console.log('⏳ Waiting for initialization...', { isInitialized, isChartLoaded });
+      return;
+    }
+
+    // Check if data is ready
+    if (['overview', 'families', 'tiers'].includes(activeTab) && apiData.loading) {
+      console.log('⏳ Waiting for API data...');
+      return;
+    }
+
+    if (['market-intelligence', 'strategic-recommendations', 'business-metrics', 'temporal-trends', 'predictive-analytics', 'alerts'].includes(activeTab) && miLoading) {
+      console.log('⏳ Waiting for MI data...');
+      return;
+    }
+
+    // Use requestAnimationFrame to ensure DOM is ready
+    requestAnimationFrame(() => {
+      // Additional delay to ensure conditional rendering is complete
+      setTimeout(() => {
+        console.log('📊 Initializing charts for tab:', activeTab);
+
+        // Top 5 Families Revenue Chart
+        if ((activeTab === 'overview' || activeTab === 'families') && apiData.families.length > 0) {
+          createOrUpdateChart('familiesRevenueChart', {
           type: 'bar',
           data: {
             labels: apiData.families.map(f => f.familia_nome.length > 20 ? f.familia_nome.substring(0, 20) + '...' : f.familia_nome),
@@ -567,15 +857,11 @@ export default function BusinessFeaturesPage() {
             },
           },
         });
-        (familiesCtx as any).chartInstance = chartInstance;
       }
 
-      // Tier Analysis Heatmap/Matrix Chart
-      const tiersCtx = document.getElementById('tiersMatrixChart') as HTMLCanvasElement;
-      if (tiersCtx && typeof (window as any).Chart !== 'undefined') {
-        console.log('📊 Creating tiers matrix chart with', apiData.tiers.length, 'tiers');
-        const Chart = (window as any).Chart;
-        const chartInstance = new Chart(tiersCtx, {
+        // Tier Analysis Chart
+        if ((activeTab === 'overview' || activeTab === 'tiers') && apiData.tiers.length > 0) {
+          createOrUpdateChart('tiersMatrixChart', {
           type: 'scatter',
           data: {
             datasets: apiData.tiers.map((tier, idx) => ({
@@ -630,16 +916,11 @@ export default function BusinessFeaturesPage() {
             },
           },
         });
-        (tiersCtx as any).chartInstance = chartInstance;
       }
 
-      // Growth Trend Chart (if overview tab)
-      if (activeTab === 'overview') {
-        const growthCtx = document.getElementById('growthTrendChart') as HTMLCanvasElement;
-        if (growthCtx && typeof (window as any).Chart !== 'undefined') {
-          console.log('📊 Creating growth trend chart');
-          const Chart = (window as any).Chart;
-          const chartInstance = new Chart(growthCtx, {
+        // Growth Trend Chart (if overview tab)
+        if (activeTab === 'overview') {
+          createOrUpdateChart('growthTrendChart', {
             type: 'line',
             data: {
               labels: ['Q1', 'Q2', 'Q3', 'Q4 (Atual)'],
@@ -687,17 +968,11 @@ export default function BusinessFeaturesPage() {
               },
             },
           });
-          (growthCtx as any).chartInstance = chartInstance;
-        }
       }
-    }
 
-    // Market Intelligence Charts
-    if (activeTab === 'market-intelligence' && marketClusters.length > 0) {
-      const clustersCtx = document.getElementById('clustersMatrixChart') as HTMLCanvasElement;
-      if (clustersCtx && typeof (window as any).Chart !== 'undefined') {
-        const Chart = (window as any).Chart;
-        const chartInstance = new Chart(clustersCtx, {
+        // Market Intelligence Charts
+        if (activeTab === 'market-intelligence' && marketClusters.length > 0) {
+          createOrUpdateChart('clustersMatrixChart', {
           type: 'scatter',
           data: {
             datasets: marketClusters.map((cluster, idx) => ({
@@ -730,16 +1005,11 @@ export default function BusinessFeaturesPage() {
             },
           },
         });
-        (clustersCtx as any).chartInstance = chartInstance;
       }
-    }
 
-    // Business Metrics Charts
-    if (activeTab === 'business-metrics' && businessMetrics) {
-      const roiCtx = document.getElementById('roiBreakdownChart') as HTMLCanvasElement;
-      if (roiCtx && typeof (window as any).Chart !== 'undefined') {
-        const Chart = (window as any).Chart;
-        const chartInstance = new Chart(roiCtx, {
+        // Business Metrics Charts
+        if (activeTab === 'business-metrics' && businessMetrics) {
+          createOrUpdateChart('roiBreakdownChart', {
           type: 'bar',
           data: {
             labels: ['Economia de Inventário', 'Redução de Stockout', 'Eficiência Operacional'],
@@ -769,16 +1039,11 @@ export default function BusinessFeaturesPage() {
             },
           },
         });
-        (roiCtx as any).chartInstance = chartInstance;
       }
-    }
 
-    // Temporal Trends Charts
-    if (activeTab === 'temporal-trends' && temporalTrends.length > 0) {
-      const trendsCtx = document.getElementById('temporalTrendsChart') as HTMLCanvasElement;
-      if (trendsCtx && typeof (window as any).Chart !== 'undefined') {
-        const Chart = (window as any).Chart;
-        const chartInstance = new Chart(trendsCtx, {
+        // Temporal Trends Charts
+        if (activeTab === 'temporal-trends' && temporalTrends.length > 0) {
+          createOrUpdateChart('temporalTrendsChart', {
           type: 'line',
           data: {
             labels: temporalTrends.map(t => t.phase.replace('phase_', 'Phase ').toUpperCase()),
@@ -816,18 +1081,13 @@ export default function BusinessFeaturesPage() {
             },
           },
         });
-        (trendsCtx as any).chartInstance = chartInstance;
       }
-    }
 
-    // Predictive Analytics Charts
-    if (activeTab === 'predictive-analytics' && predictiveAnalysis) {
-      const predCtx = document.getElementById('predictiveChart') as HTMLCanvasElement;
-      if (predCtx && typeof (window as any).Chart !== 'undefined') {
-        const Chart = (window as any).Chart;
-        const historical = predictiveAnalysis.historical || [];
-        const labels = [...historical.map(h => h.phase.replace('phase_', 'Phase ').toUpperCase()), 'Phase 4 (Predicted)'];
-        const chartInstance = new Chart(predCtx, {
+        // Predictive Analytics Charts
+        if (activeTab === 'predictive-analytics' && predictiveAnalysis) {
+          const historical = predictiveAnalysis.historical || [];
+          const labels = [...historical.map(h => h.phase.replace('phase_', 'Phase ').toUpperCase()), 'Phase 4 (Predicted)'];
+          createOrUpdateChart('predictiveChart', {
           type: 'line',
           data: {
             labels,
@@ -866,24 +1126,32 @@ export default function BusinessFeaturesPage() {
             },
           },
         });
-        (predCtx as any).chartInstance = chartInstance;
       }
-    }
+      }, 500); // Delay to ensure DOM is ready
+    });
+  }, [isInitialized, isChartLoaded, activeTab, apiData.loading, apiData.families, apiData.tiers, miLoading, marketClusters, businessMetrics, temporalTrends, predictiveAnalysis, summary.totalRevenue]);
 
-    initCharts();
+  // Effect to initialize charts when tab or data changes
+  useEffect(() => {
+    initializeChartsForTab();
+  }, [initializeChartsForTab]);
 
-    // Cleanup
+  // Cleanup: destroy all charts on unmount
+  useEffect(() => {
+    const charts = chartRefs.current;
     return () => {
-      console.log('📊 Cleaning up charts');
-      const chartElements = containerRef.current?.querySelectorAll('canvas');
-      chartElements?.forEach(canvas => {
-        const chartInstance = (canvas as any).chartInstance;
-        if (chartInstance) {
-          chartInstance.destroy();
+      Object.keys(charts).forEach(canvasId => {
+        try {
+          if (charts[canvasId]) {
+            charts[canvasId].destroy();
+            delete charts[canvasId];
+          }
+        } catch (e) {
+          console.warn('Error destroying chart on cleanup:', canvasId, e);
         }
       });
     };
-  }, [isInitialized, isChartLoaded, apiData, activeTab, summary.totalRevenue, marketClusters, businessMetrics, temporalTrends, predictiveAnalysis]);
+  }, []);
 
   // Navigation helper
   const navigateTo = (page: string) => {
@@ -2061,7 +2329,7 @@ export default function BusinessFeaturesPage() {
               <div style={{ textAlign: 'center', padding: 'var(--space-32)' }}>
                 <p>Carregando recomendações estratégicas...</p>
               </div>
-            ) : (
+            ) : strategicRecommendations.length > 0 ? (
               <div className="penalty-opportunity-grid">
                 {strategicRecommendations.map((rec) => (
                   <div key={rec.id} className={`${rec.priority === 'critical' || rec.priority === 'high' ? 'penalty-card' : 'opportunity-card'} tooltip-wrapper`}>
@@ -2069,6 +2337,16 @@ export default function BusinessFeaturesPage() {
                     <div className="card-value">{rec.priority.toUpperCase()}</div>
                     <div className="card-description">
                       <strong>{rec.recommendation}</strong>
+                      {rec.impact && (
+                        <div style={{ marginTop: 'var(--space-8)', color: 'var(--color-primary)', fontWeight: 500 }}>
+                          💰 Impacto: {rec.impact}
+                        </div>
+                      )}
+                      {rec.deadline && (
+                        <div style={{ marginTop: 'var(--space-8)', color: 'var(--color-text-secondary)', fontSize: '16px' }}>
+                          📅 Prazo: {rec.deadline}
+                        </div>
+                      )}
                       <ul style={{ marginTop: 'var(--space-12)', paddingLeft: 'var(--space-20)' }}>
                         {rec.actionItems.map((item, idx) => (
                           <li key={idx}>{item}</li>
@@ -2077,6 +2355,10 @@ export default function BusinessFeaturesPage() {
                     </div>
                   </div>
                 ))}
+              </div>
+            ) : (
+              <div style={{ textAlign: 'center', padding: 'var(--space-32)', color: 'var(--color-text-secondary)' }}>
+                <p>Nenhuma recomendação estratégica disponível no momento.</p>
               </div>
             )}
           </div>
@@ -2196,36 +2478,55 @@ export default function BusinessFeaturesPage() {
                     </div>
                   </div>
                 )}
-                <div className="table-container">
-                  <table className="table">
-                    <thead>
-                      <tr>
-                        <th>Severidade</th>
-                        <th>Dataset</th>
-                        <th>Métrica</th>
-                        <th>Valor</th>
-                        <th>Threshold</th>
-                        <th>Recomendação</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {alerts.filter(a => a.severity === 'CRITICAL' || a.severity === 'HIGH').map((alert) => (
-                        <tr key={alert.id}>
-                          <td>
-                            <span className={`risk-${alert.severity === 'CRITICAL' ? 'high' : 'medium'}`}>
-                              {alert.severity}
-                            </span>
-                          </td>
-                          <td>{alert.dataset}</td>
-                          <td>{alert.metric}</td>
-                          <td>{alert.value.toFixed(2)}</td>
-                          <td>{alert.threshold}</td>
-                          <td>{alert.recommendation}</td>
+                {alerts.length > 0 ? (
+                  <div className="table-container">
+                    <table className="table">
+                      <thead>
+                        <tr>
+                          <th>Severidade</th>
+                          <th>Dataset</th>
+                          <th>Categoria</th>
+                          <th>Métrica</th>
+                          <th>Valor</th>
+                          <th>Threshold</th>
+                          <th>Status</th>
+                          <th>Recomendação</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody>
+                        {alerts.filter(a => a.severity === 'CRITICAL' || a.severity === 'HIGH').map((alert) => (
+                          <tr key={alert.id}>
+                            <td>
+                              <span className={`risk-${alert.severity === 'CRITICAL' ? 'high' : 'medium'}`}>
+                                {alert.severity}
+                              </span>
+                            </td>
+                            <td>{alert.dataset}</td>
+                            <td>{alert.category}</td>
+                            <td>{alert.metric}</td>
+                            <td>{alert.value.toFixed(2)}</td>
+                            <td>{alert.threshold}</td>
+                            <td>
+                              <span style={{ 
+                                color: alert.status === 'resolved' ? 'var(--color-green-500)' : 
+                                       alert.status === 'in_progress' ? 'var(--color-orange-400)' : 
+                                       'var(--color-text-secondary)',
+                                textTransform: 'capitalize'
+                              }}>
+                                {alert.status}
+                              </span>
+                            </td>
+                            <td>{alert.recommendation}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <div style={{ textAlign: 'center', padding: 'var(--space-32)', color: 'var(--color-text-secondary)' }}>
+                    <p>Nenhum alerta crítico ou de alta prioridade no momento.</p>
+                  </div>
+                )}
               </>
             )}
           </div>

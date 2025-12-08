@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { mlFeaturesService } from '@/services/mlFeaturesService';
 
 interface MLFiltersProps {
   filters: {

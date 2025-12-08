@@ -3,8 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Script from 'next/script';
 import dynamic from 'next/dynamic';
-import { towerService } from '@/services/towerService';
-import { transformAPITowers, Tower } from './utils/towerTransform';
+import { generateMockTowers, generateMockStats, Tower } from './utils/mockTowerData';
 import WeatherLayer from './components/WeatherLayer';
 import WeatherControls from './components/WeatherControls';
 import WeatherForecastAnimation from './components/WeatherForecastAnimation';
@@ -134,72 +133,29 @@ export default function TowersPage() {
     },
   });
 
-  // Generate fallback data when API fails
-  const generateFallbackTowers = (): Tower[] => {
-    const states = [
-      { code: 'SP', name: 'São Paulo' },
-      { code: 'RJ', name: 'Rio de Janeiro' },
-      { code: 'MG', name: 'Minas Gerais' },
-      { code: 'RS', name: 'Rio Grande do Sul' },
-      { code: 'PR', name: 'Paraná' },
-      { code: 'SC', name: 'Santa Catarina' },
-      { code: 'BA', name: 'Bahia' },
-      { code: 'GO', name: 'Goiás' },
-      { code: 'PE', name: 'Pernambuco' },
-      { code: 'CE', name: 'Ceará' },
-    ];
-    
-    const statuses: Array<'active' | 'maintenance' | 'inactive'> = ['active', 'maintenance', 'inactive'];
-    const priorities: Array<'High' | 'Medium' | 'Low'> = ['High', 'Medium', 'Low'];
-    
-    return Array.from({ length: 500 }, (_, i) => {
-      const state = states[i % states.length];
-      const lat = -14.235 + (Math.random() - 0.5) * 30;
-      const lng = -51.925 + (Math.random() - 0.5) * 40;
-      
-      return {
-        id: `NCA-${String(i + 1).padStart(6, '0')}`,
-        lat,
-        lng,
-        zone: `Zone ${(i % 10) + 1}`,
-        zoneType: ['Metro', 'Rural', 'Urban'][i % 3],
-        region: state.name,
-        state: state.code,
-        stateName: state.name,
-        status: statuses[i % statuses.length],
-        height: 30 + Math.random() * 50,
-        lastMaintenance: new Date(Date.now() - Math.random() * 180 * 24 * 60 * 60 * 1000).toLocaleDateString('pt-BR'),
-        nextMaintenance: new Date(Date.now() + Math.random() * 90 * 24 * 60 * 60 * 1000).toLocaleDateString('pt-BR'),
-        operatorCount: Math.floor(Math.random() * 5) + 1,
-        signalStrength: 60 + Math.random() * 40,
-        uptime: 85 + Math.random() * 15,
-        priority: priorities[i % priorities.length],
-        towerType: 'Lattice',
-      };
-    });
-  };
-
-  // Load towers from API
+  // Load towers from mock data
   useEffect(() => {
-    const loadTowers = async () => {
+    const loadTowers = () => {
       try {
         setLoading(true);
         setError(null);
         
-        const response = await towerService.getTowers({ limit: 10000 });
-        const transformedTowers = transformAPITowers(response.towers);
-        setTowers(transformedTowers);
+        // Generate mock towers (18,000)
+        const mockTowers = generateMockTowers();
+        setTowers(mockTowers);
         
-        const statsData = await towerService.getStats();
+        // Generate mock stats
+        const mockStats = generateMockStats(mockTowers);
         setStats({
-          total: statsData.total_towers,
-          active: statsData.by_status?.active || 0,
-          maintenance: statsData.by_status?.maintenance || 0,
-          inactive: statsData.by_status?.inactive || 0,
+          total: mockStats.total_towers,
+          active: mockStats.by_status?.active || 0,
+          maintenance: mockStats.by_status?.maintenance || 0,
+          inactive: mockStats.by_status?.inactive || 0,
         });
         
+        // Setup zone filters from mock data
         const uniqueStates = new Set<string>();
-        transformedTowers.forEach(tower => {
+        mockTowers.forEach(tower => {
           if (tower.state && tower.stateName) {
             uniqueStates.add(`${tower.state} - ${tower.stateName}`);
           }
@@ -211,39 +167,10 @@ export default function TowersPage() {
         });
         setZoneFilters(initialZoneFilters);
         
+        console.log('✅ Loaded', mockTowers.length, 'mock towers');
       } catch (err) {
-        console.error('Error loading towers from API, using fallback data:', err);
-        // Use fallback data instead of showing error
-        const fallbackTowers = generateFallbackTowers();
-        setTowers(fallbackTowers);
-        
-        // Calculate stats from fallback data
-        const active = fallbackTowers.filter(t => t.status === 'active').length;
-        const maintenance = fallbackTowers.filter(t => t.status === 'maintenance').length;
-        const inactive = fallbackTowers.filter(t => t.status === 'inactive').length;
-        
-        setStats({
-          total: fallbackTowers.length,
-          active,
-          maintenance,
-          inactive,
-        });
-        
-        const uniqueStates = new Set<string>();
-        fallbackTowers.forEach(tower => {
-          if (tower.state && tower.stateName) {
-            uniqueStates.add(`${tower.state} - ${tower.stateName}`);
-          }
-        });
-        
-        const initialZoneFilters: { [key: string]: boolean } = {};
-        uniqueStates.forEach(state => {
-          initialZoneFilters[state] = true;
-        });
-        setZoneFilters(initialZoneFilters);
-        
-        // Show warning but don't block UI
-        setError('Backend offline - usando dados de exemplo');
+        console.error('Error loading mock towers:', err);
+        setError('Erro ao carregar dados');
       } finally {
         setLoading(false);
       }
@@ -528,9 +455,16 @@ export default function TowersPage() {
           </div>
         )}
 
+        {/* Info Banner - Demo Mode */}
+        <div className="absolute bottom-4 right-4 bg-brand-cyan/90 text-white px-4 py-2 rounded-lg text-xs z-50 shadow-lg flex items-center gap-2 max-w-[calc(100vw-2rem)]">
+          <span>ℹ️</span>
+          <span>Demo Mode - {towers.length.toLocaleString('pt-BR')} towers loaded (Mock Data)</span>
+        </div>
+        
         {/* Error Banner (non-blocking) */}
         {error && !loading && (
-          <div className="absolute bottom-4 right-4 bg-red-500/90 text-white px-4 py-2 rounded-lg text-xs z-50 shadow-lg flex items-center gap-2 max-w-[calc(100vw-2rem)]">
+          <div className="absolute bottom-16 right-4 bg-red-500/90 text-white px-4 py-2 rounded-lg text-xs z-50 shadow-lg flex items-center gap-2 max-w-[calc(100vw-2rem)]">
+            <span>⚠️</span>
             <span>{error}</span>
             <button
               onClick={() => window.location.reload()}
@@ -751,7 +685,12 @@ export default function TowersPage() {
           {/* Recent Towers with Enhanced Cards */}
           <div className="mt-6">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-slate">Recent Towers</h3>
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-slate">Recent Towers</h3>
+                <p className="text-xs text-brand-slate/70 mt-1">
+                  Showing {filteredTowers.length.toLocaleString('pt-BR')} of {towers.length.toLocaleString('pt-BR')} towers
+                </p>
+              </div>
               <div className="flex gap-2">
                 <select
                   value={towerSortBy}
@@ -923,7 +862,7 @@ export default function TowersPage() {
           {showExecutiveDashboard && (
             <div className="absolute top-5 left-5 z-[500] max-w-md w-[calc(100vw-2rem)] md:w-auto">
               <ErrorBoundary>
-                <ExecutiveDashboard />
+                <ExecutiveDashboard towers={towers} />
               </ErrorBoundary>
             </div>
           )}
@@ -964,15 +903,15 @@ export default function TowersPage() {
                 </div>
                 <div className="flex justify-between pb-2 border-b border-brand-cyan/20">
                   <span className="text-brand-slate">Height:</span>
-                  <span className="font-semibold text-brand-lightest-slate">{selectedTower.height}m</span>
+                  <span className="font-semibold text-brand-lightest-slate">{selectedTower.height.toFixed(1)}m</span>
                 </div>
                 <div className="flex justify-between pb-2 border-b border-brand-cyan/20">
                   <span className="text-brand-slate">Signal Strength:</span>
-                  <span className="font-semibold text-brand-lightest-slate">{selectedTower.signalStrength}%</span>
+                  <span className="font-semibold text-brand-lightest-slate">{selectedTower.signalStrength.toFixed(1)}%</span>
                 </div>
                 <div className="flex justify-between pb-2 border-b border-brand-cyan/20">
                   <span className="text-brand-slate">Uptime:</span>
-                  <span className="font-semibold text-brand-lightest-slate">{selectedTower.uptime}%</span>
+                  <span className="font-semibold text-brand-lightest-slate">{selectedTower.uptime.toFixed(1)}%</span>
                 </div>
                 <div className="flex justify-between pb-2 border-b border-brand-cyan/20">
                   <span className="text-brand-slate">Operators:</span>
