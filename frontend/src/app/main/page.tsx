@@ -1,25 +1,17 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback, Suspense } from 'react';
-import dynamic from 'next/dynamic';
 import Sidebar from '../../components/Sidebar';
 import Header from '../../components/Header';
 import { ToastProvider } from '../../contexts/ToastContext';
 import ToastContainer from '../../components/ToastContainer';
+import { LazyComponents, LoadingSkeleton } from '../../lib/lazy-imports';
 
-// Lazy load page components for better code splitting
-const Dashboard = dynamic(() => import('../../components/Dashboard'), {
-  loading: () => <div className="animate-pulse space-y-4 p-6"><div className="h-64 bg-brand-navy/50 rounded-lg"></div></div>,
-});
-const Reports = dynamic(() => import('../../components/Reports'), {
-  loading: () => <div className="animate-pulse space-y-4 p-6"><div className="h-64 bg-brand-navy/50 rounded-lg"></div></div>,
-});
-const Analytics = dynamic(() => import('../../components/Analytics'), {
-  loading: () => <div className="animate-pulse space-y-4 p-6"><div className="h-64 bg-brand-navy/50 rounded-lg"></div></div>,
-});
-const Settings = dynamic(() => import('../../components/Settings'), {
-  loading: () => <div className="animate-pulse space-y-4 p-6"><div className="h-64 bg-brand-navy/50 rounded-lg"></div></div>,
-});
+// Use centralized lazy loading with retry logic
+const Dashboard = LazyComponents.Dashboard;
+const Reports = LazyComponents.Reports;
+const Analytics = LazyComponents.Analytics;
+const Settings = LazyComponents.Settings;
 
 const pageDetails = {
   'Dashboard': { title: 'Dashboard de Análise Preditiva', subtitle: 'Bem-vindo, aqui está um resumo da sua operação.' },

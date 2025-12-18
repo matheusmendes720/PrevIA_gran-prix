@@ -70,9 +70,16 @@ export default function SupplyChainTab({ isChartReady }: SupplyChainTabProps) {
   }, [isChartReady]);
 
   useEffect(() => {
-    const timer = setTimeout(initializeCharts, 50);
-    return () => clearTimeout(timer);
-  }, [initializeCharts]);
+    if (!isChartReady) {
+      console.log('⏳ SupplyChainTab waiting for Chart.js...');
+      return;
+    }
+    console.log('🎨 SupplyChainTab initializing charts');
+    // Use requestAnimationFrame + setTimeout to ensure DOM is fully ready
+    requestAnimationFrame(() => {
+      setTimeout(initializeCharts, 100);
+    });
+  }, [isChartReady, initializeCharts]);
 
   return (
     <div ref={containerRef} className="supply-chain-tab-container">
@@ -108,6 +115,12 @@ export default function SupplyChainTab({ isChartReady }: SupplyChainTabProps) {
     </div>
   );
 }
+
+
+
+
+
+
 
 
 

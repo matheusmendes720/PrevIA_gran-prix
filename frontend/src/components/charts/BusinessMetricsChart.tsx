@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, memo } from 'react';
 import { ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ComposedChart, Line } from 'recharts';
 import Card from '../Card';
 import { apiClient } from '../../lib/api';
@@ -11,7 +11,7 @@ interface BusinessMetricsChartProps {
 
 const COLORS = ['#64ffda', '#60a5fa', '#a78bfa', '#f87171', '#34d399'];
 
-const BusinessMetricsChart: React.FC<BusinessMetricsChartProps> = ({ materialId }) => {
+const BusinessMetricsChart: React.FC<BusinessMetricsChartProps> = memo(({ materialId }) => {
   const [top5Families, setTop5Families] = useState<Top5Family[]>([]);
   const [tierAnalytics, setTierAnalytics] = useState<TierAnalytics[]>([]);
   const [loading, setLoading] = useState(true);
@@ -135,6 +135,18 @@ const BusinessMetricsChart: React.FC<BusinessMetricsChartProps> = ({ materialId 
     );
   }
 
+  // Memoize chart data to avoid recalculation on every render
+  const top5ChartData = useMemo(() => {
+    const validData = (top5Families || []).filter(item => item && (item.family_id || item.family_name));
+    return validData.map((item) => ({
+      name: item.family_name || `Família ${item.family_id}`,
+      movements: item.total_movements || 0,
+      percentage: item.percentage || 0,
+      materials: item.unique_materials || 0,
+      sites: item.unique_sites || 0,
+    }));
+  }, [top5Families]);
+
   const renderTop5Chart = () => {
     if (top5Families.length === 0) {
       return (
@@ -145,8 +157,7 @@ const BusinessMetricsChart: React.FC<BusinessMetricsChartProps> = ({ materialId 
       );
     }
 
-    const validData = (top5Families || []).filter(item => item && (item.family_id || item.family_name));
-    if (validData.length === 0) {
+    if (top5ChartData.length === 0) {
       return (
         <div className="flex flex-col items-center justify-center h-96">
           <p className="text-brand-slate mb-2">Nenhum dado válido de família encontrado</p>
@@ -155,13 +166,7 @@ const BusinessMetricsChart: React.FC<BusinessMetricsChartProps> = ({ materialId 
       );
     }
 
-    const chartData = validData.map((item) => ({
-      name: item.family_name || `Família ${item.family_id}`,
-      movements: item.total_movements || 0,
-      percentage: item.percentage || 0,
-      materials: item.unique_materials || 0,
-      sites: item.unique_sites || 0,
-    }));
+    const chartData = top5ChartData;
 
     return (
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -218,6 +223,19 @@ const BusinessMetricsChart: React.FC<BusinessMetricsChartProps> = ({ materialId 
     );
   };
 
+  // Memoize tier chart data
+  const tierChartData = useMemo(() => {
+    const validData = (tierAnalytics || []).filter(item => item && item.tier_nivel);
+    return validData.map((item) => ({
+      tier: item.tier_nivel,
+      materials: item.material_count || 0,
+      penalty: item.total_sla_penalty_brl || 0,
+      availability: item.avg_availability_target || 0,
+      downtime: item.avg_downtime_hours || 0,
+      risk: item.high_risk_count || 0,
+    }));
+  }, [tierAnalytics]);
+
   const renderTiersChart = () => {
     if (tierAnalytics.length === 0) {
       return (
@@ -228,8 +246,7 @@ const BusinessMetricsChart: React.FC<BusinessMetricsChartProps> = ({ materialId 
       );
     }
 
-    const validData = (tierAnalytics || []).filter(item => item && item.tier_nivel);
-    if (validData.length === 0) {
+    if (tierChartData.length === 0) {
       return (
         <div className="flex flex-col items-center justify-center h-96">
           <p className="text-brand-slate mb-2">Nenhum dado válido de tier encontrado</p>
@@ -238,14 +255,7 @@ const BusinessMetricsChart: React.FC<BusinessMetricsChartProps> = ({ materialId 
       );
     }
 
-    const chartData = validData.map((item) => ({
-      tier: item.tier_nivel,
-      materials: item.material_count || 0,
-      penalty: item.total_sla_penalty_brl || 0,
-      availability: item.avg_availability_target || 0,
-      downtime: item.avg_downtime_hours || 0,
-      risk: item.high_risk_count || 0,
-    }));
+    const chartData = tierChartData;
 
     return (
       <ResponsiveContainer width="100%" height={400}>
@@ -417,7 +427,9 @@ const BusinessMetricsChart: React.FC<BusinessMetricsChartProps> = ({ materialId 
       </div>
     </Card>
   );
-};
+});
+
+BusinessMetricsChart.displayName = 'BusinessMetricsChart';
 
 export default BusinessMetricsChart;
 

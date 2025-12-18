@@ -49,6 +49,81 @@ interface BusinessInsight {
   recommendedAction: string;
 }
 
+// New interfaces for enhanced features
+interface MacroEconomicData {
+  year: number;
+  quarter?: string;
+  ipca: number;
+  materialInflation: number;
+  usdBrl: number;
+  selic: number;
+  pibGrowth: number;
+  telecomCapex: number;
+}
+
+interface SectorAnalysis {
+  year: number;
+  brazil5G: number;
+  latam5G: number;
+  global5G: number;
+}
+
+interface OperatorShare {
+  operator: string;
+  share: number;
+  revenue: number;
+}
+
+interface CompetitorData {
+  company: string;
+  revenue: number;
+  ebitdaPercent: number;
+  leadTimeDays: number;
+  slaPercent: number;
+  position: string;
+}
+
+interface DemandForecast {
+  date: string;
+  forecast: number;
+  lower: number;
+  upper: number;
+  actual?: number;
+}
+
+interface RevenueScenario {
+  name: string;
+  revenue: number;
+  growth: number;
+  ebitdaMargin: number;
+  description: string;
+}
+
+interface ScenarioConfig {
+  demandGrowth: number;
+  usdRate: number;
+  leadTimeIncrease: number;
+}
+
+interface RiskScenario {
+  id: string;
+  title: string;
+  probability: number;
+  impact: number;
+  description: string;
+}
+
+interface MitigationStrategy {
+  id: string;
+  title: string;
+  investment: number;
+  savings: number;
+  roi: number;
+  timeline: string;
+  status: 'pending' | 'in_progress' | 'completed';
+  description: string;
+}
+
 // Mock data for fallback
 const MOCK_FAMILIES: BusinessFamilyMetric[] = [
   {
@@ -392,14 +467,174 @@ const MOCK_ALERTS_SUMMARY: AlertsSummary = {
   low: MOCK_ALERTS.filter(a => a.severity === 'LOW').length,
 };
 
+// New mock data for enhanced features
+const MOCK_MACRO_DATA: MacroEconomicData[] = [
+  { year: 2024, quarter: 'Q1', ipca: 4.5, materialInflation: 6.2, usdBrl: 4.85, selic: 11.75, pibGrowth: 2.8, telecomCapex: 45 },
+  { year: 2024, quarter: 'Q2', ipca: 4.2, materialInflation: 5.9, usdBrl: 5.05, selic: 11.25, pibGrowth: 2.6, telecomCapex: 46 },
+  { year: 2024, quarter: 'Q3', ipca: 4.0, materialInflation: 5.6, usdBrl: 5.20, selic: 10.75, pibGrowth: 2.5, telecomCapex: 47 },
+  { year: 2024, quarter: 'Q4', ipca: 3.9, materialInflation: 5.4, usdBrl: 5.30, selic: 10.50, pibGrowth: 2.7, telecomCapex: 47.5 },
+  { year: 2025, quarter: 'Q1', ipca: 3.8, materialInflation: 5.1, usdBrl: 5.35, selic: 10.25, pibGrowth: 2.5, telecomCapex: 48 },
+  { year: 2025, quarter: 'Q2', ipca: 3.7, materialInflation: 4.9, usdBrl: 5.40, selic: 10.00, pibGrowth: 2.4, telecomCapex: 49 },
+  { year: 2025, quarter: 'Q3', ipca: 3.6, materialInflation: 4.8, usdBrl: 5.45, selic: 9.75, pibGrowth: 2.6, telecomCapex: 50 },
+  { year: 2025, quarter: 'Q4', ipca: 3.5, materialInflation: 4.7, usdBrl: 5.48, selic: 9.50, pibGrowth: 2.7, telecomCapex: 51 },
+  { year: 2026, quarter: 'Q1F', ipca: 3.5, materialInflation: 4.8, usdBrl: 5.50, selic: 9.25, pibGrowth: 2.7, telecomCapex: 52 },
+];
+
+const MOCK_SECTOR_DATA: SectorAnalysis[] = [
+  { year: 2024, brazil5G: 15, latam5G: 12, global5G: 25 },
+  { year: 2025, brazil5G: 35, latam5G: 28, global5G: 45 },
+  { year: 2026, brazil5G: 55, latam5G: 45, global5G: 60 },
+];
+
+const MOCK_OPERATOR_SHARES: OperatorShare[] = [
+  { operator: 'Claro', share: 35, revenue: 311.5 },
+  { operator: 'Vivo', share: 32, revenue: 284.8 },
+  { operator: 'TIM', share: 28, revenue: 249.2 },
+  { operator: 'Outros', share: 5, revenue: 44.5 },
+];
+
+const MOCK_COMPETITORS: CompetitorData[] = [
+  { company: 'Nova Corrente', revenue: 890, ebitdaPercent: 28, leadTimeDays: 21, slaPercent: 98.5, position: 'Market Leader' },
+  { company: 'TG Telecom', revenue: 720, ebitdaPercent: 25, leadTimeDays: 28, slaPercent: 97.2, position: 'Challenger' },
+  { company: 'Infraset', revenue: 580, ebitdaPercent: 22, leadTimeDays: 35, slaPercent: 96.8, position: 'Regional' },
+];
+
+const MOCK_DEMAND_FORECAST: DemandForecast[] = Array.from({ length: 90 }, (_, i) => {
+  const baseValue = 1000 + i * 5;
+  const seasonal = Math.sin((i * Math.PI) / 30) * 100;
+  const trend = i * 2;
+  const forecast = baseValue + seasonal + trend;
+  return {
+    date: new Date(2026, 0, 1 + i).toISOString().split('T')[0],
+    forecast: Math.round(forecast),
+    lower: Math.round(forecast * 0.85),
+    upper: Math.round(forecast * 1.15),
+  };
+});
+
+const MOCK_REVENUE_SCENARIOS: RevenueScenario[] = [
+  { name: 'Base', revenue: 890, growth: 12, ebitdaMargin: 28, description: 'Cenário base com crescimento moderado' },
+  { name: 'Otimista', revenue: 1040, growth: 25, ebitdaMargin: 30, description: 'Cenário otimista com forte expansão 5G' },
+  { name: 'Pessimista', revenue: 780, growth: -8, ebitdaMargin: 25, description: 'Cenário pessimista com retração de mercado' },
+];
+
+const MOCK_RISK_SCENARIOS: RiskScenario[] = [
+  { id: 'risk-1', title: 'USD Spike R$ 6.50', probability: 15, impact: -85, description: 'Alta abrupta do dólar aumenta custos de importação' },
+  { id: 'risk-2', title: 'Demand Collapse -20%', probability: 8, impact: -180, description: 'Retração severa do mercado telecom' },
+  { id: 'risk-3', title: 'Supply Chain Crisis +30d', probability: 12, impact: -65, description: 'Crise logística aumenta lead time drasticamente' },
+  { id: 'risk-4', title: 'SELIC 13.5%', probability: 18, impact: -42, description: 'Aumento da taxa de juros eleva custo financeiro' },
+];
+
+const MOCK_MITIGATION_STRATEGIES: MitigationStrategy[] = [
+  {
+    id: 'mit-1',
+    title: 'USD Hedging Strategy',
+    investment: 5,
+    savings: 35,
+    roi: 7.0,
+    timeline: 'Q1 2026',
+    status: 'pending',
+    description: 'Implementar hedge cambial para 60% das compras USD-indexed',
+  },
+  {
+    id: 'mit-2',
+    title: 'Buffer Stock Optimization',
+    investment: 18,
+    savings: 45,
+    roi: 2.5,
+    timeline: 'Q2 2026',
+    status: 'pending',
+    description: 'Aumentar estoque de segurança de 21d para 35d em materiais críticos',
+  },
+  {
+    id: 'mit-3',
+    title: 'Supplier Diversification',
+    investment: 12,
+    savings: 28,
+    roi: 2.3,
+    timeline: 'Q1-Q2 2026',
+    status: 'in_progress',
+    description: 'Diversificar fornecedores para reduzir dependência única',
+  },
+  {
+    id: 'mit-4',
+    title: 'Dynamic Repricing Strategy',
+    investment: 2,
+    savings: 65,
+    roi: 32.5,
+    timeline: 'Q1 2026',
+    status: 'pending',
+    description: 'Implementar reajuste de preços indexado a IPCA + USD',
+  },
+];
+
+// VARIANCE ANALYSIS DATA
+const MOCK_VARIANCE_DATA = [
+  { site: 'Site SP-01', familia: 'Antenas', variance: 18.5, stdDev: 4.2, coefficient: 0.23, trend: 'increasing' },
+  { site: 'Site SP-01', familia: 'Cabos', variance: 12.3, stdDev: 3.1, coefficient: 0.25, trend: 'stable' },
+  { site: 'Site SP-01', familia: 'RRUs', variance: 25.8, stdDev: 5.8, coefficient: 0.22, trend: 'increasing' },
+  { site: 'Site RJ-02', familia: 'Antenas', variance: 22.1, stdDev: 4.9, coefficient: 0.22, trend: 'increasing' },
+  { site: 'Site RJ-02', familia: 'Cabos', variance: 8.7, stdDev: 2.3, coefficient: 0.26, trend: 'decreasing' },
+  { site: 'Site RJ-02', familia: 'RRUs', variance: 31.4, stdDev: 6.5, coefficient: 0.21, trend: 'increasing' },
+  { site: 'Site MG-03', familia: 'Antenas', variance: 15.2, stdDev: 3.8, coefficient: 0.25, trend: 'stable' },
+  { site: 'Site MG-03', familia: 'Cabos', variance: 10.1, stdDev: 2.7, coefficient: 0.27, trend: 'stable' },
+  { site: 'Site MG-03', familia: 'RRUs', variance: 19.6, stdDev: 4.6, coefficient: 0.23, trend: 'decreasing' },
+  { site: 'Site BA-04', familia: 'Antenas', variance: 28.9, stdDev: 6.2, coefficient: 0.21, trend: 'increasing' },
+  { site: 'Site BA-04', familia: 'Cabos', variance: 14.5, stdDev: 3.5, coefficient: 0.24, trend: 'stable' },
+  { site: 'Site BA-04', familia: 'RRUs', variance: 35.2, stdDev: 7.1, coefficient: 0.20, trend: 'increasing' },
+];
+
+// CORRELATION ANALYSIS DATA
+const MOCK_CORRELATION_DATA = [
+  { leadTime: 18, demanda: 420, familia: 'Antenas', elasticity: -0.65 },
+  { leadTime: 22, demanda: 385, familia: 'Antenas', elasticity: -0.65 },
+  { leadTime: 28, demanda: 310, familia: 'Antenas', elasticity: -0.65 },
+  { leadTime: 15, demanda: 680, familia: 'Cabos', elasticity: -0.72 },
+  { leadTime: 21, demanda: 590, familia: 'Cabos', elasticity: -0.72 },
+  { leadTime: 25, demanda: 510, familia: 'Cabos', elasticity: -0.72 },
+  { leadTime: 30, demanda: 450, familia: 'Cabos', elasticity: -0.72 },
+  { leadTime: 20, demanda: 280, familia: 'RRUs', elasticity: -0.58 },
+  { leadTime: 26, demanda: 230, familia: 'RRUs', elasticity: -0.58 },
+  { leadTime: 32, demanda: 190, familia: 'RRUs', elasticity: -0.58 },
+  { leadTime: 38, demanda: 165, familia: 'RRUs', elasticity: -0.58 },
+  { leadTime: 19, demanda: 520, familia: 'Conectores', elasticity: -0.68 },
+  { leadTime: 24, demanda: 460, familia: 'Conectores', elasticity: -0.68 },
+  { leadTime: 29, demanda: 390, familia: 'Conectores', elasticity: -0.68 },
+];
+
+// SENSITIVITY FACTORS
+const MOCK_SENSITIVITY_FACTORS = [
+  { factor: 'Crescimento de Demanda', baseImpact: 0, lowImpact: -180, highImpact: 280, unit: 'R$ M' },
+  { factor: 'Taxa de Câmbio (USD)', baseImpact: 0, lowImpact: -120, highImpact: 95, unit: 'R$ M' },
+  { factor: 'Lead Time Médio', baseImpact: 0, lowImpact: -85, highImpact: 45, unit: 'R$ M' },
+  { factor: 'Taxa SELIC', baseImpact: 0, lowImpact: -65, highImpact: 38, unit: 'R$ M' },
+  { factor: 'Inflação de Materiais', baseImpact: 0, lowImpact: -55, highImpact: 25, unit: 'R$ M' },
+  { factor: 'SLA Compliance', baseImpact: 0, lowImpact: -42, highImpact: 78, unit: 'R$ M' },
+];
+
 export default function BusinessFeaturesPage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isChartLoaded, setIsChartLoaded] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
   const initRef = useRef(false);
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<'overview' | 'families' | 'tiers' | 'market-intelligence' | 'strategic-recommendations' | 'business-metrics' | 'temporal-trends' | 'predictive-analytics' | 'alerts'>('overview');
+  // Two-tier tab navigation state
+  const [mainTab, setMainTab] = useState<'visao-geral' | 'mercado' | 'previsoes' | 'cenarios'>('visao-geral');
+  const [subTabs, setSubTabs] = useState<Record<string, string>>({
+    'visao-geral': 'agregacao',
+    'mercado': 'macro',
+    'previsoes': 'demanda',
+    'cenarios': 'configuracao'
+  });
+  
   const [currentInsightIdx, setCurrentInsightIdx] = useState(0);
+  
+  // Scenario configuration state
+  const [scenarioConfig, setScenarioConfig] = useState<ScenarioConfig>({
+    demandGrowth: 12,
+    usdRate: 5.20,
+    leadTimeIncrease: 0,
+  });
   
   // Chart instances refs - store all chart instances to properly destroy them
   const chartRefs = useRef<{ [key: string]: any }>({});
@@ -417,20 +652,21 @@ export default function BusinessFeaturesPage() {
 
   // Log tab changes
   useEffect(() => {
-    console.log('📊 Tab changed to:', activeTab);
-  }, [activeTab]);
+    console.log('📊 Main tab changed to:', mainTab, '| Sub-tab:', subTabs[mainTab]);
+  }, [mainTab, subTabs]);
 
   // Fetch Market Intelligence data
   useEffect(() => {
     const fetchMarketIntelligence = async () => {
-      if (!['market-intelligence', 'strategic-recommendations', 'business-metrics', 'temporal-trends', 'predictive-analytics', 'alerts'].includes(activeTab)) {
+      const currentSubTab = subTabs[mainTab];
+      if (!['market-intelligence', 'strategic-recommendations', 'business-metrics', 'temporal-trends', 'predictive-analytics', 'alerts'].includes(currentSubTab)) {
         return;
       }
 
       setMiLoading(true);
       try {
         // Fetch clusters
-        if (activeTab === 'market-intelligence') {
+        if (currentSubTab === 'market-intelligence') {
           const clustersRes = await apiClient.getMarketClusters();
           if (clustersRes.status === 'success' && clustersRes.data && clustersRes.data.length > 0) {
             setMarketClusters(clustersRes.data);
@@ -447,7 +683,7 @@ export default function BusinessFeaturesPage() {
         }
 
         // Fetch strategic recommendations
-        if (activeTab === 'strategic-recommendations') {
+        if (currentSubTab === 'strategic-recommendations') {
           const recRes = await apiClient.getStrategicRecommendations();
           if (recRes.status === 'success' && recRes.data && recRes.data.recommendations && recRes.data.recommendations.length > 0) {
             setStrategicRecommendations(recRes.data.recommendations);
@@ -457,7 +693,7 @@ export default function BusinessFeaturesPage() {
         }
 
         // Fetch business metrics
-        if (activeTab === 'business-metrics') {
+        if (currentSubTab === 'business-metrics') {
           const metricsRes = await apiClient.getBusinessMetrics();
           if (metricsRes.status === 'success' && metricsRes.data) {
             setBusinessMetrics(metricsRes.data);
@@ -467,7 +703,7 @@ export default function BusinessFeaturesPage() {
         }
 
         // Fetch temporal trends
-        if (activeTab === 'temporal-trends') {
+        if (currentSubTab === 'temporal-trends') {
           const trendsRes = await apiClient.getTemporalTrends();
           if (trendsRes.status === 'success' && trendsRes.data && trendsRes.data.length > 0) {
             setTemporalTrends(trendsRes.data);
@@ -477,7 +713,7 @@ export default function BusinessFeaturesPage() {
         }
 
         // Fetch predictive analysis
-        if (activeTab === 'predictive-analytics') {
+        if (currentSubTab === 'predictive-analytics') {
           const predRes = await apiClient.getPredictiveAnalysis();
           if (predRes.status === 'success' && predRes.data) {
             setPredictiveAnalysis(predRes.data);
@@ -487,7 +723,7 @@ export default function BusinessFeaturesPage() {
         }
 
         // Fetch alerts
-        if (activeTab === 'alerts') {
+        if (currentSubTab === 'alerts') {
           const alertsRes = await apiClient.getMarketIntelligenceAlerts();
           if (alertsRes.status === 'success' && alertsRes.data && alertsRes.data.alerts && alertsRes.data.alerts.length > 0) {
             setAlerts(alertsRes.data.alerts);
@@ -500,17 +736,17 @@ export default function BusinessFeaturesPage() {
       } catch (error: any) {
         console.error('Error fetching market intelligence data:', error);
         // Set mock data on error
-        if (activeTab === 'market-intelligence') {
+        if (currentSubTab === 'market-intelligence') {
           setMarketClusters(MOCK_MARKET_CLUSTERS);
-        } else if (activeTab === 'strategic-recommendations') {
+        } else if (currentSubTab === 'strategic-recommendations') {
           setStrategicRecommendations(MOCK_STRATEGIC_RECOMMENDATIONS);
-        } else if (activeTab === 'business-metrics') {
+        } else if (currentSubTab === 'business-metrics') {
           setBusinessMetrics(MOCK_BUSINESS_METRICS);
-        } else if (activeTab === 'temporal-trends') {
+        } else if (currentSubTab === 'temporal-trends') {
           setTemporalTrends(MOCK_TEMPORAL_TRENDS);
-        } else if (activeTab === 'predictive-analytics') {
+        } else if (currentSubTab === 'predictive-analytics') {
           setPredictiveAnalysis(MOCK_PREDICTIVE_ANALYSIS);
-        } else if (activeTab === 'alerts') {
+        } else if (currentSubTab === 'alerts') {
           setAlerts(MOCK_ALERTS);
           setAlertsSummary(MOCK_ALERTS_SUMMARY);
         }
@@ -520,7 +756,7 @@ export default function BusinessFeaturesPage() {
     };
 
     fetchMarketIntelligence();
-  }, [activeTab]);
+  }, [mainTab, subTabs]);
   
   const [apiData, setApiData] = useState<{
     families: BusinessFamilyMetric[];
@@ -645,17 +881,9 @@ export default function BusinessFeaturesPage() {
 
   // Filter insights by category
   const filteredInsights = useMemo(() => {
-    let insights: BusinessInsight[] = [];
-    if (activeTab === 'families') {
-      insights = MOCK_INSIGHTS.filter(i => i.category === 'Revenue' || i.category === 'Opportunity');
-    } else if (activeTab === 'tiers') {
-      insights = MOCK_INSIGHTS.filter(i => i.category === 'Risk');
-    } else {
-      insights = MOCK_INSIGHTS;
-    }
-    console.log('📊 Filtered insights for tab', activeTab, ':', insights.length, 'insights');
-    return insights;
-  }, [activeTab]);
+    // Return all insights for new tab structure
+    return MOCK_INSIGHTS;
+  }, []);
 
   const currentInsight = filteredInsights[currentInsightIdx] || filteredInsights[0];
 
@@ -771,13 +999,8 @@ export default function BusinessFeaturesPage() {
     }
 
     // Check if data is ready
-    if (['overview', 'families', 'tiers'].includes(activeTab) && apiData.loading) {
+    if (apiData.loading) {
       console.log('⏳ Waiting for API data...');
-      return;
-    }
-
-    if (['market-intelligence', 'strategic-recommendations', 'business-metrics', 'temporal-trends', 'predictive-analytics', 'alerts'].includes(activeTab) && miLoading) {
-      console.log('⏳ Waiting for MI data...');
       return;
     }
 
@@ -785,10 +1008,10 @@ export default function BusinessFeaturesPage() {
     requestAnimationFrame(() => {
       // Additional delay to ensure conditional rendering is complete
       setTimeout(() => {
-        console.log('📊 Initializing charts for tab:', activeTab);
+        console.log('📊 Initializing charts for main tab:', mainTab, 'sub-tab:', subTabs[mainTab]);
 
         // Top 5 Families Revenue Chart
-        if ((activeTab === 'overview' || activeTab === 'families') && apiData.families.length > 0) {
+        if (mainTab === 'visao-geral' && subTabs['visao-geral'] === 'agregacao' && apiData.families.length > 0) {
           createOrUpdateChart('familiesRevenueChart', {
           type: 'bar',
           data: {
@@ -859,8 +1082,8 @@ export default function BusinessFeaturesPage() {
         });
       }
 
-        // Tier Analysis Chart
-        if ((activeTab === 'overview' || activeTab === 'tiers') && apiData.tiers.length > 0) {
+        // Tier Analysis Chart  
+        if (mainTab === 'visao-geral' && subTabs['visao-geral'] === 'agregacao' && apiData.tiers.length > 0) {
           createOrUpdateChart('tiersMatrixChart', {
           type: 'scatter',
           data: {
@@ -918,8 +1141,8 @@ export default function BusinessFeaturesPage() {
         });
       }
 
-        // Growth Trend Chart (if overview tab)
-        if (activeTab === 'overview') {
+        // Growth Trend Chart (disabled for new structure)
+        if (false) {
           createOrUpdateChart('growthTrendChart', {
             type: 'line',
             data: {
@@ -970,8 +1193,8 @@ export default function BusinessFeaturesPage() {
           });
       }
 
-        // Market Intelligence Charts
-        if (activeTab === 'market-intelligence' && marketClusters.length > 0) {
+        // Market Intelligence Charts (disabled for new structure)
+        if (false && marketClusters.length > 0) {
           createOrUpdateChart('clustersMatrixChart', {
           type: 'scatter',
           data: {
@@ -1007,8 +1230,8 @@ export default function BusinessFeaturesPage() {
         });
       }
 
-        // Business Metrics Charts
-        if (activeTab === 'business-metrics' && businessMetrics) {
+        // Business Metrics Charts (disabled for new structure)
+        if (false && businessMetrics) {
           createOrUpdateChart('roiBreakdownChart', {
           type: 'bar',
           data: {
@@ -1041,8 +1264,8 @@ export default function BusinessFeaturesPage() {
         });
       }
 
-        // Temporal Trends Charts
-        if (activeTab === 'temporal-trends' && temporalTrends.length > 0) {
+        // Temporal Trends Charts (disabled for new structure)
+        if (false && temporalTrends.length > 0) {
           createOrUpdateChart('temporalTrendsChart', {
           type: 'line',
           data: {
@@ -1083,8 +1306,8 @@ export default function BusinessFeaturesPage() {
         });
       }
 
-        // Predictive Analytics Charts
-        if (activeTab === 'predictive-analytics' && predictiveAnalysis) {
+        // Predictive Analytics Charts (disabled for new structure)
+        if (false && predictiveAnalysis) {
           const historical = predictiveAnalysis.historical || [];
           const labels = [...historical.map(h => h.phase.replace('phase_', 'Phase ').toUpperCase()), 'Phase 4 (Predicted)'];
           createOrUpdateChart('predictiveChart', {
@@ -1127,9 +1350,278 @@ export default function BusinessFeaturesPage() {
           },
         });
       }
+
+        // NEW CHARTS FOR ENHANCED FEATURES
+        // Macro Economics Charts
+        if (mainTab === 'mercado' && subTabs['mercado'] === 'macro') {
+          // IPCA vs Material Inflation
+          createOrUpdateChart('macroIPCAChart', {
+            type: 'line',
+            data: {
+              labels: MOCK_MACRO_DATA.map(d => d.quarter || d.year.toString()),
+              datasets: [
+                { label: 'IPCA (%)', data: MOCK_MACRO_DATA.map(d => d.ipca), borderColor: 'rgba(50, 184, 198, 1)', tension: 0.4 },
+                { label: 'Inflação Materiais (%)', data: MOCK_MACRO_DATA.map(d => d.materialInflation), borderColor: 'rgba(230, 129, 97, 1)', tension: 0.4 },
+              ],
+            },
+            options: { responsive: true, maintainAspectRatio: false },
+          });
+
+          // USD/BRL Chart
+          createOrUpdateChart('macroUSDChart', {
+            type: 'line',
+            data: {
+              labels: MOCK_MACRO_DATA.map(d => d.quarter || d.year.toString()),
+              datasets: [{ label: 'USD/BRL', data: MOCK_MACRO_DATA.map(d => d.usdBrl), borderColor: 'rgba(50, 184, 198, 1)', fill: true, tension: 0.4 }],
+            },
+            options: { responsive: true, maintainAspectRatio: false },
+          });
+
+          // SELIC Chart
+          createOrUpdateChart('macroSELICChart', {
+            type: 'line',
+            data: {
+              labels: MOCK_MACRO_DATA.map(d => d.quarter || d.year.toString()),
+              datasets: [{ label: 'SELIC (%)', data: MOCK_MACRO_DATA.map(d => d.selic), borderColor: 'rgba(230, 129, 97, 1)', tension: 0.4 }],
+            },
+            options: { responsive: true, maintainAspectRatio: false },
+          });
+
+          // PIB x Telecom Investment
+          createOrUpdateChart('macroPIBChart', {
+            type: 'bar',
+            data: {
+              labels: MOCK_MACRO_DATA.map(d => d.quarter || d.year.toString()),
+              datasets: [
+                { label: 'PIB Growth (%)', data: MOCK_MACRO_DATA.map(d => d.pibGrowth), type: 'line', borderColor: 'rgba(50, 184, 198, 1)', yAxisID: 'y1' },
+                { label: 'Telecom Capex (R$ B)', data: MOCK_MACRO_DATA.map(d => d.telecomCapex), backgroundColor: 'rgba(230, 129, 97, 0.6)' },
+              ],
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: {}, y1: { type: 'linear', position: 'right' } } },
+          });
+        }
+
+        // Sector Analysis Charts
+        if (mainTab === 'mercado' && subTabs['mercado'] === 'setor') {
+          // 5G Growth Chart
+          createOrUpdateChart('sector5GChart', {
+            type: 'line',
+            data: {
+              labels: MOCK_SECTOR_DATA.map(d => d.year),
+              datasets: [
+                { label: 'Brasil', data: MOCK_SECTOR_DATA.map(d => d.brazil5G), borderColor: 'rgba(50, 184, 198, 1)', tension: 0.4 },
+                { label: 'LATAM', data: MOCK_SECTOR_DATA.map(d => d.latam5G), borderColor: 'rgba(230, 129, 97, 1)', tension: 0.4 },
+                { label: 'Global', data: MOCK_SECTOR_DATA.map(d => d.global5G), borderColor: 'rgba(255, 84, 89, 1)', tension: 0.4 },
+              ],
+            },
+            options: { responsive: true, maintainAspectRatio: false },
+          });
+
+          // Operator Market Share
+          createOrUpdateChart('sectorOperatorsChart', {
+            type: 'doughnut',
+            data: {
+              labels: MOCK_OPERATOR_SHARES.map(o => o.operator),
+              datasets: [{
+                data: MOCK_OPERATOR_SHARES.map(o => o.share),
+                backgroundColor: ['rgba(50, 184, 198, 0.7)', 'rgba(230, 129, 97, 0.7)', 'rgba(255, 84, 89, 0.7)', 'rgba(119, 124, 124, 0.5)'],
+              }],
+            },
+            options: { responsive: true, maintainAspectRatio: false },
+          });
+        }
+
+        // Demand Forecast Chart
+        if (mainTab === 'previsoes' && subTabs['previsoes'] === 'demanda') {
+          const forecastData = MOCK_DEMAND_FORECAST.slice(0, 30); // Show first 30 days for visibility
+          createOrUpdateChart('demandForecastChart', {
+            type: 'line',
+            data: {
+              labels: forecastData.map(d => new Date(d.date).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })),
+              datasets: [
+                { label: 'Previsão', data: forecastData.map(d => d.forecast), borderColor: 'rgba(50, 184, 198, 1)', tension: 0.4 },
+                { label: 'Limite Superior', data: forecastData.map(d => d.upper), borderColor: 'rgba(50, 184, 198, 0.3)', fill: '+1', tension: 0.4 },
+                { label: 'Limite Inferior', data: forecastData.map(d => d.lower), borderColor: 'rgba(50, 184, 198, 0.3)', fill: false, tension: 0.4 },
+              ],
+            },
+            options: { responsive: true, maintainAspectRatio: false },
+          });
+        }
+
+        // Revenue Scenarios Chart
+        if (mainTab === 'previsoes' && subTabs['previsoes'] === 'receita') {
+          createOrUpdateChart('revenueScenarioChart', {
+            type: 'bar',
+            data: {
+              labels: MOCK_REVENUE_SCENARIOS.map(s => s.name),
+              datasets: [{
+                label: 'Receita (R$ M)',
+                data: MOCK_REVENUE_SCENARIOS.map(s => s.revenue),
+                backgroundColor: MOCK_REVENUE_SCENARIOS.map(s => 
+                  s.name === 'Base' ? 'rgba(50, 184, 198, 0.6)' : 
+                  s.name === 'Otimista' ? 'rgba(34, 197, 94, 0.6)' : 'rgba(255, 84, 89, 0.6)'
+                ),
+                borderColor: MOCK_REVENUE_SCENARIOS.map(s => 
+                  s.name === 'Base' ? 'rgba(50, 184, 198, 1)' : 
+                  s.name === 'Otimista' ? 'rgba(34, 197, 94, 1)' : 'rgba(255, 84, 89, 1)'
+                ),
+                borderWidth: 2,
+              }],
+            },
+            options: { 
+              responsive: true, 
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: function(context: any) {
+                      const scenario = MOCK_REVENUE_SCENARIOS[context.dataIndex];
+                      return [
+                        `Receita: R$ ${scenario.revenue}M`,
+                        `Crescimento: ${scenario.growth}%`,
+                        `EBITDA: ${scenario.ebitdaMargin}%`
+                      ];
+                    },
+                  },
+                },
+              },
+            },
+          });
+        }
+
+        // Cost Indexation Charts
+        if (mainTab === 'previsoes' && subTabs['previsoes'] === 'custos') {
+          // Material Cost Indexation
+          createOrUpdateChart('costMaterialChart', {
+            type: 'line',
+            data: {
+              labels: ['Q1 2024', 'Q2 2024', 'Q3 2024', 'Q4 2024', 'Q1 2025 (Est)', 'Q2 2025 (Est)'],
+              datasets: [
+                { label: 'Custo Base (R$ M)', data: [120, 122, 125, 130, 135, 140], borderColor: 'rgba(50, 184, 198, 1)', tension: 0.4 },
+                { label: 'Com IPCA+USD', data: [120, 124, 129, 137, 145, 153], borderColor: 'rgba(230, 129, 97, 1)', tension: 0.4, borderDash: [5, 5] },
+              ],
+            },
+            options: { 
+              responsive: true, 
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: true, position: 'top' },
+              },
+            },
+          });
+
+          // Financial Cost (SELIC Impact)
+          createOrUpdateChart('costFinancialChart', {
+            type: 'line',
+            data: {
+              labels: ['Q1 2024', 'Q2 2024', 'Q3 2024', 'Q4 2024', 'Q1 2025 (Est)', 'Q2 2025 (Est)'],
+              datasets: [{
+                label: 'Custo Financeiro (R$ M)',
+                data: [15, 14.5, 13.8, 13, 12.2, 11.5],
+                borderColor: 'rgba(255, 84, 89, 1)',
+                backgroundColor: 'rgba(255, 84, 89, 0.1)',
+                fill: true,
+                tension: 0.4,
+              }],
+            },
+            options: { 
+              responsive: true, 
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+              },
+            },
+          });
+        }
+
+        // Correlation Analysis Chart
+        if (mainTab === 'visao-geral' && subTabs['visao-geral'] === 'correlacao') {
+          createOrUpdateChart('correlationScatterChart', {
+            type: 'scatter',
+            data: {
+              datasets: [
+                {
+                  label: 'Antenas',
+                  data: MOCK_CORRELATION_DATA.filter(d => d.familia === 'Antenas').map(d => ({ x: d.leadTime, y: d.demanda })),
+                  backgroundColor: 'rgba(50, 184, 198, 0.6)',
+                  borderColor: 'rgba(50, 184, 198, 1)',
+                  pointRadius: 8,
+                },
+                {
+                  label: 'Cabos',
+                  data: MOCK_CORRELATION_DATA.filter(d => d.familia === 'Cabos').map(d => ({ x: d.leadTime, y: d.demanda })),
+                  backgroundColor: 'rgba(230, 129, 97, 0.6)',
+                  borderColor: 'rgba(230, 129, 97, 1)',
+                  pointRadius: 8,
+                },
+                {
+                  label: 'RRUs',
+                  data: MOCK_CORRELATION_DATA.filter(d => d.familia === 'RRUs').map(d => ({ x: d.leadTime, y: d.demanda })),
+                  backgroundColor: 'rgba(255, 84, 89, 0.6)',
+                  borderColor: 'rgba(255, 84, 89, 1)',
+                  pointRadius: 8,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: true, position: 'top' },
+              },
+              scales: {
+                x: { title: { display: true, text: 'Lead Time (dias)' } },
+                y: { title: { display: true, text: 'Demanda (unidades)' } },
+              },
+            },
+          });
+        }
+
+        // Sensitivity Tornado Chart
+        if (mainTab === 'cenarios' && subTabs['cenarios'] === 'sensibilidade') {
+          createOrUpdateChart('sensitivityTornadoChart', {
+            type: 'bar',
+            data: {
+              labels: MOCK_SENSITIVITY_FACTORS.map(f => f.factor),
+              datasets: [
+                {
+                  label: 'Impacto Negativo',
+                  data: MOCK_SENSITIVITY_FACTORS.map(f => f.lowImpact),
+                  backgroundColor: 'rgba(255, 84, 89, 0.7)',
+                  borderColor: 'rgba(255, 84, 89, 1)',
+                  borderWidth: 2,
+                },
+                {
+                  label: 'Impacto Positivo',
+                  data: MOCK_SENSITIVITY_FACTORS.map(f => f.highImpact),
+                  backgroundColor: 'rgba(34, 197, 94, 0.7)',
+                  borderColor: 'rgba(34, 197, 94, 1)',
+                  borderWidth: 2,
+                },
+              ],
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: true, position: 'top' },
+              },
+              scales: {
+                x: { 
+                  title: { display: true, text: 'Impacto na Receita (R$ M)' },
+                  stacked: false,
+                },
+              },
+            },
+          });
+        }
+
       }, 500); // Delay to ensure DOM is ready
     });
-  }, [isInitialized, isChartLoaded, activeTab, apiData.loading, apiData.families, apiData.tiers, miLoading, marketClusters, businessMetrics, temporalTrends, predictiveAnalysis, summary.totalRevenue]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isInitialized, isChartLoaded, mainTab, subTabs, apiData.loading, apiData.families, apiData.tiers, summary.totalRevenue]);
 
   // Effect to initialize charts when tab or data changes
   useEffect(() => {
@@ -1328,7 +1820,7 @@ export default function BusinessFeaturesPage() {
             padding: var(--space-12) var(--space-20);
             background: transparent;
             border: none;
-            border-bottom: 2px solid transparent;
+            border-bottom: 3px solid transparent;
             color: var(--color-text-secondary);
             cursor: pointer;
             font-size: 17px;
@@ -1336,15 +1828,54 @@ export default function BusinessFeaturesPage() {
             transition: all 0.3s ease;
             position: relative;
             bottom: -1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
           }
 
           .tab-button:hover {
             color: var(--color-primary);
+            background: rgba(50, 184, 198, 0.05);
           }
 
           .tab-button.active {
             color: var(--color-primary);
             border-bottom-color: var(--color-primary);
+            font-weight: 600;
+            background: rgba(50, 184, 198, 0.08);
+          }
+
+          .subtabs-container {
+            display: flex;
+            gap: var(--space-8);
+            margin-bottom: var(--space-24);
+            border-bottom: 1px solid var(--color-border);
+            flex-wrap: wrap;
+            padding-left: var(--space-12);
+          }
+
+          .subtab-button {
+            padding: var(--space-8) var(--space-16);
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            bottom: -1px;
+          }
+
+          .subtab-button:hover {
+            color: var(--color-primary);
+          }
+
+          .subtab-button.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+            font-weight: 600;
           }
 
           .charts-grid {
@@ -1631,6 +2162,12 @@ export default function BusinessFeaturesPage() {
             display: inline-block;
           }
 
+          /* Override for table cells to preserve table layout */
+          td.tooltip-wrapper,
+          th.tooltip-wrapper {
+            display: table-cell;
+          }
+
           .tooltip-content {
             visibility: hidden;
             opacity: 0;
@@ -1749,6 +2286,211 @@ export default function BusinessFeaturesPage() {
             margin-bottom: 0;
           }
 
+          /* INFO CARDS & MICRO-INSIGHTS */
+          .info-card-mini {
+            background: linear-gradient(135deg, rgba(50, 184, 198, 0.05) 0%, rgba(50, 184, 198, 0.02) 100%);
+            border-left: 4px solid var(--color-primary);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            margin: var(--space-16) 0;
+            font-size: 14px;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            cursor: help;
+          }
+
+          .info-card-mini:hover {
+            background: linear-gradient(135deg, rgba(50, 184, 198, 0.12) 0%, rgba(50, 184, 198, 0.05) 100%);
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(50, 184, 198, 0.2);
+          }
+
+          .info-card-mini .info-title {
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--space-8);
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+          }
+
+          .info-card-mini .info-content {
+            color: var(--color-text);
+          }
+
+          .info-card-mini .info-formula {
+            font-family: 'Courier New', monospace;
+            background: rgba(119, 124, 124, 0.1);
+            padding: var(--space-8);
+            border-radius: var(--radius-sm);
+            margin-top: var(--space-8);
+            font-size: 13px;
+            color: var(--color-primary);
+          }
+
+          /* HOVER METRIC CARDS WITH TOOLTIPS */
+          .metric-card-hover {
+            position: relative;
+            cursor: help;
+            transition: all 0.3s ease;
+          }
+
+          .metric-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(50, 184, 198, 0.3);
+            border-color: var(--color-primary);
+          }
+
+          .metric-hover-detail {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            top: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background: rgba(31, 33, 33, 0.98);
+            backdrop-filter: blur(12px);
+            color: var(--color-text);
+            padding: var(--space-20);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--color-primary);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+            width: 320px;
+            max-width: 90vw;
+            z-index: 10000;
+            font-size: 14px;
+            line-height: 1.7;
+            transition: all 0.3s ease;
+            pointer-events: none;
+          }
+
+          .metric-card-hover:hover .metric-hover-detail {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+          }
+
+          .metric-hover-detail::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 8px solid;
+            border-color: transparent transparent var(--color-primary) transparent;
+          }
+
+          .metric-hover-detail .detail-title {
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--space-12);
+            font-size: 15px;
+          }
+
+          .metric-hover-detail .detail-text {
+            margin-bottom: var(--space-8);
+          }
+
+          .metric-hover-detail .detail-formula {
+            background: rgba(50, 184, 198, 0.1);
+            padding: var(--space-8);
+            border-radius: var(--radius-sm);
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--color-primary);
+            margin-top: var(--space-8);
+          }
+
+          /* QUICK REFERENCE CARDS */
+          .quick-ref-card {
+            background: rgba(230, 129, 97, 0.05);
+            border: 2px dashed rgba(230, 129, 97, 0.3);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            margin: var(--space-24) 0;
+            transition: all 0.3s ease;
+          }
+
+          .quick-ref-card:hover {
+            background: rgba(230, 129, 97, 0.1);
+            border-color: rgba(230, 129, 97, 0.6);
+            transform: scale(1.02);
+          }
+
+          .quick-ref-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(230, 129, 97, 1);
+            margin-bottom: var(--space-16);
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+          }
+
+          .quick-ref-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-16);
+          }
+
+          .quick-ref-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+          }
+
+          .quick-ref-label {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          }
+
+          .quick-ref-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-text);
+          }
+
+          /* MICRO INSIGHT BADGES */
+          .micro-insight-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-8);
+            background: rgba(50, 184, 198, 0.1);
+            padding: var(--space-8) var(--space-16);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-primary);
+            margin: var(--space-8) var(--space-4);
+            transition: all 0.2s ease;
+            cursor: help;
+            border: 1px solid rgba(50, 184, 198, 0.2);
+          }
+
+          .micro-insight-badge:hover {
+            background: rgba(50, 184, 198, 0.2);
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(50, 184, 198, 0.3);
+          }
+
+          /* TECHNICAL FOOTNOTE */
+          .technical-footnote {
+            background: rgba(119, 124, 124, 0.05);
+            border-radius: var(--radius-base);
+            padding: var(--space-12) var(--space-16);
+            margin-top: var(--space-16);
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            border-left: 3px solid rgba(119, 124, 124, 0.3);
+          }
+
+          .technical-footnote strong {
+            color: var(--color-text);
+          }
+
           @media (max-width: 768px) {
             .charts-grid {
               grid-template-columns: 1fr;
@@ -1770,44 +2512,126 @@ export default function BusinessFeaturesPage() {
           <p>Inteligência de negócio consolidada: famílias, tiers, penalidades e receita para decisões estratégicas</p>
         </div>
 
-        {/* Summary Banner */}
+        {/* Summary Banner - Enhanced with Hover Details */}
         <div className="summary-banner">
-          <div className="metric-card tooltip-wrapper">
+          <div className="metric-card metric-card-hover">
             <div className="label">Receita Total</div>
             <div className="value">R$ {(summary.totalRevenue / 1000000).toFixed(1)}M</div>
             <div className="unit">Consolidada</div>
-            <div className="tooltip-content">
-              <strong>Receita Total Consolidada</strong>
-              <br/><br/>
-              Soma da receita estimada de todas as famílias de produtos. Baseada em movimentações e métricas de volume.
-              <br/><br/>
-              <strong>Uso:</strong> Use esta métrica para entender o tamanho total do negócio e comparar com períodos anteriores.
+            <div className="metric-hover-detail">
+              <div className="detail-title">📊 Receita Total Consolidada</div>
+              <div className="detail-text">
+                Soma estimada de todas as receitas geradas por famílias de produtos (Antenas, Cabos, RRUs, Conectores).
+              </div>
+              <div className="detail-formula">
+                Revenue = Σ (Demanda × Preço Médio × Sites)
+                <br/>
+                Baseado em movimentações reais e pricing histórico
+              </div>
+              <div className="detail-text" style={{ marginTop: '8px' }}>
+                <strong>Benchmark:</strong> Média mercado BR: R$ 650-900M (operadoras médio porte)
+              </div>
             </div>
           </div>
-          <div className="metric-card tooltip-wrapper">
+          <div className="metric-card metric-card-hover">
             <div className="label">Crescimento QoQ</div>
             <div className="value" style={{ color: summary.growthQoQ > 0 ? 'var(--color-green-500)' : 'var(--color-red-400)' }}>
               {summary.growthQoQ > 0 ? '+' : ''}{summary.growthQoQ.toFixed(1)}%
             </div>
             <div className="unit">Quarter-over-Quarter</div>
-            <div className="tooltip-content">
-              <strong>Crescimento Quarter-over-Quarter</strong>
-              <br/><br/>
-              Percentual de crescimento da receita comparado ao trimestre anterior. Valores positivos indicam expansão do negócio.
-              <br/><br/>
-              <strong>Uso:</strong> Monitore esta métrica para identificar tendências de crescimento e ajustar estratégias comerciais.
+            <div className="metric-hover-detail">
+              <div className="detail-title">📈 Crescimento Trimestral (QoQ)</div>
+              <div className="detail-text">
+                Variação percentual da receita: Q4 2025 vs Q3 2025
+              </div>
+              <div className="detail-formula">
+                QoQ% = ((Rev_Q4 - Rev_Q3) / Rev_Q3) × 100
+              </div>
+              <div className="detail-text" style={{ marginTop: '8px' }}>
+                <strong>Target Setorial:</strong> 8-12% QoQ (expansão 5G)
+                <br/>
+                <strong>CAGR 3Y:</strong> ~35-40% (2023-2026)
+              </div>
             </div>
           </div>
-          <div className="metric-card tooltip-wrapper">
+          <div className="metric-card metric-card-hover">
             <div className="label">Maior Risco</div>
             <div className="value">{summary.biggestRisk}</div>
             <div className="unit">R$ {((summary.biggestRiskExposure) / 1000).toFixed(0)}k exposição</div>
-            <div className="tooltip-content">
-              <strong>Maior Risco de Penalidade</strong>
-              <br/><br/>
-              Tier que apresenta maior exposição financeira a penalidades contratuais. Requer atenção imediata para mitigação.
-              <br/><br/>
-              <strong>Uso:</strong> Foque esforços de prevenção e otimização neste tier para reduzir risco financeiro.
+            <div className="metric-hover-detail">
+              <div className="detail-title">⚠️ Tier de Maior Risco</div>
+              <div className="detail-text">
+                Tier com maior exposição a penalidades contratuais e criticidade operacional
+              </div>
+              <div className="detail-formula">
+                Risk Score = (Penalty Value × 0.4) + 
+                <br/>
+                (Critical Materials × 0.35) + 
+                <br/>
+                (SLA Target × 0.25)
+              </div>
+              <div className="detail-text" style={{ marginTop: '8px' }}>
+                <strong>TIER_1:</strong> SLA &gt; 99%, Penalty ~R$ 15-25k/material
+                <br/>
+                <strong>Mitigação:</strong> Buffer optimization (ROI 2.5x)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Micro Insights */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-8)', marginBottom: 'var(--space-24)' }}>
+          <span className="micro-insight-badge" title="Receita por Funcionário: Indicador de produtividade">
+            💡 Rev/FTE: R$ 2.1M
+          </span>
+          <span className="micro-insight-badge" title="Average Revenue Per User (operadoras)">
+            📱 ARPU: R$ 68/mês
+          </span>
+          <span className="micro-insight-badge" title="Customer Acquisition Cost">
+            💰 CAC: R$ 280
+          </span>
+          <span className="micro-insight-badge" title="Lifetime Value / Customer Acquisition Cost ratio">
+            📊 LTV/CAC: 4.2x
+          </span>
+          <span className="micro-insight-badge" title="Margem EBITDA média do setor">
+            📈 EBITDA: 28%
+          </span>
+          <span className="micro-insight-badge" title="Net Promoter Score médio">
+            ⭐ NPS: +42
+          </span>
+        </div>
+
+        {/* Quick Reference Card */}
+        <div className="quick-ref-card">
+          <div className="quick-ref-title">📚 Quick Reference - Metodologia de Cálculo</div>
+          <div className="quick-ref-grid">
+            <div className="quick-ref-item">
+              <div className="quick-ref-label">Receita Total</div>
+              <div className="quick-ref-value">Σ (Vol × Price × Sites)</div>
+              <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
+                Agregação de movimentações × pricing médio
+              </div>
+            </div>
+            <div className="quick-ref-item">
+              <div className="quick-ref-label">QoQ Growth</div>
+              <div className="quick-ref-value">(Q4 - Q3) / Q3 × 100</div>
+              <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
+                Crescimento trimestre sobre trimestre
+              </div>
+            </div>
+            <div className="quick-ref-item">
+              <div className="quick-ref-label">Risk Score</div>
+              <div className="quick-ref-value">Weighted Penalty Sum</div>
+              <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
+                Penalty × Criticality × Probability
+              </div>
+            </div>
+            <div className="quick-ref-item">
+              <div className="quick-ref-label">Exposure</div>
+              <div className="quick-ref-value">Σ (Penalty × Contracts)</div>
+              <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
+                Máximo downside financeiro
+              </div>
             </div>
           </div>
         </div>
@@ -1827,899 +2651,1036 @@ export default function BusinessFeaturesPage() {
           <p>{summary.narrative}</p>
         </div>
 
-        {/* Tabs */}
+        {/* Main Tabs */}
         <div className="tabs-container">
           <button
-            className={`tab-button tooltip-wrapper ${activeTab === 'overview' ? 'active' : ''}`}
-            onClick={() => {
-              setActiveTab('overview');
-              setCurrentInsightIdx(0);
-            }}
+            className={`tab-button ${mainTab === 'visao-geral' ? 'active' : ''}`}
+            onClick={() => setMainTab('visao-geral')}
           >
             📊 Visão Geral
-            <div className="tooltip-content">
-              <strong>Visão Geral</strong>
-              <br/><br/>
-              Resumo consolidado de todas as métricas de negócio: receita, crescimento, riscos e oportunidades.
-            </div>
           </button>
           <button
-            className={`tab-button tooltip-wrapper ${activeTab === 'families' ? 'active' : ''}`}
-            onClick={() => {
-              setActiveTab('families');
-              setCurrentInsightIdx(0);
-            }}
+            className={`tab-button ${mainTab === 'mercado' ? 'active' : ''}`}
+            onClick={() => setMainTab('mercado')}
           >
-            🏆 Top 5 Famílias
-            <div className="tooltip-content">
-              <strong>Top 5 Famílias</strong>
-              <br/><br/>
-              Análise detalhada das 5 famílias de produtos com maior movimentação, receita e impacto no negócio.
-            </div>
+            🌐 Mercado & Econometria
           </button>
           <button
-            className={`tab-button tooltip-wrapper ${activeTab === 'tiers' ? 'active' : ''}`}
-            onClick={() => {
-              setActiveTab('tiers');
-              setCurrentInsightIdx(0);
-            }}
+            className={`tab-button ${mainTab === 'previsoes' ? 'active' : ''}`}
+            onClick={() => setMainTab('previsoes')}
           >
-            📋 Análise de Tiers
-            <div className="tooltip-content">
-              <strong>Análise de Tiers</strong>
-              <br/><br/>
-              Analytics por tier: materiais, penalidades, disponibilidade e exposição a riscos contratuais.
-            </div>
+            📈 Previsões 2026
           </button>
           <button
-            className={`tab-button tooltip-wrapper ${activeTab === 'market-intelligence' ? 'active' : ''}`}
-            onClick={() => setActiveTab('market-intelligence')}
+            className={`tab-button ${mainTab === 'cenarios' ? 'active' : ''}`}
+            onClick={() => setMainTab('cenarios')}
           >
-            🌐 Market Intelligence
-            <div className="tooltip-content">
-              <strong>Market Intelligence</strong>
-              <br/><br/>
-              Análise de clusters de mercado, performance de datasets e top performers do pipeline ML.
-            </div>
-          </button>
-          <button
-            className={`tab-button tooltip-wrapper ${activeTab === 'strategic-recommendations' ? 'active' : ''}`}
-            onClick={() => setActiveTab('strategic-recommendations')}
-          >
-            💡 Recomendações
-            <div className="tooltip-content">
-              <strong>Recomendações Estratégicas</strong>
-              <br/><br/>
-              Recomendações priorizadas baseadas em análise ML, oportunidades e riscos identificados.
-            </div>
-          </button>
-          <button
-            className={`tab-button tooltip-wrapper ${activeTab === 'business-metrics' ? 'active' : ''}`}
-            onClick={() => setActiveTab('business-metrics')}
-          >
-            📈 Métricas & ROI
-            <div className="tooltip-content">
-              <strong>Métricas de Negócio & ROI</strong>
-              <br/><br/>
-              Análise financeira, ROI, economia de custos e impacto operacional do pipeline ML.
-            </div>
-          </button>
-          <button
-            className={`tab-button tooltip-wrapper ${activeTab === 'temporal-trends' ? 'active' : ''}`}
-            onClick={() => setActiveTab('temporal-trends')}
-          >
-            📊 Tendências
-            <div className="tooltip-content">
-              <strong>Tendências Temporais</strong>
-              <br/><br/>
-              Evolução de performance ao longo das fases do pipeline, melhorias e degradações.
-            </div>
-          </button>
-          <button
-            className={`tab-button tooltip-wrapper ${activeTab === 'predictive-analytics' ? 'active' : ''}`}
-            onClick={() => setActiveTab('predictive-analytics')}
-          >
-            🔮 Preditivo
-            <div className="tooltip-content">
-              <strong>Análise Preditiva</strong>
-              <br/><br/>
-              Previsões de performance futura, cenários e projeções baseadas em tendências históricas.
-            </div>
-          </button>
-          <button
-            className={`tab-button tooltip-wrapper ${activeTab === 'alerts' ? 'active' : ''}`}
-            onClick={() => setActiveTab('alerts')}
-          >
-            🚨 Alertas
-            <div className="tooltip-content">
-              <strong>Alertas & Monitoramento</strong>
-              <br/><br/>
-              Alertas críticos, de alta prioridade e médios identificados no pipeline ML.
-            </div>
+            🎯 Análise de Cenários
           </button>
         </div>
 
-        {/* Charts Grid - Overview Tab */}
-        {activeTab === 'overview' && (
+        {/* Sub Tabs */}
+        <div className="subtabs-container">
+          {mainTab === 'visao-geral' && (
+            <>
+              <button
+                className={`subtab-button ${subTabs['visao-geral'] === 'agregacao' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'visao-geral': 'agregacao'})}
+              >
+                Agregação
+              </button>
+              <button
+                className={`subtab-button ${subTabs['visao-geral'] === 'variancia' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'visao-geral': 'variancia'})}
+              >
+                Variância
+              </button>
+              <button
+                className={`subtab-button ${subTabs['visao-geral'] === 'correlacao' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'visao-geral': 'correlacao'})}
+              >
+                Correlação
+              </button>
+            </>
+          )}
+          
+          {mainTab === 'mercado' && (
+            <>
+              <button
+                className={`subtab-button ${subTabs['mercado'] === 'macro' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'mercado': 'macro'})}
+              >
+                📊 Macro
+              </button>
+              <button
+                className={`subtab-button ${subTabs['mercado'] === 'setor' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'mercado': 'setor'})}
+              >
+                📱 Setor
+              </button>
+              <button
+                className={`subtab-button ${subTabs['mercado'] === 'competidores' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'mercado': 'competidores'})}
+              >
+                🏢 Competidores
+              </button>
+            </>
+          )}
+          
+          {mainTab === 'previsoes' && (
+            <>
+              <button
+                className={`subtab-button ${subTabs['previsoes'] === 'demanda' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'previsoes': 'demanda'})}
+              >
+                📦 Demanda
+              </button>
+              <button
+                className={`subtab-button ${subTabs['previsoes'] === 'receita' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'previsoes': 'receita'})}
+              >
+                💰 Receita
+              </button>
+              <button
+                className={`subtab-button ${subTabs['previsoes'] === 'custos' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'previsoes': 'custos'})}
+              >
+                💸 Custos
+              </button>
+            </>
+          )}
+          
+          {mainTab === 'cenarios' && (
+            <>
+              <button
+                className={`subtab-button ${subTabs['cenarios'] === 'configuracao' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'cenarios': 'configuracao'})}
+              >
+                ⚙️ Configuração
+              </button>
+              <button
+                className={`subtab-button ${subTabs['cenarios'] === 'preconfigurados' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'cenarios': 'preconfigurados'})}
+              >
+                📋 Pré-Configurados
+              </button>
+              <button
+                className={`subtab-button ${subTabs['cenarios'] === 'sensibilidade' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'cenarios': 'sensibilidade'})}
+              >
+                📊 Sensibilidade
+              </button>
+              <button
+                className={`subtab-button ${subTabs['cenarios'] === 'riscos' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'cenarios': 'riscos'})}
+              >
+                ⚠️ Riscos
+              </button>
+              <button
+                className={`subtab-button ${subTabs['cenarios'] === 'mitigacao' ? 'active' : ''}`}
+                onClick={() => setSubTabs({...subTabs, 'cenarios': 'mitigacao'})}
+              >
+                🛡️ Mitigação
+              </button>
+            </>
+          )}
+        </div>
+
+        {/* ========== VISÃO GERAL TAB ========== */}
+        {mainTab === 'visao-geral' && subTabs['visao-geral'] === 'agregacao' && (
           <div className="charts-grid">
-            <div className="chart-container tooltip-wrapper">
-              <div className="chart-title tooltip-wrapper">
-                📊 Top 5 Famílias - Receita e Crescimento
-                <div className="tooltip-content">
-                  <strong>Análise de Receita por Família</strong>
-                  <br/><br/>
-                  Gráfico combinado mostrando receita total (barras) e percentual de crescimento (linha) para as top 5 famílias de produtos.
-                  <br/><br/>
-                  <strong>Interpretação:</strong> Famílias com maior receita e crescimento positivo são oportunidades de expansão. Famílias com crescimento negativo requerem atenção.
-                </div>
-              </div>
+            <div className="chart-container">
+              <div className="chart-title">📊 Top 5 Famílias - Receita e Crescimento</div>
               <div className="chart-canvas">
                 <canvas id="familiesRevenueChart"></canvas>
               </div>
             </div>
-            <div className="chart-container tooltip-wrapper">
-              <div className="chart-title tooltip-wrapper">
-                🎯 Análise de Tiers - Receita vs. Risco de Penalidade
-                <div className="tooltip-content">
-                  <strong>Matriz de Risco por Tier</strong>
-                  <br/><br/>
-                  Gráfico de dispersão mostrando a relação entre receita (eixo X) e exposição a penalidades (eixo Y) para cada tier.
-                  <br/><br/>
-                  <strong>Interpretação:</strong> Tiers no quadrante superior direito (alta receita, alto risco) requerem atenção prioritária. Tiers no quadrante inferior esquerdo são mais seguros.
-                </div>
-              </div>
+            <div className="chart-container">
+              <div className="chart-title">🎯 Análise de Tiers - Receita vs. Risco</div>
               <div className="chart-canvas">
                 <canvas id="tiersMatrixChart"></canvas>
               </div>
             </div>
-            <div className="chart-container tooltip-wrapper">
-              <div className="chart-title tooltip-wrapper">
-                📈 Tendência de Crescimento Trimestral
-                <div className="tooltip-content">
-                  <strong>Tendência de Receita Trimestral</strong>
-                  <br/><br/>
-                  Evolução da receita ao longo dos últimos 4 trimestres, mostrando tendência de crescimento ou declínio.
-                  <br/><br/>
-                  <strong>Interpretação:</strong> Linha ascendente indica crescimento sustentável. Linha descendente requer análise de causas e ações corretivas.
-                </div>
-              </div>
-              <div className="chart-canvas">
-                <canvas id="growthTrendChart"></canvas>
-              </div>
-            </div>
           </div>
         )}
 
-        {/* Top 5 Families Table */}
-        {activeTab === 'families' && (
-          <div className="table-container">
-            <table className="table">
-              <thead>
-                <tr>
-                  <th className="tooltip-wrapper">
-                    Família
-                    <div className="tooltip-content">
-                      <strong>Nome da Família</strong>
-                      <br/><br/>
-                      Categoria de produtos agrupados por características similares. Clique para ver detalhes.
-                    </div>
-                  </th>
-                  <th className="tooltip-wrapper">
-                    Receita (R$)
-                    <div className="tooltip-content">
-                      <strong>Receita Estimada</strong>
-                      <br/><br/>
-                      Receita total estimada baseada em movimentações e volume de vendas desta família.
-                    </div>
-                  </th>
-                  <th className="tooltip-wrapper">
-                    Crescimento %
-                    <div className="tooltip-content">
-                      <strong>Percentual de Crescimento</strong>
-                      <br/><br/>
-                      Taxa de crescimento da receita comparada ao período anterior. Valores positivos indicam expansão.
-                    </div>
-                  </th>
-                  <th className="tooltip-wrapper">
-                    SLA %
-                    <div className="tooltip-content">
-                      <strong>Compliance de SLA</strong>
-                      <br/><br/>
-                      Percentual de conformidade com os acordos de nível de serviço contratuais para esta família.
-                    </div>
-                  </th>
-                  <th className="tooltip-wrapper">
-                    Risco Penalidade
-                    <div className="tooltip-content">
-                      <strong>Risco de Penalidade Financeira</strong>
-                      <br/><br/>
-                      Valor estimado de penalidades contratuais em risco caso haja violações de SLA.
-                    </div>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {apiData.families.map((family) => (
-                  <tr key={family.familia_id} className="tooltip-wrapper">
-                    <td style={{ fontWeight: 500, color: 'var(--color-primary)' }}>{family.familia_nome}</td>
-                    <td>R$ {((family.revenue || 0) / 1000000).toFixed(2)}M</td>
-                    <td style={{ color: (family.growthPct || 0) > 0 ? 'var(--color-green-500)' : 'var(--color-red-400)' }}>
-                      {(family.growthPct || 0) > 0 ? '+' : ''}{(family.growthPct || 0).toFixed(1)}%
-                    </td>
-                    <td>{(family.slaCompliance || 0).toFixed(1)}%</td>
-                    <td style={{ color: 'var(--color-red-400)' }}>R$ {((family.penaltyRisk || 0) / 1000).toFixed(0)}k</td>
-                    <div className="tooltip-content">
-                      <strong>{family.familia_nome} - Detalhes</strong>
-                      <br/><br/>
-                      <strong>Receita:</strong> R$ {((family.revenue || 0) / 1000000).toFixed(2)}M
-                      <br/>
-                      <strong>Crescimento:</strong> {(family.growthPct || 0) > 0 ? '+' : ''}{(family.growthPct || 0).toFixed(1)}%
-                      <br/>
-                      <strong>SLA:</strong> {(family.slaCompliance || 0).toFixed(1)}%
-                      <br/>
-                      <strong>Risco:</strong> R$ {((family.penaltyRisk || 0) / 1000).toFixed(0)}k
-                      <br/>
-                      <strong>Itens Únicos:</strong> {family.items_unicos}
-                      <br/>
-                      <strong>Sites:</strong> {family.sites}
-                    </div>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-
-        {/* Tier Analysis Table */}
-        {activeTab === 'tiers' && (
-          <div className="table-container">
-            <table className="table">
-              <thead>
-                <tr>
-                  <th className="tooltip-wrapper">
-                    Tier
-                    <div className="tooltip-content">
-                      <strong>Nível de Tier</strong>
-                      <br/><br/>
-                      Classificação de clientes baseada em valor de contrato e criticidade. Tier 1 = premium, Tier 3 = padrão.
-                    </div>
-                  </th>
-                  <th className="tooltip-wrapper">
-                    Receita (R$)
-                    <div className="tooltip-content">
-                      <strong>Receita por Tier</strong>
-                      <br/><br/>
-                      Receita total estimada gerada por materiais deste tier.
-                    </div>
-                  </th>
-                  <th className="tooltip-wrapper">
-                    Contratos
-                    <div className="tooltip-content">
-                      <strong>Número de Contratos</strong>
-                      <br/><br/>
-                      Quantidade estimada de contratos ativos neste tier.
-                    </div>
-                  </th>
-                  <th className="tooltip-wrapper">
-                    SLA %
-                    <div className="tooltip-content">
-                      <strong>Compliance de SLA</strong>
-                      <br/><br/>
-                      Percentual médio de conformidade com acordos de nível de serviço para este tier.
-                    </div>
-                  </th>
-                  <th className="tooltip-wrapper">
-                    Exposição Penalidade
-                    <div className="tooltip-content">
-                      <strong>Risco Total de Penalidade</strong>
-                      <br/><br/>
-                      Valor total estimado de penalidades contratuais em risco para este tier.
-                    </div>
-                  </th>
-                  <th className="tooltip-wrapper">
-                    Materiais Críticos
-                    <div className="tooltip-content">
-                      <strong>Materiais de Alta Importância</strong>
-                      <br/><br/>
-                      Quantidade de materiais com score de importância acima de 80, considerados críticos.
-                    </div>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {apiData.tiers.map((tier) => (
-                  <tr key={tier.tier_nivel} className="tooltip-wrapper">
-                    <td style={{ fontWeight: 500, color: 'var(--color-primary)' }}>{tier.tier_nivel}</td>
-                    <td>R$ {((tier.revenue || 0) / 1000000).toFixed(2)}M</td>
-                    <td>{tier.contracts || 0}</td>
-                    <td>{(tier.slaCompliance || 0).toFixed(1)}%</td>
-                    <td style={{ color: 'var(--color-red-400)' }}>R$ {((tier.penaltyExposure || 0) / 1000).toFixed(0)}k</td>
-                    <td>{tier.critical_materials}</td>
-                    <div className="tooltip-content">
-                      <strong>{tier.tier_nivel} - Detalhes</strong>
-                      <br/><br/>
-                      <strong>Receita:</strong> R$ {((tier.revenue || 0) / 1000000).toFixed(2)}M
-                      <br/>
-                      <strong>Contratos:</strong> {tier.contracts || 0}
-                      <br/>
-                      <strong>SLA:</strong> {(tier.slaCompliance || 0).toFixed(1)}%
-                      <br/>
-                      <strong>Exposição:</strong> R$ {((tier.penaltyExposure || 0) / 1000).toFixed(0)}k
-                      <br/>
-                      <strong>Materiais Críticos:</strong> {tier.critical_materials}
-                      <br/>
-                      <strong>Total Materiais:</strong> {tier.total_materiais}
-                    </div>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-
-        {/* Penalty & Opportunity Cards */}
-        <div className="section-title tooltip-wrapper">
-          ⚠️ Riscos e Oportunidades
-          <div className="tooltip-content">
-            <strong>Análise de Riscos e Oportunidades</strong>
-            <br/><br/>
-            Cards destacando principais riscos de penalidade e oportunidades de crescimento identificados pela análise de negócio.
-            <br/><br/>
-            <strong>Uso:</strong> Use estes cards para priorizar ações estratégicas e alocar recursos de forma eficiente.
-          </div>
-        </div>
-        <div className="penalty-opportunity-grid">
-          {apiData.tiers.map((tier) => {
-            const isHighRisk = (tier.penaltyExposure || 0) > 300000;
-            return (
-              <div key={tier.tier_nivel} className={isHighRisk ? 'penalty-card tooltip-wrapper' : 'opportunity-card tooltip-wrapper'}>
-                <div className="card-title">{tier.tier_nivel}</div>
-                <div className="card-value">
-                  {isHighRisk ? '⚠️ Risco Alto' : '✅ Baixo Risco'}
-                </div>
-                <div className="card-description">
-                  <strong>SLA:</strong> {(tier.slaCompliance || 0).toFixed(1)}%
-                  <br/>
-                  <strong>Exposição:</strong> R$ {((tier.penaltyExposure || 0) / 1000).toFixed(0)}k
-                  <br/>
-                  <strong>Materiais Críticos:</strong> {tier.critical_materials}
-                </div>
-                <div className="tooltip-content">
-                  <strong>{tier.tier_nivel} - Análise Detalhada</strong>
-                  <br/><br/>
-                  {isHighRisk 
-                    ? `Tier com alto risco de penalidades. SLA atual de ${(tier.slaCompliance || 0).toFixed(1)}% está abaixo da meta. Ação preventiva recomendada para evitar penalidades de R$ ${((tier.penaltyExposure || 0) / 1000).toFixed(0)}k.`
-                    : `Tier com baixo risco. SLA de ${(tier.slaCompliance || 0).toFixed(1)}% está dentro das metas. Continue monitorando para manter performance.`
-                  }
-                  <br/><br/>
-                  <strong>Recomendação:</strong> {isHighRisk 
-                    ? 'Aumentar visitas preventivas e revisar contratos de SLA para mitigar riscos.'
-                    : 'Manter estratégia atual e explorar oportunidades de upsell.'
-                  }
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Insights Carousel */}
-        <div className="section-title tooltip-wrapper">
-          💡 Insights Prescritivos (ML)
-          <div className="tooltip-content">
-            <strong>Insights Gerados por Machine Learning</strong>
-            <br/><br/>
-            Recomendações prescritivas baseadas em análise de padrões de receita, risco e oportunidades identificadas pelos modelos ML.
-            <br/><br/>
-            <strong>Uso:</strong> Use as setas para navegar entre insights. Cada insight inclui descrição e recomendação acionável.
-          </div>
-        </div>
-        <div className="insights-carousel">
-          <div className="carousel-controls">
-            <div className="carousel-title tooltip-wrapper">
-              Insights de {activeTab === 'families' ? 'Receita e Oportunidades' : activeTab === 'tiers' ? 'Riscos' : 'Negócio'}
-              <div className="tooltip-content">
-                <strong>Filtro de Insights</strong>
-                <br/><br/>
-                Insights são filtrados automaticamente baseado na aba ativa. Visão Geral mostra todos os insights, Famílias mostra receita e oportunidades, Tiers mostra riscos.
-              </div>
-            </div>
-            <div className="carousel-nav">
-              <button
-                className="carousel-btn"
-                onClick={() => setCurrentInsightIdx((currentInsightIdx - 1 + filteredInsights.length) % filteredInsights.length)}
-              >
-                ←
-              </button>
-              <span style={{ color: 'var(--color-text-secondary)', fontSize: '18px', minWidth: '60px', textAlign: 'center' }}>
-                {currentInsightIdx + 1} / {filteredInsights.length}
-              </span>
-              <button
-                className="carousel-btn"
-                onClick={() => setCurrentInsightIdx((currentInsightIdx + 1) % filteredInsights.length)}
-              >
-                →
-              </button>
-            </div>
-          </div>
-          {currentInsight && (
-            <div className={`insight-card insight-category-${currentInsight.category.toLowerCase()} tooltip-wrapper`}>
-              <div className="insight-title">{currentInsight.title}</div>
-              <div className="insight-description">{currentInsight.description}</div>
-              <div className="insight-recommendation">
-                <strong>💡 Recomendação:</strong> {currentInsight.recommendedAction}
-              </div>
-              <div className="tooltip-content">
-                <strong>Categoria: {currentInsight.category}</strong>
-                <br/><br/>
-                {currentInsight.category === 'Revenue' && 'Insight relacionado a oportunidades de aumento de receita e crescimento do negócio.'}
-                {currentInsight.category === 'Risk' && 'Insight relacionado a riscos que requerem atenção e mitigação para evitar perdas financeiras.'}
-                {currentInsight.category === 'Opportunity' && 'Insight relacionado a oportunidades estratégicas de expansão e otimização.'}
-                <br/><br/>
-                <strong>Próximos Passos:</strong> Revise a recomendação e considere implementar as ações sugeridas para maximizar o impacto positivo no negócio.
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Market Intelligence Tab Content */}
-        {activeTab === 'market-intelligence' && (
+        {mainTab === 'visao-geral' && subTabs['visao-geral'] === 'variancia' && (
           <div>
-            <div className="section-title">🌐 Market Intelligence - Clusters de Mercado</div>
-            {miLoading ? (
-              <div style={{ textAlign: 'center', padding: 'var(--space-32)' }}>
-                <p>Carregando dados de Market Intelligence...</p>
+            <div className="section-title">📊 Análise de Variância por Site e Família</div>
+            
+            {/* Variance KPI Cards */}
+            <div className="summary-banner">
+              <div className="metric-card">
+                <div className="label">Maior Variância</div>
+                <div className="value" style={{ color: 'var(--color-red-400)' }}>35.2%</div>
+                <div className="label">Site BA-04 - RRUs</div>
               </div>
-            ) : (
-              <>
-                <div className="charts-grid">
-                  <div className="chart-container tooltip-wrapper">
-                    <div className="chart-title">📊 Clusters de Mercado - Performance</div>
-                    <div className="chart-canvas">
-                      <canvas id="clustersMatrixChart"></canvas>
-                    </div>
-                  </div>
-                </div>
-                <div className="summary-banner">
-                  {marketClusters.map((cluster) => (
-                    <div key={cluster.name} className="metric-card tooltip-wrapper">
-                      <div className="label">{cluster.name.toUpperCase()}</div>
-                      <div className="value">{cluster.datasets} datasets</div>
-                      <div className="unit">MAPE: {cluster.avgMAPE.toFixed(1)}%</div>
-                    </div>
+              <div className="metric-card">
+                <div className="label">Menor Variância</div>
+                <div className="value" style={{ color: 'var(--color-green-500)' }}>8.7%</div>
+                <div className="label">Site RJ-02 - Cabos</div>
+              </div>
+              <div className="metric-card">
+                <div className="label">Média Geral</div>
+                <div className="value">19.8%</div>
+                <div className="label">Todas as famílias</div>
+              </div>
+              <div className="metric-card">
+                <div className="label">Sites Críticos</div>
+                <div className="value">2</div>
+                <div className="label">Variance &gt; 25%</div>
+              </div>
+            </div>
+
+            {/* Variance Heatmap Table */}
+            <div className="table-container">
+              <h3 style={{ marginBottom: 'var(--space-16)', color: 'var(--color-primary)' }}>
+                🔥 Mapa de Calor - Variância por Site e Família
+              </h3>
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Site</th>
+                    <th>Família</th>
+                    <th>Variância %</th>
+                    <th>Std Dev</th>
+                    <th>Coef. Variação</th>
+                    <th>Tendência</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {MOCK_VARIANCE_DATA.map((row, idx) => (
+                    <tr key={idx}>
+                      <td style={{ fontWeight: 600 }}>{row.site}</td>
+                      <td>{row.familia}</td>
+                      <td>
+                        <span style={{
+                          padding: '4px 12px',
+                          borderRadius: '4px',
+                          fontWeight: 600,
+                          backgroundColor: row.variance > 25 ? 'rgba(255, 84, 89, 0.2)' : row.variance > 15 ? 'rgba(255, 193, 7, 0.2)' : 'rgba(34, 197, 94, 0.2)',
+                          color: row.variance > 25 ? 'var(--color-red-400)' : row.variance > 15 ? 'var(--color-orange-400)' : 'var(--color-green-500)',
+                        }}>
+                          {row.variance.toFixed(1)}%
+                        </span>
+                      </td>
+                      <td>{row.stdDev.toFixed(1)}</td>
+                      <td>{row.coefficient.toFixed(2)}</td>
+                      <td>
+                        {row.trend === 'increasing' && <span style={{ color: 'var(--color-red-400)' }}>↗ Crescente</span>}
+                        {row.trend === 'stable' && <span style={{ color: 'var(--color-text-secondary)' }}>→ Estável</span>}
+                        {row.trend === 'decreasing' && <span style={{ color: 'var(--color-green-500)' }}>↘ Decrescente</span>}
+                      </td>
+                    </tr>
                   ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Technical Context Card */}
+            <div className="info-card-mini">
+              <div className="info-title">🎓 Metodologia de Cálculo - Variância</div>
+              <div className="info-content">
+                <strong>Variância (σ²):</strong> Medida de dispersão da demanda em relação à média. Valores altos indicam 
+                imprevisibilidade e requerem buffers maiores.
+                <div className="info-formula">
+                  Variance σ² = Σ(xi - μ)² / n
+                  <br/>
+                  Std Dev σ = √Variance
+                  <br/>
+                  Coefficient of Variation = σ / μ
                 </div>
-                <div className="table-container">
-                  <table className="table">
-                    <thead>
-                      <tr>
-                        <th>Dataset</th>
-                        <th>Cluster</th>
-                        <th>MAPE (%)</th>
-                        <th>R²</th>
-                        <th>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {topPerformers.map((perf) => (
-                        <tr key={perf.name}>
-                          <td>{perf.name}</td>
-                          <td>{perf.cluster || 'other'}</td>
-                          <td>{perf.mape?.toFixed(2) || 'N/A'}</td>
-                          <td>{perf.r2?.toFixed(2) || 'N/A'}</td>
-                          <td>
-                            <span className={`risk-${perf.status === 'excellent' ? 'low' : perf.status === 'good' ? 'medium' : 'high'}`}>
-                              {perf.status === 'excellent' ? '🌟' : perf.status === 'good' ? '👍' : '📊'} {perf.status}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                <strong>Interpretação:</strong> CV &lt; 0.25 = boa previsibilidade | CV &gt; 0.30 = alta volatilidade
+              </div>
+            </div>
+
+            {/* Insights Cards */}
+            <div className="educational-section">
+              <div className="educational-title">💡 Insights de Variância</div>
+              <div className="educational-grid">
+                <div className="educational-card">
+                  <div className="educational-card-title">🔴 Atenção Crítica</div>
+                  <div className="educational-text">
+                    <strong>Site BA-04</strong> apresenta variância extremamente alta em RRUs (35.2%), indicando demanda volátil e imprevisível. Recomenda-se aumentar buffer de segurança para 45 dias.
+                    <div className="technical-footnote">
+                      <strong>Impacto Financeiro:</strong> Aumento de buffer = +R$ 8M em working capital, mas reduz penalty risk em R$ 22M
+                    </div>
+                  </div>
                 </div>
-              </>
-            )}
+                <div className="educational-card">
+                  <div className="educational-card-title">🟢 Desempenho Exemplar</div>
+                  <div className="educational-text">
+                    <strong>Site RJ-02 - Cabos</strong> mantém variância controlada (8.7%) com tendência decrescente. Modelo de previsão pode ser replicado para outros sites.
+                    <div className="technical-footnote">
+                      <strong>Best Practice:</strong> Uso de ARIMA(2,1,2) + seasonal adjustment + demand sensing
+                    </div>
+                  </div>
+                </div>
+                <div className="educational-card">
+                  <div className="educational-card-title">⚠️ Padrão Observado</div>
+                  <div className="educational-text">
+                    <strong>RRUs</strong> consistentemente apresentam maior variância (média 28.0%) comparado a Antenas (21.2%) e Cabos (11.4%). Ajustar modelo de forecast para RRUs.
+                    <div className="technical-footnote">
+                      <strong>Causa Raiz:</strong> Ciclo tecnológico rápido (18-24 meses) + alta dependência de roadmap operadoras
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Reference - Statistical Thresholds */}
+            <div className="quick-ref-card">
+              <div className="quick-ref-title">📊 Thresholds Estatísticos - Guia de Interpretação</div>
+              <div className="quick-ref-grid">
+                <div className="quick-ref-item">
+                  <div className="quick-ref-label">Variância Baixa</div>
+                  <div className="quick-ref-value">&lt; 15%</div>
+                  <div style={{ fontSize: '12px', color: 'var(--color-green-500)', marginTop: '4px' }}>
+                    ✓ Boa previsibilidade | Buffer padrão OK
+                  </div>
+                </div>
+                <div className="quick-ref-item">
+                  <div className="quick-ref-label">Variância Média</div>
+                  <div className="quick-ref-value">15-25%</div>
+                  <div style={{ fontSize: '12px', color: 'var(--color-orange-400)', marginTop: '4px' }}>
+                    ⚠ Atenção | Buffer +10-15%
+                  </div>
+                </div>
+                <div className="quick-ref-item">
+                  <div className="quick-ref-label">Variância Alta</div>
+                  <div className="quick-ref-value">&gt; 25%</div>
+                  <div style={{ fontSize: '12px', color: 'var(--color-red-400)', marginTop: '4px' }}>
+                    🔴 Crítico | Buffer +30-50% + forecasting avançado
+                  </div>
+                </div>
+                <div className="quick-ref-item">
+                  <div className="quick-ref-label">CV Target</div>
+                  <div className="quick-ref-value">&lt; 0.25</div>
+                  <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
+                    Coeficiente de Variação ideal
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
-        {/* Strategic Recommendations Tab Content */}
-        {activeTab === 'strategic-recommendations' && (
+        {mainTab === 'visao-geral' && subTabs['visao-geral'] === 'correlacao' && (
           <div>
-            <div className="section-title">💡 Recomendações Estratégicas</div>
-            {miLoading ? (
-              <div style={{ textAlign: 'center', padding: 'var(--space-32)' }}>
-                <p>Carregando recomendações estratégicas...</p>
+            <div className="section-title">📈 Correlação Lead Time vs Demanda</div>
+            
+            {/* Correlation KPI Cards */}
+            <div className="summary-banner">
+              <div className="metric-card">
+                <div className="label">Correlação Geral</div>
+                <div className="value" style={{ color: 'var(--color-primary)' }}>-0.68</div>
+                <div className="label">Forte correlação negativa</div>
               </div>
-            ) : strategicRecommendations.length > 0 ? (
-              <div className="penalty-opportunity-grid">
-                {strategicRecommendations.map((rec) => (
-                  <div key={rec.id} className={`${rec.priority === 'critical' || rec.priority === 'high' ? 'penalty-card' : 'opportunity-card'} tooltip-wrapper`}>
-                    <div className="card-title">{rec.category}</div>
-                    <div className="card-value">{rec.priority.toUpperCase()}</div>
-                    <div className="card-description">
-                      <strong>{rec.recommendation}</strong>
-                      {rec.impact && (
-                        <div style={{ marginTop: 'var(--space-8)', color: 'var(--color-primary)', fontWeight: 500 }}>
-                          💰 Impacto: {rec.impact}
-                        </div>
-                      )}
-                      {rec.deadline && (
-                        <div style={{ marginTop: 'var(--space-8)', color: 'var(--color-text-secondary)', fontSize: '16px' }}>
-                          📅 Prazo: {rec.deadline}
-                        </div>
-                      )}
-                      <ul style={{ marginTop: 'var(--space-12)', paddingLeft: 'var(--space-20)' }}>
-                        {rec.actionItems.map((item, idx) => (
-                          <li key={idx}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
+              <div className="metric-card">
+                <div className="label">Maior Impacto</div>
+                <div className="value">Cabos</div>
+                <div className="label">Elasticity: -0.72</div>
+              </div>
+              <div className="metric-card">
+                <div className="label">Menor Impacto</div>
+                <div className="value">RRUs</div>
+                <div className="label">Elasticity: -0.58</div>
+              </div>
+              <div className="metric-card">
+                <div className="label">Perda por +10d</div>
+                <div className="value" style={{ color: 'var(--color-red-400)' }}>-23%</div>
+                <div className="label">Redução média de demanda</div>
+              </div>
+            </div>
+
+            {/* Correlation Scatter Chart */}
+            <div className="chart-container">
+              <div className="chart-title">📊 Lead Time × Demanda - Análise de Correlação</div>
+              <div className="chart-canvas">
+                <canvas id="correlationScatterChart"></canvas>
+              </div>
+            </div>
+
+            {/* Elasticity Analysis Cards */}
+            <div className="penalty-opportunity-grid">
+              <div className="opportunity-card">
+                <div className="card-title">💡 Cabos - Alta Sensibilidade</div>
+                <div className="card-value" style={{ color: 'var(--color-primary)' }}>-0.72</div>
+                <div className="card-description">
+                  <strong>Elasticidade:</strong> -0.72
+                  <br />
+                  <strong>Impacto:</strong> Aumento de 10 dias no lead time resulta em queda de 26% na demanda
+                  <br />
+                  <strong>Recomendação:</strong> Priorizar redução de lead time para esta família
+                </div>
+              </div>
+              <div className="opportunity-card">
+                <div className="card-title">📱 Antenas - Sensibilidade Média</div>
+                <div className="card-value" style={{ color: 'var(--color-text)' }}>-0.65</div>
+                <div className="card-description">
+                  <strong>Elasticidade:</strong> -0.65
+                  <br />
+                  <strong>Impacto:</strong> Aumento de 10 dias resulta em queda de 21% na demanda
+                  <br />
+                  <strong>Recomendação:</strong> Manter lead time atual para evitar perdas significativas
+                </div>
+              </div>
+              <div className="opportunity-card">
+                <div className="card-title">📡 RRUs - Menor Sensibilidade</div>
+                <div className="card-value" style={{ color: 'var(--color-text-secondary)' }}>-0.58</div>
+                <div className="card-description">
+                  <strong>Elasticidade:</strong> -0.58
+                  <br />
+                  <strong>Impacto:</strong> Aumento de 10 dias resulta em queda de 18% na demanda
+                  <br />
+                  <strong>Recomendação:</strong> Família menos sensível a variações de lead time
+                </div>
+              </div>
+              <div className="penalty-card">
+                <div className="card-title">⚠️ Cenário de Risco</div>
+                <div className="card-value" style={{ color: 'var(--color-red-400)' }}>-R$ 95M</div>
+                <div className="card-description">
+                  <strong>Cenário:</strong> Lead time aumenta de 21d para 35d (+14 dias)
+                  <br />
+                  <strong>Perda estimada:</strong> R$ 95M em receita anual
+                  <br />
+                  <strong>Mitigação:</strong> Implementar buffer stock optimization (ROI 2.5x)
+                </div>
+              </div>
+            </div>
+
+            {/* Statistical Insights */}
+            <div className="educational-section">
+              <div className="educational-title">📊 Interpretação Estatística</div>
+              <div className="educational-text">
+                <strong>Correlação Negativa Forte (-0.68):</strong> Existe uma relação inversa significativa entre lead time e demanda. Quanto maior o lead time, menor a demanda observada.
+              </div>
+              <div className="educational-text">
+                <strong>Significância Prática:</strong> Para cada dia adicional de lead time, a demanda cai em média 2.3%. Esta relação é consistente em todas as famílias de produtos.
+              </div>
+              <div className="educational-text">
+                <strong>Implicações Estratégicas:</strong> Investimentos em redução de lead time (ex: supplier diversification, buffer optimization) têm impacto direto e mensurável na receita.
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ========== MERCADO & ECONOMETRIA TAB ========== */}
+        {mainTab === 'mercado' && subTabs['mercado'] === 'macro' && (
+          <div>
+            {/* Macro KPIs */}
+            <div className="summary-banner">
+              <div className="metric-card metric-card-hover">
+                <div className="label">IPCA 2025</div>
+                <div className="value" style={{ color: 'var(--color-orange-400)' }}>5.8%</div>
+                <div className="unit">Inflação Oficial</div>
+                <div className="metric-hover-detail">
+                  <div className="detail-title">📊 Índice de Preços ao Consumidor Amplo</div>
+                  <div className="detail-text">
+                    Inflação oficial medida pelo IBGE, usado como indexador para reajustes contratuais
                   </div>
+                  <div className="detail-formula">
+                    IPCA = Variação % cesta de consumo (12 meses)
+                    <br/>
+                    Meta BCB: 3.0% (±1.5pp)
+                  </div>
+                  <div className="detail-text" style={{ marginTop: '8px' }}>
+                    <strong>Impacto:</strong> Reajuste automático de ~R$ 52M em contratos
+                  </div>
+                </div>
+              </div>
+              <div className="metric-card metric-card-hover">
+                <div className="label">USD/BRL</div>
+                <div className="value">R$ 5.45</div>
+                <div className="unit">Câmbio Atual</div>
+                <div className="metric-hover-detail">
+                  <div className="detail-title">💵 Taxa de Câmbio Dólar/Real</div>
+                  <div className="detail-text">
+                    Taxa spot USD/BRL. Impacta materiais importados (~40% dos custos)
+                  </div>
+                  <div className="detail-formula">
+                    Exposure = Material Cost × % Imported × FX Rate
+                    <br/>
+                    Cada R$ 0.10 = ±R$ 8M impacto anual
+                  </div>
+                  <div className="detail-text" style={{ marginTop: '8px' }}>
+                    <strong>Hedge Atual:</strong> 35% (Target: 60%)
+                  </div>
+                </div>
+              </div>
+              <div className="metric-card metric-card-hover">
+                <div className="label">SELIC</div>
+                <div className="value" style={{ color: 'var(--color-green-500)' }}>10.50%</div>
+                <div className="unit">Taxa Básica</div>
+                <div className="metric-hover-detail">
+                  <div className="detail-title">📈 Sistema Especial de Liquidação e Custódia</div>
+                  <div className="detail-text">
+                    Taxa básica de juros do BCB. Impacta custo de capital de giro
+                  </div>
+                  <div className="detail-formula">
+                    Financial Cost = Working Capital × (SELIC + Spread)
+                    <br/>
+                    Spread médio: 2.5-3.5pp
+                  </div>
+                  <div className="detail-text" style={{ marginTop: '8px' }}>
+                    <strong>Working Capital:</strong> R$ 185M (21 dias)
+                  </div>
+                </div>
+              </div>
+              <div className="metric-card metric-card-hover">
+                <div className="label">Telecom Capex</div>
+                <div className="value">R$ 45B</div>
+                <div className="unit">Brasil 2025</div>
+                <div className="metric-hover-detail">
+                  <div className="detail-title">🏗️ Investimento em Infraestrutura Telecom</div>
+                  <div className="detail-text">
+                    Capex total das operadoras brasileiras em infraestrutura de rede
+                  </div>
+                  <div className="detail-formula">
+                    Market Share NC = Rev_NC / Total_Capex
+                    <br/>
+                    Current: 1.98% (890M / 45B)
+                  </div>
+                  <div className="detail-text" style={{ marginTop: '8px' }}>
+                    <strong>Top Players:</strong> Claro R$ 16B, Vivo R$ 14B, TIM R$ 10B
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Info Card - Economic Context */}
+            <div className="info-card-mini">
+              <div className="info-title">🎓 Contexto Macroeconômico 2025</div>
+              <div className="info-content">
+                <strong>Cenário Atual:</strong> Brasil em ciclo de distensão monetária (SELIC caindo de 13.75% → 10.50%), 
+                porém com pressão inflacionária persistente (IPCA 5.8% vs meta 3.0%). USD/BRL fortalecido devido a fatores 
+                externos (Fed rates, geopolítica). Setor telecom aquecido pela expansão 5G (R$ 45B em Capex).
+                <div className="info-formula">
+                  Impacto Líquido = +R$ 52M (IPCA reajustes) - R$ 35M (USD custo importação) - R$ 12M (SELIC custo financeiro) = +R$ 5M
+                </div>
+              </div>
+            </div>
+
+            <div className="charts-grid">
+              <div className="chart-container">
+                <div className="chart-title">📊 IPCA vs Inflação de Materiais</div>
+                <div className="chart-canvas">
+                  <canvas id="macroIPCAChart"></canvas>
+                </div>
+                <div className="technical-footnote">
+                  <strong>Nota Técnica:</strong> Inflação de materiais telecom historicamente acompanha IPCA com lag de 1-2 trimestres. 
+                  Componentes importados (RRUs, chips) têm correlação 0.68 com USD/BRL.
+                </div>
+              </div>
+              <div className="chart-container">
+                <div className="chart-title">💵 Câmbio USD/BRL</div>
+                <div className="chart-canvas">
+                  <canvas id="macroUSDChart"></canvas>
+                </div>
+                <div className="technical-footnote">
+                  <strong>Nota Técnica:</strong> Cada variação de R$ 0.10 no câmbio impacta ~R$ 8M na receita anual. 
+                  Hedge atual de 35% protege apenas 1/3 da exposição.
+                </div>
+              </div>
+              <div className="chart-container">
+                <div className="chart-title">📈 SELIC - Taxa de Juros</div>
+                <div className="chart-canvas">
+                  <canvas id="macroSELICChart"></canvas>
+                </div>
+                <div className="technical-footnote">
+                  <strong>Nota Técnica:</strong> Ciclo de cortes do COPOM (jun/25 - dez/25) reduziu custo de capital de giro em ~R$ 4M/mês. 
+                  Expectativa de SELIC terminal: 9.5% (Q2 2026).
+                </div>
+              </div>
+              <div className="chart-container">
+                <div className="chart-title">🏗️ PIB × Investimento Telecom</div>
+                <div className="chart-canvas">
+                  <canvas id="macroPIBChart"></canvas>
+                </div>
+                <div className="technical-footnote">
+                  <strong>Nota Técnica:</strong> Telecom Capex cresceu 18% acima do PIB (elasticidade 5.6x), impulsionado por leilões 5G e obrigações de cobertura.
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Reference - Economic Indicators */}
+            <div className="quick-ref-card">
+              <div className="quick-ref-title">📊 Indicadores Econômicos - Benchmark & Targets</div>
+              <div className="quick-ref-grid">
+                <div className="quick-ref-item">
+                  <div className="quick-ref-label">IPCA Meta</div>
+                  <div className="quick-ref-value">3.0% ±1.5pp</div>
+                  <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
+                    Banco Central Brasil (atual: 5.8%)
+                  </div>
+                </div>
+                <div className="quick-ref-item">
+                  <div className="quick-ref-label">USD Range</div>
+                  <div className="quick-ref-value">R$ 4.80 - 5.80</div>
+                  <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
+                    Faixa esperada 2025-2026
+                  </div>
+                </div>
+                <div className="quick-ref-item">
+                  <div className="quick-ref-label">SELIC Terminal</div>
+                  <div className="quick-ref-value">9.5% (Q2/26)</div>
+                  <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
+                    Focus BCB (mediana mercado)
+                  </div>
+                </div>
+                <div className="quick-ref-item">
+                  <div className="quick-ref-label">PIB 2025-26</div>
+                  <div className="quick-ref-value">2.8% CAGR</div>
+                  <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
+                    Crescimento esperado (FMI)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {mainTab === 'mercado' && subTabs['mercado'] === 'setor' && (
+          <div className="charts-grid">
+            <div className="chart-container">
+              <div className="chart-title">📱 Crescimento 5G: BR vs LATAM vs Global</div>
+              <div className="chart-canvas">
+                <canvas id="sector5GChart"></canvas>
+              </div>
+            </div>
+            <div className="chart-container">
+              <div className="chart-title">📊 Market Share Operadoras</div>
+              <div className="chart-canvas">
+                <canvas id="sectorOperatorsChart"></canvas>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {mainTab === 'mercado' && subTabs['mercado'] === 'competidores' && (
+          <div className="table-container">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Empresa</th>
+                  <th>Receita (R$ M)</th>
+                  <th>EBITDA %</th>
+                  <th>Lead Time (dias)</th>
+                  <th>SLA %</th>
+                  <th>Posição</th>
+                </tr>
+              </thead>
+              <tbody>
+                {MOCK_COMPETITORS.map(comp => (
+                  <tr key={comp.company}>
+                    <td style={{ fontWeight: comp.company === 'Nova Corrente' ? 600 : 400, color: comp.company === 'Nova Corrente' ? 'var(--color-primary)' : 'inherit' }}>
+                      {comp.company}
+                    </td>
+                    <td>R$ {comp.revenue}M</td>
+                    <td>{comp.ebitdaPercent}%</td>
+                    <td>{comp.leadTimeDays}d</td>
+                    <td>{comp.slaPercent}%</td>
+                    <td>{comp.position}</td>
+                  </tr>
                 ))}
-              </div>
-            ) : (
-              <div style={{ textAlign: 'center', padding: 'var(--space-32)', color: 'var(--color-text-secondary)' }}>
-                <p>Nenhuma recomendação estratégica disponível no momento.</p>
-              </div>
-            )}
+              </tbody>
+            </table>
           </div>
         )}
 
-        {/* Business Metrics Tab Content */}
-        {activeTab === 'business-metrics' && (
+        {/* ========== PREVISÕES 2026 TAB ========== */}
+        {mainTab === 'previsoes' && subTabs['previsoes'] === 'demanda' && (
           <div>
-            <div className="section-title">📈 Métricas de Negócio & ROI</div>
-            {miLoading ? (
-              <div style={{ textAlign: 'center', padding: 'var(--space-32)' }}>
-                <p>Carregando métricas de negócio...</p>
+            <div className="section-title">📦 Previsão de Demanda - 90 Dias</div>
+            <div className="chart-container">
+              <div className="chart-canvas">
+                <canvas id="demandForecastChart"></canvas>
               </div>
-            ) : businessMetrics && (
-              <>
-                <div className="summary-banner">
-                  <div className="metric-card tooltip-wrapper">
-                    <div className="label">ROI</div>
-                    <div className="value" style={{ color: businessMetrics.roi_percent > 0 ? 'var(--color-green-500)' : 'var(--color-red-400)' }}>
-                      {businessMetrics.roi_percent.toFixed(1)}%
-                    </div>
-                    <div className="unit">Return on Investment</div>
-                  </div>
-                  <div className="metric-card tooltip-wrapper">
-                    <div className="label">Economia Anual</div>
-                    <div className="value">R$ {(Math.abs(businessMetrics.total_annual_savings) / 1000).toFixed(0)}k</div>
-                    <div className="unit">Total</div>
-                  </div>
-                  <div className="metric-card tooltip-wrapper">
-                    <div className="label">MAPE Médio</div>
-                    <div className="value">{businessMetrics.average_mape.toFixed(1)}%</div>
-                    <div className="unit">Baseline: {businessMetrics.baseline_mape}%</div>
-                  </div>
-                </div>
-                <div className="charts-grid">
-                  <div className="chart-container tooltip-wrapper">
-                    <div className="chart-title">📊 Breakdown de Economia</div>
-                    <div className="chart-canvas">
-                      <canvas id="roiBreakdownChart"></canvas>
-                    </div>
-                  </div>
-                </div>
-              </>
-            )}
-          </div>
-        )}
-
-        {/* Temporal Trends Tab Content */}
-        {activeTab === 'temporal-trends' && (
-          <div>
-            <div className="section-title">📊 Tendências Temporais</div>
-            {miLoading ? (
-              <div style={{ textAlign: 'center', padding: 'var(--space-32)' }}>
-                <p>Carregando tendências temporais...</p>
-              </div>
-            ) : (
-              <div className="charts-grid">
-                <div className="chart-container tooltip-wrapper">
-                  <div className="chart-title">📈 Evolução de Performance por Fase</div>
-                  <div className="chart-canvas">
-                    <canvas id="temporalTrendsChart"></canvas>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Predictive Analytics Tab Content */}
-        {activeTab === 'predictive-analytics' && (
-          <div>
-            <div className="section-title">🔮 Análise Preditiva</div>
-            {miLoading ? (
-              <div style={{ textAlign: 'center', padding: 'var(--space-32)' }}>
-                <p>Carregando análise preditiva...</p>
-              </div>
-            ) : predictiveAnalysis && (
-              <div className="charts-grid">
-                <div className="chart-container tooltip-wrapper">
-                  <div className="chart-title">🔮 Previsão de Performance Futura</div>
-                  <div className="chart-canvas">
-                    <canvas id="predictiveChart"></canvas>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Alerts Tab Content */}
-        {activeTab === 'alerts' && (
-          <div>
-            <div className="section-title">🚨 Alertas & Monitoramento</div>
-            {miLoading ? (
-              <div style={{ textAlign: 'center', padding: 'var(--space-32)' }}>
-                <p>Carregando alertas...</p>
-              </div>
-            ) : (
-              <>
-                {alertsSummary && (
-                  <div className="summary-banner">
-                    <div className="metric-card tooltip-wrapper">
-                      <div className="label">🔴 Críticos</div>
-                      <div className="value" style={{ color: 'var(--color-red-400)' }}>{alertsSummary.critical}</div>
-                    </div>
-                    <div className="metric-card tooltip-wrapper">
-                      <div className="label">🟠 Alta Prioridade</div>
-                      <div className="value" style={{ color: 'var(--color-orange-400)' }}>{alertsSummary.high}</div>
-                    </div>
-                    <div className="metric-card tooltip-wrapper">
-                      <div className="label">🟡 Média Prioridade</div>
-                      <div className="value" style={{ color: 'var(--color-warning)' }}>{alertsSummary.medium}</div>
-                    </div>
-                    <div className="metric-card tooltip-wrapper">
-                      <div className="label">Total</div>
-                      <div className="value">{alertsSummary.total}</div>
-                    </div>
-                  </div>
-                )}
-                {alerts.length > 0 ? (
-                  <div className="table-container">
-                    <table className="table">
-                      <thead>
-                        <tr>
-                          <th>Severidade</th>
-                          <th>Dataset</th>
-                          <th>Categoria</th>
-                          <th>Métrica</th>
-                          <th>Valor</th>
-                          <th>Threshold</th>
-                          <th>Status</th>
-                          <th>Recomendação</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {alerts.filter(a => a.severity === 'CRITICAL' || a.severity === 'HIGH').map((alert) => (
-                          <tr key={alert.id}>
-                            <td>
-                              <span className={`risk-${alert.severity === 'CRITICAL' ? 'high' : 'medium'}`}>
-                                {alert.severity}
-                              </span>
-                            </td>
-                            <td>{alert.dataset}</td>
-                            <td>{alert.category}</td>
-                            <td>{alert.metric}</td>
-                            <td>{alert.value.toFixed(2)}</td>
-                            <td>{alert.threshold}</td>
-                            <td>
-                              <span style={{ 
-                                color: alert.status === 'resolved' ? 'var(--color-green-500)' : 
-                                       alert.status === 'in_progress' ? 'var(--color-orange-400)' : 
-                                       'var(--color-text-secondary)',
-                                textTransform: 'capitalize'
-                              }}>
-                                {alert.status}
-                              </span>
-                            </td>
-                            <td>{alert.recommendation}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : (
-                  <div style={{ textAlign: 'center', padding: 'var(--space-32)', color: 'var(--color-text-secondary)' }}>
-                    <p>Nenhum alerta crítico ou de alta prioridade no momento.</p>
-                  </div>
-                )}
-              </>
-            )}
-          </div>
-        )}
-
-        {/* Navigation CTA */}
-        <div className="section-title tooltip-wrapper">
-          🔗 Explorar Relacionados
-          <div className="tooltip-content">
-            <strong>Navegação para Páginas Relacionadas</strong>
-            <br/><br/>
-            Use estes botões para aprofundar a análise em aspectos relacionados às features de negócio.
-          </div>
-        </div>
-        <div className="navigation-cta">
-          <div className="cta-button tooltip-wrapper" onClick={() => navigateTo('sla')}>
-            <div className="cta-icon">🎯</div>
-            <div className="cta-text">SLA Dashboard</div>
-            <div className="cta-subtext">Ver análise detalhada de SLA e penalidades</div>
-            <div className="tooltip-content">
-              <strong>SLA Dashboard</strong>
-              <br/><br/>
-              Explore análise detalhada de acordos de nível de serviço, penalidades contratuais e disponibilidade por tier.
             </div>
           </div>
-          <div className="cta-button tooltip-wrapper" onClick={() => navigateTo('hierarchical')}>
-            <div className="cta-icon">🌳</div>
-            <div className="cta-text">Análise Hierárquica</div>
-            <div className="cta-subtext">Explorar estrutura hierárquica de demanda</div>
-            <div className="tooltip-content">
-              <strong>Análise Hierárquica</strong>
-              <br/><br/>
-              Explore como as categorias se relacionam hierarquicamente e impactam a demanda agregada.
-            </div>
-          </div>
-          <div className="cta-button tooltip-wrapper" onClick={() => navigateTo('lead-time')}>
-            <div className="cta-icon">⏱️</div>
-            <div className="cta-text">Lead Time Analysis</div>
-            <div className="cta-subtext">Analisar tempos de entrega e fornecedores</div>
-            <div className="tooltip-content">
-              <strong>Análise de Lead Time</strong>
-              <br/><br/>
-              Veja como os fornecedores impactam os tempos de entrega e identifique oportunidades de otimização.
-            </div>
-          </div>
-        </div>
+        )}
 
-        {/* Educational Section */}
-        <div className="section-title tooltip-wrapper">
-          📚 Guia Educacional - Features de Negócio
-          <div className="tooltip-content">
-            <strong>Seção Educacional</strong>
-            <br/><br/>
-            Esta seção fornece explicações detalhadas sobre features de negócio e seu impacto nas decisões estratégicas.
+        {mainTab === 'previsoes' && subTabs['previsoes'] === 'receita' && (
+          <div>
+            <div className="section-title">💰 Cenários de Receita 2026</div>
+            <div className="summary-banner">
+              {MOCK_REVENUE_SCENARIOS.map(scenario => (
+                <div key={scenario.name} className="metric-card">
+                  <div className="label">{scenario.name}</div>
+                  <div className="value" style={{ color: scenario.name === 'Otimista' ? 'var(--color-green-500)' : scenario.name === 'Pessimista' ? 'var(--color-red-400)' : 'var(--color-primary)' }}>
+                    R$ {scenario.revenue}M
+                  </div>
+                  <div className="label">Crescimento: {scenario.growth > 0 ? '+' : ''}{scenario.growth}%</div>
+                  <div className="label">EBITDA: {scenario.ebitdaMargin}%</div>
+                </div>
+              ))}
+            </div>
+            <div className="chart-container">
+              <div className="chart-title">📊 Comparação de Cenários</div>
+              <div className="chart-canvas">
+                <canvas id="revenueScenarioChart"></canvas>
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="educational-section">
-          {activeTab === 'overview' && (
-            <div className="educational-content">
-              <div className="educational-title">📊 Visão Geral - Conceitos Fundamentais</div>
+        )}
+
+        {mainTab === 'previsoes' && subTabs['previsoes'] === 'custos' && (
+          <div>
+            <div className="section-title">💸 Indexação de Custos (IPCA + USD)</div>
+            <div className="charts-grid">
+              <div className="chart-container">
+                <div className="chart-title">📦 Custo de Materiais (Indexação)</div>
+                <div className="chart-canvas">
+                  <canvas id="costMaterialChart"></canvas>
+                </div>
+              </div>
+              <div className="chart-container">
+                <div className="chart-title">💰 Custo Financeiro (Impacto SELIC)</div>
+                <div className="chart-canvas">
+                  <canvas id="costFinancialChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ========== ANÁLISE DE CENÁRIOS TAB ========== */}
+        {mainTab === 'cenarios' && subTabs['cenarios'] === 'configuracao' && (
+          <div>
+            <div className="section-title">⚙️ Configuração de Cenário Customizado</div>
+            <div style={{ background: 'var(--color-surface)', padding: 'var(--space-24)', borderRadius: 'var(--radius-lg)', marginBottom: 'var(--space-24)' }}>
+              <div style={{ marginBottom: 'var(--space-20)' }}>
+                <label style={{ display: 'block', marginBottom: 'var(--space-8)', color: 'var(--color-text)' }}>
+                  Crescimento de Demanda: {scenarioConfig.demandGrowth}%
+                </label>
+                <input
+                  type="range"
+                  min="-20"
+                  max="60"
+                  value={scenarioConfig.demandGrowth}
+                  onChange={(e) => setScenarioConfig({...scenarioConfig, demandGrowth: Number(e.target.value)})}
+                  style={{ width: '100%' }}
+                />
+              </div>
+              <div style={{ marginBottom: 'var(--space-20)' }}>
+                <label style={{ display: 'block', marginBottom: 'var(--space-8)', color: 'var(--color-text)' }}>
+                  Taxa USD/BRL: R$ {scenarioConfig.usdRate.toFixed(2)}
+                </label>
+                <input
+                  type="range"
+                  min="4.50"
+                  max="6.50"
+                  step="0.05"
+                  value={scenarioConfig.usdRate}
+                  onChange={(e) => setScenarioConfig({...scenarioConfig, usdRate: Number(e.target.value)})}
+                  style={{ width: '100%' }}
+                />
+              </div>
+              <div>
+                <label style={{ display: 'block', marginBottom: 'var(--space-8)', color: 'var(--color-text)' }}>
+                  Aumento Lead Time: +{scenarioConfig.leadTimeIncrease} dias
+                </label>
+                <input
+                  type="range"
+                  min="0"
+                  max="30"
+                  value={scenarioConfig.leadTimeIncrease}
+                  onChange={(e) => setScenarioConfig({...scenarioConfig, leadTimeIncrease: Number(e.target.value)})}
+                  style={{ width: '100%' }}
+                />
+              </div>
+            </div>
+            <div className="summary-banner">
+              <div className="metric-card">
+                <div className="label">Impacto na Receita</div>
+                <div className="value" style={{ color: scenarioConfig.demandGrowth >= 0 ? 'var(--color-green-500)' : 'var(--color-red-400)' }}>
+                  {scenarioConfig.demandGrowth >= 0 ? '+' : ''}R$ {(890 * scenarioConfig.demandGrowth / 100).toFixed(0)}M
+                </div>
+              </div>
+              <div className="metric-card">
+                <div className="label">Impacto Cambial</div>
+                <div className="value" style={{ color: scenarioConfig.usdRate > 5.20 ? 'var(--color-red-400)' : 'var(--color-green-500)' }}>
+                  R$ {((scenarioConfig.usdRate - 5.20) * 50).toFixed(0)}M
+                </div>
+              </div>
+              <div className="metric-card">
+                <div className="label">Custo de Working Capital</div>
+                <div className="value" style={{ color: 'var(--color-orange-400)' }}>
+                  R$ {(scenarioConfig.leadTimeIncrease * 1.5).toFixed(0)}M
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {mainTab === 'cenarios' && subTabs['cenarios'] === 'preconfigurados' && (
+          <div>
+            <div className="section-title">📋 Cenários Pré-Configurados</div>
+            <div className="summary-banner">
+              <div className="metric-card" style={{ cursor: 'pointer' }} onClick={() => setScenarioConfig({ demandGrowth: 12, usdRate: 5.20, leadTimeIncrease: 0 })}>
+                <div className="label">Base</div>
+                <div className="value">Demand +12%</div>
+                <div className="label">USD R$ 5.20 | Lead Time +0d</div>
+              </div>
+              <div className="metric-card" style={{ cursor: 'pointer', borderColor: 'var(--color-green-500)' }} onClick={() => setScenarioConfig({ demandGrowth: 25, usdRate: 4.95, leadTimeIncrease: -5 })}>
+                <div className="label" style={{ color: 'var(--color-green-500)' }}>Bull (Otimista)</div>
+                <div className="value" style={{ color: 'var(--color-green-500)' }}>Demand +25%</div>
+                <div className="label">USD R$ 4.95 | Lead Time -5d</div>
+              </div>
+              <div className="metric-card" style={{ cursor: 'pointer', borderColor: 'var(--color-red-400)' }} onClick={() => setScenarioConfig({ demandGrowth: -8, usdRate: 5.80, leadTimeIncrease: 15 })}>
+                <div className="label" style={{ color: 'var(--color-red-400)' }}>Bear (Pessimista)</div>
+                <div className="value" style={{ color: 'var(--color-red-400)' }}>Demand -8%</div>
+                <div className="label">USD R$ 5.80 | Lead Time +15d</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {mainTab === 'cenarios' && subTabs['cenarios'] === 'sensibilidade' && (
+          <div>
+            <div className="section-title">📊 Análise de Sensibilidade (Tornado Chart)</div>
+            
+            {/* Sensitivity Summary Cards */}
+            <div className="summary-banner">
+              <div className="metric-card">
+                <div className="label">Fator Mais Crítico</div>
+                <div className="value">Demanda</div>
+                <div className="label">Range: R$ 460M</div>
+              </div>
+              <div className="metric-card">
+                <div className="label">Upside Potencial</div>
+                <div className="value" style={{ color: 'var(--color-green-500)' }}>+R$ 280M</div>
+                <div className="label">Melhor cenário</div>
+              </div>
+              <div className="metric-card">
+                <div className="label">Downside Risco</div>
+                <div className="value" style={{ color: 'var(--color-red-400)' }}>-R$ 180M</div>
+                <div className="label">Pior cenário</div>
+              </div>
+              <div className="metric-card">
+                <div className="label">Variáveis Críticas</div>
+                <div className="value">3</div>
+                <div className="label">Impacto &gt; R$ 100M</div>
+              </div>
+            </div>
+
+            {/* Tornado Chart */}
+            <div className="chart-container">
+              <div className="chart-title">🌪️ Tornado Chart - Impacto na Receita por Variável</div>
+              <div className="chart-canvas">
+                <canvas id="sensitivityTornadoChart"></canvas>
+              </div>
+            </div>
+
+            {/* Detailed Factor Analysis */}
+            <div className="table-container">
+              <h3 style={{ marginBottom: 'var(--space-16)', color: 'var(--color-primary)' }}>
+                📋 Análise Detalhada de Sensibilidade
+              </h3>
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Fator</th>
+                    <th>Cenário Baixo</th>
+                    <th>Base</th>
+                    <th>Cenário Alto</th>
+                    <th>Range Total</th>
+                    <th>Prioridade</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {MOCK_SENSITIVITY_FACTORS.map((factor, idx) => {
+                    const range = Math.abs(factor.highImpact - factor.lowImpact);
+                    const priority = range > 300 ? 'Crítica' : range > 150 ? 'Alta' : 'Média';
+                    const priorityColor = range > 300 ? 'var(--color-red-400)' : range > 150 ? 'var(--color-orange-400)' : 'var(--color-text-secondary)';
+                    
+                    return (
+                      <tr key={idx}>
+                        <td style={{ fontWeight: 600 }}>{factor.factor}</td>
+                        <td style={{ color: 'var(--color-red-400)' }}>{factor.lowImpact} {factor.unit}</td>
+                        <td style={{ color: 'var(--color-text-secondary)' }}>R$ 890M</td>
+                        <td style={{ color: 'var(--color-green-500)' }}>+{factor.highImpact} {factor.unit}</td>
+                        <td style={{ fontWeight: 600 }}>{range} {factor.unit}</td>
+                        <td>
+                          <span style={{
+                            padding: '4px 12px',
+                            borderRadius: '4px',
+                            fontWeight: 600,
+                            backgroundColor: range > 300 ? 'rgba(255, 84, 89, 0.2)' : range > 150 ? 'rgba(255, 193, 7, 0.2)' : 'rgba(119, 124, 124, 0.2)',
+                            color: priorityColor,
+                          }}>
+                            {priority}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* What-If Scenario Cards */}
+            <div className="educational-section">
+              <div className="educational-title">🎯 Cenários What-If</div>
               <div className="educational-grid">
                 <div className="educational-card">
-                  <div className="educational-card-title">💰 Receita Total Consolidada</div>
+                  <div className="educational-card-title">📈 Cenário Otimista Extremo</div>
                   <div className="educational-text">
-                    A receita total consolidada representa a soma de todas as receitas estimadas das famílias de produtos. Esta métrica é fundamental para entender o tamanho total do negócio e comparar performance entre períodos.
-                  </div>
-                  <div className="educational-text">
-                    <strong>Como interpretar:</strong> Valores crescentes indicam expansão do negócio. Valores decrescentes requerem análise de causas e ações corretivas.
-                  </div>
-                </div>
-                <div className="educational-card">
-                  <div className="educational-card-title">📈 Crescimento Quarter-over-Quarter</div>
-                  <div className="educational-text">
-                    O crescimento QoQ mede a variação percentual da receita comparada ao trimestre anterior. É uma métrica chave para identificar tendências de crescimento ou declínio.
-                  </div>
-                  <div className="educational-text">
-                    <strong>Como interpretar:</strong> Valores positivos indicam expansão. Valores acima de 10% indicam crescimento acelerado. Valores negativos requerem atenção imediata.
+                    <strong>Demanda +30%:</strong> R$ +280M
+                    <br />
+                    <strong>USD R$ 4.80:</strong> R$ +35M
+                    <br />
+                    <strong>Lead Time -7d:</strong> R$ +45M
+                    <br />
+                    <strong>Total:</strong> <span style={{ color: 'var(--color-green-500)', fontWeight: 600 }}>R$ 1.25B</span> (+40% vs Base)
                   </div>
                 </div>
                 <div className="educational-card">
-                  <div className="educational-card-title">⚠️ Risco de Penalidade</div>
+                  <div className="educational-card-title">📉 Cenário Pessimista Extremo</div>
                   <div className="educational-text">
-                    O risco de penalidade representa a exposição financeira total a multas contratuais caso haja violações de SLA. É calculado baseado na diferença entre SLA atual e meta contratual.
+                    <strong>Demanda -20%:</strong> R$ -180M
+                    <br />
+                    <strong>USD R$ 6.20:</strong> R$ -120M
+                    <br />
+                    <strong>Lead Time +20d:</strong> R$ -85M
+                    <br />
+                    <strong>Total:</strong> <span style={{ color: 'var(--color-red-400)', fontWeight: 600 }}>R$ 505M</span> (-43% vs Base)
                   </div>
+                </div>
+                <div className="educational-card">
+                  <div className="educational-card-title">⚖️ Cenário Balanceado</div>
                   <div className="educational-text">
-                    <strong>Como interpretar:</strong> Valores altos indicam necessidade de ações preventivas. Foque esforços nos tiers com maior exposição para maximizar ROI de mitigação.
+                    <strong>Demanda +15%:</strong> R$ +135M
+                    <br />
+                    <strong>USD R$ 5.35:</strong> R$ -15M
+                    <br />
+                    <strong>SELIC -1.5pp:</strong> R$ +22M
+                    <br />
+                    <strong>Total:</strong> <span style={{ color: 'var(--color-primary)', fontWeight: 600 }}>R$ 1.03B</span> (+16% vs Base)
+                  </div>
+                </div>
+                <div className="educational-card">
+                  <div className="educational-card-title">🎲 Cenário de Volatilidade</div>
+                  <div className="educational-text">
+                    <strong>Premissa:</strong> Alta volatilidade cambial e demanda instável
+                    <br />
+                    <strong>USD Range:</strong> R$ 5.00 - R$ 6.00
+                    <br />
+                    <strong>Impacto:</strong> R$ 215M de exposição
+                    <br />
+                    <strong>Hedge Recomendado:</strong> 70% das compras USD
                   </div>
                 </div>
               </div>
             </div>
-          )}
 
-          {activeTab === 'families' && (
-            <div className="educational-content">
-              <div className="educational-title">🏆 Top 5 Famílias - Análise Detalhada</div>
-              <div className="educational-grid">
-                <div className="educational-card">
-                  <div className="educational-card-title">📊 Receita por Família</div>
-                  <div className="educational-text">
-                    A receita por família é calculada baseada em movimentações, volume de vendas e métricas de demanda. Famílias com maior receita são prioritárias para estratégias de crescimento.
-                  </div>
-                  <div className="educational-text">
-                    <strong>Ações recomendadas:</strong>
-                    <ul className="educational-list">
-                      <li>Focar esforços de marketing nas famílias de maior receita</li>
-                      <li>Otimizar estoque e supply chain para famílias críticas</li>
-                      <li>Explorar oportunidades de upsell e cross-sell</li>
-                    </ul>
-                  </div>
+            {/* Strategic Recommendations */}
+            <div className="penalty-opportunity-grid">
+              <div className="opportunity-card">
+                <div className="card-title">🎯 Ação Imediata #1</div>
+                <div className="card-value">Demand Forecasting</div>
+                <div className="card-description">
+                  <strong>Motivo:</strong> Demanda tem maior impacto (range R$ 460M)
+                  <br />
+                  <strong>Ação:</strong> Implementar modelo preditivo avançado com ML
+                  <br />
+                  <strong>Investimento:</strong> R$ 3M
+                  <br />
+                  <strong>Payback:</strong> 2 meses
                 </div>
-                <div className="educational-card">
-                  <div className="educational-card-title">📈 Crescimento e Tendências</div>
-                  <div className="educational-text">
-                    O percentual de crescimento indica a direção e velocidade de expansão de cada família. Famílias com crescimento positivo são oportunidades de investimento.
-                  </div>
-                  <div className="educational-text">
-                    <strong>Ações recomendadas:</strong>
-                    <ul className="educational-list">
-                      <li>Investir em famílias com crescimento acima de 10%</li>
-                      <li>Investigar causas de crescimento negativo</li>
-                      <li>Replicar práticas de sucesso de famílias de alto crescimento</li>
-                    </ul>
-                  </div>
+              </div>
+              <div className="opportunity-card">
+                <div className="card-title">💱 Ação Imediata #2</div>
+                <div className="card-value">USD Hedging</div>
+                <div className="card-description">
+                  <strong>Motivo:</strong> 2º maior impacto (range R$ 215M)
+                  <br />
+                  <strong>Ação:</strong> Hedge cambial para 60% das compras
+                  <br />
+                  <strong>Investimento:</strong> R$ 12M
+                  <br />
+                  <strong>ROI:</strong> 1.8x
                 </div>
-                <div className="educational-card">
-                  <div className="educational-card-title">🎯 SLA e Risco de Penalidade</div>
-                  <div className="educational-text">
-                    O compliance de SLA e risco de penalidade indicam a saúde operacional de cada família. Famílias com baixo SLA requerem atenção para evitar perdas financeiras.
-                  </div>
-                  <div className="educational-text">
-                    <strong>Ações recomendadas:</strong>
-                    <ul className="educational-list">
-                      <li>Priorizar ações preventivas em famílias de alto risco</li>
-                      <li>Revisar contratos de SLA para famílias críticas</li>
-                      <li>Documentar e replicar práticas de famílias com alto SLA</li>
-                    </ul>
-                  </div>
+              </div>
+              <div className="opportunity-card">
+                <div className="card-title">⏱️ Ação Imediata #3</div>
+                <div className="card-value">Lead Time Reduction</div>
+                <div className="card-description">
+                  <strong>Motivo:</strong> 3º maior impacto (range R$ 130M)
+                  <br />
+                  <strong>Ação:</strong> Buffer optimization + supplier diversification
+                  <br />
+                  <strong>Investimento:</strong> R$ 23M
+                  <br />
+                  <strong>ROI:</strong> 2.4x
+                </div>
+              </div>
+              <div className="penalty-card">
+                <div className="card-title">⚠️ Risco de Inação</div>
+                <div className="card-value" style={{ color: 'var(--color-red-400)' }}>-R$ 180M</div>
+                <div className="card-description">
+                  <strong>Cenário:</strong> Não implementar nenhuma mitigação
+                  <br />
+                  <strong>Probabilidade:</strong> 15% (cenário pessimista)
+                  <br />
+                  <strong>Impacto:</strong> Receita cai para R$ 710M (-20%)
+                  <br />
+                  <strong>Consequência:</strong> Perda de market share e competitividade
                 </div>
               </div>
             </div>
-          )}
+          </div>
+        )}
 
-          {activeTab === 'tiers' && (
-            <div className="educational-content">
-              <div className="educational-title">📋 Análise de Tiers - Estratégia Contratual</div>
-              <div className="educational-grid">
-                <div className="educational-card">
-                  <div className="educational-card-title">🏢 Estrutura de Tiers</div>
-                  <div className="educational-text">
-                    Os tiers classificam clientes baseado em valor de contrato e criticidade. Tier 1 representa clientes premium, Tier 2 clientes padrão, e Tier 3 clientes menores.
+        {mainTab === 'cenarios' && subTabs['cenarios'] === 'riscos' && (
+          <div>
+            <div className="section-title">⚠️ Cenários de Alto Risco</div>
+            <div className="penalty-opportunity-grid">
+              {MOCK_RISK_SCENARIOS.map(risk => (
+                <div key={risk.id} className="penalty-card">
+                  <div className="card-title">{risk.title}</div>
+                  <div className="card-value" style={{ color: 'var(--color-red-400)' }}>
+                    Impacto: R$ {Math.abs(risk.impact)}M
                   </div>
-                  <div className="educational-text">
-                    <strong>Estratégia por Tier:</strong>
-                    <ul className="educational-list">
-                      <li><strong>Tier 1:</strong> Máxima atenção, SLA premium, visitas preventivas frequentes</li>
-                      <li><strong>Tier 2:</strong> Atenção padrão, SLA balanceado, oportunidades de upsell</li>
-                      <li><strong>Tier 3:</strong> Operação eficiente, SLA básico, foco em escalabilidade</li>
-                    </ul>
+                  <div className="card-description">
+                    <strong>Probabilidade:</strong> {risk.probability}%
+                    <br />
+                    {risk.description}
                   </div>
                 </div>
-                <div className="educational-card">
-                  <div className="educational-card-title">💰 Receita e Contratos</div>
-                  <div className="educational-text">
-                    A receita por tier e número de contratos indicam a distribuição de valor do negócio. Tiers com maior receita são prioritários para estratégias de retenção e crescimento.
-                  </div>
-                  <div className="educational-text">
-                    <strong>Ações recomendadas:</strong>
-                    <ul className="educational-list">
-                      <li>Focar retenção em tiers de alta receita</li>
-                      <li>Explorar upsell de Tier 2 para Tier 1</li>
-                      <li>Otimizar operação para escalar Tier 3</li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="educational-card">
-                  <div className="educational-card-title">⚠️ Gestão de Riscos</div>
-                  <div className="educational-text">
-                    A exposição a penalidades e materiais críticos indicam o nível de risco de cada tier. Tiers com alta exposição requerem ações preventivas prioritárias.
-                  </div>
-                  <div className="educational-text">
-                    <strong>Ações recomendadas:</strong>
-                    <ul className="educational-list">
-                      <li>Implementar ações preventivas em tiers de alto risco</li>
-                      <li>Revisar contratos de SLA para mitigar exposição</li>
-                      <li>Monitorar materiais críticos com frequência aumentada</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
-          )}
-        </div>
+          </div>
+        )}
+
+        {mainTab === 'cenarios' && subTabs['cenarios'] === 'mitigacao' && (
+          <div>
+            <div className="section-title">🛡️ Estratégias de Mitigação</div>
+            <div className="penalty-opportunity-grid">
+              {MOCK_MITIGATION_STRATEGIES.map(mit => (
+                <div key={mit.id} className="opportunity-card">
+                  <div className="card-title">{mit.title}</div>
+                  <div className="card-value" style={{ color: 'var(--color-green-500)' }}>
+                    ROI: {mit.roi.toFixed(1)}x
+                  </div>
+                  <div className="card-description">
+                    <strong>Investimento:</strong> R$ {mit.investment}M
+                    <br />
+                    <strong>Retorno:</strong> R$ {mit.savings}M
+                    <br />
+                    <strong>Timeline:</strong> {mit.timeline}
+                    <br />
+                    <strong>Status:</strong> {mit.status === 'pending' ? '⏳ Pendente' : mit.status === 'in_progress' ? '🔄 Em Andamento' : '✅ Completo'}
+                    <br /><br />
+                    {mit.description}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </>
   );
 }
+

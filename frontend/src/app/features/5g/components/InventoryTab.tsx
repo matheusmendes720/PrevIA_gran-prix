@@ -74,9 +74,16 @@ export default function InventoryTab({ isChartReady }: InventoryTabProps) {
   }, [isChartReady]);
 
   useEffect(() => {
-    const timer = setTimeout(initializeCharts, 50);
-    return () => clearTimeout(timer);
-  }, [initializeCharts]);
+    if (!isChartReady) {
+      console.log('⏳ InventoryTab waiting for Chart.js...');
+      return;
+    }
+    console.log('🎨 InventoryTab initializing charts');
+    // Use requestAnimationFrame + setTimeout to ensure DOM is fully ready
+    requestAnimationFrame(() => {
+      setTimeout(initializeCharts, 100);
+    });
+  }, [isChartReady, initializeCharts]);
 
   return (
     <div ref={containerRef} className="inventory-tab-container">
@@ -118,6 +125,12 @@ export default function InventoryTab({ isChartReady }: InventoryTabProps) {
     </div>
   );
 }
+
+
+
+
+
+
 
 
 
