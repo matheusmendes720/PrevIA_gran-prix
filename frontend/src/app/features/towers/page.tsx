@@ -7,8 +7,22 @@ import { generateMockTowers, generateMockStats, Tower } from './utils/mockTowerD
 import WeatherLayer from './components/WeatherLayer';
 import WeatherControls from './components/WeatherControls';
 import WeatherForecastAnimation from './components/WeatherForecastAnimation';
+import ParticleWindAnimation from './components/ParticleWindAnimation';
+import RainEffectsAnimation from './components/RainEffectsAnimation';
+import TemporalPlaybackAnimation from './components/TemporalPlaybackAnimation';
 import WeatherMapLayer from './components/WeatherMapLayer';
 import ClimateTrends from './components/ClimateTrends';
+// New layer imports
+import BiomeLayer from './components/layers/BiomeLayer';
+import GridCellLayer from './components/layers/GridCellLayer';
+import CityWeatherLayer from './components/layers/CityWeatherLayer';
+import GradientTransitionLayer from './components/layers/GradientTransitionLayer';
+import GradientTransitionAnimation from './components/animations/GradientTransitionAnimation';
+import PredictiveForecastOverlay from './components/animations/PredictiveForecastOverlay';
+import OperationalImpactOverlay, { generateOperationalAlerts } from './components/correlations/OperationalImpactOverlay';
+import { ClimateOperationsProvider } from './context/ClimateOperationsContext';
+import { initializeLayerManager, getGranularityForZoom } from './data/climateDataLayers';
+import { BRAZILIAN_CITIES } from './data/cityDataBrazil';
 import TimeRangeSelector, { TimeRangePreset } from './components/TimeRangeSelector';
 import TemporalFilters from './components/TemporalFilters';
 import MLFilters from './components/MLFilters';
@@ -52,6 +66,22 @@ export default function TowersPage() {
   const [weatherTimeRange, setWeatherTimeRange] = useState<'current' | '24h' | '7d' | '30d'>('current');
   const [showWeatherMapLayer, setShowWeatherMapLayer] = useState(false);
   const [showForecastAnimation, setShowForecastAnimation] = useState(false);
+  const [showParticleWind, setShowParticleWind] = useState(false);
+  const [showRainEffects, setShowRainEffects] = useState(false);
+  const [showTemporalPlayback, setShowTemporalPlayback] = useState(false);
+  
+  // New layer state for natural distributions
+  const [granularity, setGranularity] = useState<'auto' | 'biome' | 'state' | 'city' | 'tower' | 'grid'>('auto');
+  const [showBiomeLayer, setShowBiomeLayer] = useState(false);
+  const [showCityLayer, setShowCityLayer] = useState(false);
+  const [showGridLayer, setShowGridLayer] = useState(false);
+  const [showGradientLayer, setShowGradientLayer] = useState(false);
+  const [showPredictiveForecast, setShowPredictiveForecast] = useState(false);
+  const [showOperationalImpacts, setShowOperationalImpacts] = useState(false);
+  const [currentZoom, setCurrentZoom] = useState(4);
+  const [layerManager, setLayerManager] = useState<any>(null);
+  const [gridCells, setGridCells] = useState<any[]>([]);
+  const [operationalAlerts, setOperationalAlerts] = useState<any[]>([]);
   
   // Temporal state
   const [timeRange, setTimeRange] = useState({ start: '', end: '' });
@@ -144,6 +174,27 @@ export default function TowersPage() {
         const mockTowers = generateMockTowers();
         setTowers(mockTowers);
         
+        // Initialize layer manager with towers
+        const manager = initializeLayerManager(mockTowers, granularity);
+        setLayerManager(manager);
+        setGridCells(manager.gridCells);
+        
+        // Generate operational alerts from weather data
+        const weatherData = mockTowers.slice(0, 100).map(t => {
+          const { getMockRealtimeWeather } = require('./utils/mockWeatherData');
+          const weather = getMockRealtimeWeather(t.lat, t.lng);
+          return {
+            lat: t.lat,
+            lng: t.lng,
+            temperature: weather.temperature,
+            precipitation: weather.precipitation,
+            humidity: weather.humidity,
+            windSpeed: weather.windSpeed
+          };
+        });
+        const alerts = generateOperationalAlerts(weatherData);
+        setOperationalAlerts(alerts);
+        
         // Generate mock stats
         const mockStats = generateMockStats(mockTowers);
         setStats({
@@ -168,6 +219,8 @@ export default function TowersPage() {
         setZoneFilters(initialZoneFilters);
         
         console.log('✅ Loaded', mockTowers.length, 'mock towers');
+        console.log('✅ Initialized', manager.gridCells.length, 'grid cells');
+        console.log('✅ Generated', alerts.length, 'operational alerts');
         console.log('📍 Sample coordinates:', mockTowers.slice(0, 5).map(t => `${t.id}: (${t.lat.toFixed(4)}, ${t.lng.toFixed(4)})`));
       } catch (err) {
         console.error('Error loading mock towers:', err);
@@ -234,8 +287,21 @@ export default function TowersPage() {
       maxZoom: 19
     }).addTo(map);
 
+    // Track zoom changes for auto granularity
+    map.on('zoomend', () => {
+      const zoom = map.getZoom();
+      setCurrentZoom(zoom);
+      
+      // Auto-adjust granularity based on zoom
+      if (granularity === 'auto') {
+        const autoGranularity = getGranularityForZoom(zoom);
+        console.log(`🔍 Zoom ${zoom} → Auto granularity: ${autoGranularity}`);
+      }
+    });
+
     mapRef.current = map;
     setIsInitialized(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLeafletLoaded, isInitialized]);
 
   // Map optimization
@@ -659,11 +725,29 @@ export default function TowersPage() {
                 timeRange={weatherTimeRange}
                 showMapLayer={showWeatherMapLayer}
                 showForecastAnimation={showForecastAnimation}
+                showParticleWind={showParticleWind}
+                showRainEffects={showRainEffects}
+                showTemporalPlayback={showTemporalPlayback}
+                granularity={granularity}
+                showBiomeLayer={showBiomeLayer}
+                showCityLayer={showCityLayer}
+                showGridLayer={showGridLayer}
+                showGradientLayer={showGradientLayer}
+                showPredictiveForecast={showPredictiveForecast}
                 onToggle={setWeatherEnabled}
                 onMetricChange={setWeatherMetric}
                 onTimeRangeChange={setWeatherTimeRange}
                 onMapLayerToggle={setShowWeatherMapLayer}
                 onForecastAnimationToggle={setShowForecastAnimation}
+                onParticleWindToggle={setShowParticleWind}
+                onRainEffectsToggle={setShowRainEffects}
+                onTemporalPlaybackToggle={setShowTemporalPlayback}
+                onGranularityChange={setGranularity}
+                onBiomeLayerToggle={setShowBiomeLayer}
+                onCityLayerToggle={setShowCityLayer}
+                onGridLayerToggle={setShowGridLayer}
+                onGradientLayerToggle={setShowGradientLayer}
+                onPredictiveForecastToggle={setShowPredictiveForecast}
               />
               <ClimateTrends
                 startDate={timeRange.start || new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]}
@@ -842,6 +926,56 @@ export default function TowersPage() {
             />
           )}
 
+          {/* Particle Wind Animation */}
+          {showParticleWind && weatherEnabled && (
+            <ParticleWindAnimation
+              map={mapRef.current}
+              weatherStations={filteredTowers.slice(0, 50).map(t => {
+                // Get weather data for each tower
+                const { getMockRealtimeWeather } = require('./utils/mockWeatherData');
+                const weather = getMockRealtimeWeather(t.lat, t.lng);
+                return {
+                  lat: t.lat,
+                  lng: t.lng,
+                  windSpeed: weather.windSpeed,
+                  windDirection: weather.windDirection || 180,
+                };
+              })}
+              enabled={showParticleWind}
+              particleCount={300}
+              windSpeed={1.0}
+            />
+          )}
+
+          {/* Rain Effects Animation */}
+          {showRainEffects && weatherEnabled && (
+            <RainEffectsAnimation
+              map={mapRef.current}
+              weatherStations={filteredTowers.slice(0, 50).map(t => {
+                // Get weather data for each tower
+                const { getMockRealtimeWeather } = require('./utils/mockWeatherData');
+                const weather = getMockRealtimeWeather(t.lat, t.lng);
+                return {
+                  lat: t.lat,
+                  lng: t.lng,
+                  precipitation: weather.precipitation,
+                };
+              })}
+              enabled={showRainEffects}
+              intensity={1.0}
+            />
+          )}
+
+          {/* Temporal Playback Animation */}
+          {showTemporalPlayback && (
+            <TemporalPlaybackAnimation
+              map={mapRef.current}
+              towers={filteredTowers}
+              enabled={showTemporalPlayback}
+              timeRange={weatherTimeRange === '24h' ? '24h' : weatherTimeRange === '7d' ? '7d' : '30d'}
+            />
+          )}
+
           {/* Heat Map Layer */}
           {heatMapType && (
             <HeatMapLayer
@@ -849,6 +983,96 @@ export default function TowersPage() {
               towers={filteredTowers}
               enabled={!!heatMapType}
               type={heatMapType}
+            />
+          )}
+
+          {/* NEW: Biome Layer */}
+          {showBiomeLayer && (
+            <BiomeLayer
+              map={mapRef.current}
+              enabled={showBiomeLayer}
+              opacity={0.3}
+              showLabels={true}
+            />
+          )}
+
+          {/* NEW: Grid Cell Layer */}
+          {showGridLayer && gridCells.length > 0 && (
+            <GridCellLayer
+              map={mapRef.current}
+              gridCells={gridCells}
+              enabled={showGridLayer}
+              metric={weatherMetric}
+              opacity={0.5}
+              showBorders={false}
+            />
+          )}
+
+          {/* NEW: City Weather Layer */}
+          {showCityLayer && (
+            <CityWeatherLayer
+              map={mapRef.current}
+              cities={BRAZILIAN_CITIES}
+              enabled={showCityLayer}
+              minPopulation={100000}
+              opacity={0.7}
+            />
+          )}
+
+          {/* NEW: Gradient Transition Layer */}
+          {showGradientLayer && weatherEnabled && (
+            <GradientTransitionLayer
+              map={mapRef.current}
+              points={filteredTowers.slice(0, 50).map(t => {
+                const { getMockRealtimeWeather } = require('./utils/mockWeatherData');
+                const weather = getMockRealtimeWeather(t.lat, t.lng);
+                return {
+                  lat: t.lat,
+                  lng: t.lng,
+                  value: weatherMetric === 'temperature' ? weather.temperature :
+                         weatherMetric === 'precipitation' ? weather.precipitation :
+                         weatherMetric === 'humidity' ? weather.humidity : weather.windSpeed,
+                  color: '#3b82f6'
+                };
+              })}
+              enabled={showGradientLayer}
+              opacity={0.4}
+              metric={weatherMetric}
+            />
+          )}
+
+          {/* NEW: Predictive Forecast Overlay */}
+          {showPredictiveForecast && (
+            <PredictiveForecastOverlay
+              map={mapRef.current}
+              enabled={showPredictiveForecast}
+              forecastDays={7}
+              metric={weatherMetric}
+              points={filteredTowers.slice(0, 20).map(t => ({
+                lat: t.lat,
+                lng: t.lng,
+                forecasts: Array.from({ length: 7 }, (_, i) => ({
+                  day: i + 1,
+                  temperature: 20 + Math.random() * 15,
+                  precipitation: Math.random() * 50,
+                  humidity: 60 + Math.random() * 30,
+                  windSpeed: 5 + Math.random() * 20,
+                  confidence: 1 - (i * 0.1) // Decreasing confidence over time
+                }))
+              }))}
+              animationSpeed={1500}
+            />
+          )}
+
+          {/* NEW: Operational Impact Overlay */}
+          {weatherEnabled && operationalAlerts.length > 0 && (
+            <OperationalImpactOverlay
+              map={mapRef.current}
+              enabled={weatherEnabled}
+              alerts={operationalAlerts}
+              showDemandSpikes={true}
+              showCorrosionRisks={true}
+              showSLARisks={true}
             />
           )}
 

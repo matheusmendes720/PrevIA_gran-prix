@@ -595,13 +595,24 @@ function generateCoordinateInState(stateCode: string): { lat: number; lng: numbe
     // Try up to 150 times to find a valid coordinate near city (not in water)
     let attempts = 0;
     while (attempts < 150) {
-      // Use same Gaussian distribution style to maintain cluster appearance
+      // Use polar coordinates for more organic circular clusters (prevents vertical/linear patterns)
       // ULTRA-TIGHT radius for Bahia coastal (0.25 degrees = ~28km) to avoid water inlets
       // Tighter radius for other coastal cities (0.4 degrees = ~44km)
       // Wider radius for inland cities (0.8 degrees = ~90km)
-      const radius = isBahiaCoastal ? 0.25 : (isCoastalCity ? 0.4 : 0.8);
-      let lat = gaussianRandom(cityLat, radius);
-      let lng = gaussianRandom(cityLng, radius);
+      const maxRadius = isBahiaCoastal ? 0.25 : (isCoastalCity ? 0.4 : 0.8);
+      
+      // Polar coordinate approach: random angle + random radius for circular distribution
+      const angle = Math.random() * Math.PI * 2; // Random angle 0-360 degrees
+      const radius = Math.sqrt(Math.random()) * maxRadius; // Square root for uniform distribution in circle
+      
+      // Convert polar to cartesian (lat/lng)
+      const offsetLat = Math.cos(angle) * radius;
+      const offsetLng = Math.sin(angle) * radius;
+      
+      // Apply slight Gaussian variation to break perfect circles
+      const gaussianVariation = 0.15; // Small variation
+      let lat = cityLat + offsetLat + gaussianRandom(0, gaussianVariation);
+      let lng = cityLng + offsetLng + gaussianRandom(0, gaussianVariation);
 
       // Clamp to state bounds
       lat = Math.max(bounds.minLat, Math.min(bounds.maxLat, lat));
@@ -621,13 +632,21 @@ function generateCoordinateInState(stateCode: string): { lat: number; lng: numbe
     }
   }
 
-  // Fallback to even state distribution (40% of time, or if city-based failed)
+  // Fallback to even state distribution (30% of time, or if city-based failed)
   // Try up to 150 times to find a valid coordinate (not in water)
   let attempts = 0;
   while (attempts < 150) {
-    // Use same Gaussian distribution style to maintain cluster appearance
-    let lat = gaussianRandom(state.lat, 1.0);
-    let lng = gaussianRandom(state.lng, 1.0);
+    // Use polar coordinates for more organic distribution (prevents vertical/linear patterns)
+    const angle = Math.random() * Math.PI * 2; // Random angle
+    const radius = Math.sqrt(Math.random()) * 1.0; // Uniform distribution in circle
+    
+    // Convert polar to cartesian
+    const offsetLat = Math.cos(angle) * radius;
+    const offsetLng = Math.sin(angle) * radius;
+    
+    // Apply slight Gaussian variation
+    let lat = state.lat + offsetLat + gaussianRandom(0, 0.2);
+    let lng = state.lng + offsetLng + gaussianRandom(0, 0.2);
 
     // Clamp to state bounds
     lat = Math.max(bounds.minLat, Math.min(bounds.maxLat, lat));
@@ -646,10 +665,14 @@ function generateCoordinateInState(stateCode: string): { lat: number; lng: numbe
     attempts++;
   }
   
-  // If we couldn't find a good coordinate after 100 attempts, use a conservative fallback
-  // Move further inland (reduce lng by 2 degrees)
-  let lat = gaussianRandom(state.lat, 0.8);
-  let lng = gaussianRandom(state.lng, 0.8) - 2.0; // Move west (inland)
+  // If we couldn't find a good coordinate after 150 attempts, use a conservative fallback
+  // Move further inland (reduce lng by 2 degrees) using polar coordinates
+  const angle = Math.random() * Math.PI * 2;
+  const radius = Math.sqrt(Math.random()) * 0.8;
+  const offsetLat = Math.cos(angle) * radius;
+  const offsetLng = Math.sin(angle) * radius - 2.0; // Move west (inland)
+  let lat = state.lat + offsetLat;
+  let lng = state.lng + offsetLng;
   
   lat = Math.max(bounds.minLat, Math.min(bounds.maxLat, lat));
   lng = Math.max(bounds.minLng, Math.min(bounds.maxLng, lng));
