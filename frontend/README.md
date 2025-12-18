@@ -1,6 +1,8 @@
-# Gran Prix Frontend 🚀
+# PrevIA-page 🚀
 
-Modern, high-performance Next.js 14 frontend optimized for Netlify deployment with Bun runtime.
+**PrevIA** = **Prev**isão + **IA** (Predictive AI)
+
+Modern, high-performance Next.js 14 dashboard for predictive analytics and demand forecasting. Optimized for Netlify deployment with Bun runtime.
 
 ## ⚡ Performance Stats
 
@@ -155,6 +157,18 @@ bun run type-check   # TypeScript check
 3. Commit: `git commit -m "feat: amazing feature"`
 4. Push: `git push origin feature/amazing`
 5. Create Pull Request
+
+## 🎯 About PrevIA-page
+
+**PrevIA-page** is the frontend dashboard for Gran Prix - a comprehensive predictive analytics platform for supply chain optimization and demand forecasting.
+
+### Key Features
+- 📈 ML-powered demand forecasting
+- 🌦️ Climate impact analysis
+- 📡 5G expansion tracking
+- ⏰ Time series analytics
+- 💼 Business intelligence dashboards
+- 🗺️ Geographic visualizations
 
 ## 📝 License
 
