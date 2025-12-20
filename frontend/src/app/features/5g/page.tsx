@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, lazy, Suspense } from 'react';
+import Script from 'next/script';
 import { kpis, events, regionDemand, projections, states, stockManagement, leadTimeAnalysis, cashflowProjection, supplyChainStorytelling, recommendations, alerts, checklist } from './data';
 import TabNavigation from './components/ui/TabNavigation';
 
@@ -78,6 +79,11 @@ export default function FiveGFeaturesPage() {
   const [isChartReady, setIsChartReady] = useState(false);
   const [eventFilter, setEventFilter] = useState<string>('all');
 
+  // Debug: Monitor isChartReady state
+  React.useEffect(() => {
+    console.log('🔍 5G Page - isChartReady:', isChartReady);
+  }, [isChartReady]);
+
   // Transform data for components
   const projectionData = projections[scenario];
   const coverageData = {
@@ -106,6 +112,17 @@ export default function FiveGFeaturesPage() {
 
   return (
     <ErrorBoundary>
+      <Script
+        src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"
+        onLoad={() => {
+          console.log('📊 Chart.js loaded successfully!', typeof (window as any).Chart);
+          setIsChartReady(true);
+        }}
+        onError={(e) => {
+          console.error('❌ Failed to load Chart.js:', e);
+        }}
+        strategy="afterInteractive"
+      />
       <div className="min-h-screen bg-brand-blue text-brand-lightest-slate p-8">
         {/* Header */}
         <header className="mb-8">

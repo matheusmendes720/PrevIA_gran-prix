@@ -48,7 +48,7 @@ const AlertsTable: React.FC<AlertsTableProps> = ({ alerts, onSelectAlert, onShow
 
   return (
     <Card className="h-full flex flex-col">
-        <div className="flex justify-between items-center mb-3">
+        <div className="flex justify-between items-center mb-4">
             <h3 className="text-lg font-bold text-brand-lightest-slate">Alertas Críticos de Estoque</h3>
             <BellIcon className="w-5 h-5 text-red-400" />
         </div>

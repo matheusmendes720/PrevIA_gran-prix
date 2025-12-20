@@ -137,11 +137,19 @@ export default function CoverageTab({ isChartReady }: CoverageTabProps) {
 
   // Initialize chart only once when Chart.js is ready
   const initializeCoverageChart = useCallback(() => {
+    console.log('🚀 Attempting to initialize coverage chart...');
     const canvas = document.getElementById('coverageChart') as HTMLCanvasElement;
-    if (!canvas) return;
+    if (!canvas) {
+      console.error('❌ Canvas element not found: coverageChart');
+      return;
+    }
+    console.log('✅ Canvas found:', canvas);
 
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) {
+      console.error('❌ Could not get 2d context from canvas');
+      return;
+    }
 
     // Destroy existing chart if it exists
     const existingChart = (canvas as any).chart;
@@ -150,14 +158,19 @@ export default function CoverageTab({ isChartReady }: CoverageTabProps) {
     }
 
     const Chart = (window as any).Chart;
-    if (!Chart) return; // Wait for Chart.js
+    if (!Chart) {
+      console.error('❌ Chart.js not available on window object');
+      return; // Wait for Chart.js
+    }
+    console.log('✅ Chart.js is available:', Chart);
 
     try {
       const chart = new Chart(ctx, coverageChartConfig);
       (canvas as any).chart = chart;
       setIsInitialized(true);
+      console.log('✅ Coverage chart initialized successfully!');
     } catch (error) {
-      console.error('Failed to initialize coverage chart:', error);
+      console.error('❌ Failed to initialize coverage chart:', error);
     }
   }, [coverageChartConfig]);
 
@@ -234,17 +247,20 @@ export default function CoverageTab({ isChartReady }: CoverageTabProps) {
 
   // Effect to initialize when Chart.js is loaded
   useEffect(() => {
+    console.log('🎨 CoverageTab useEffect - isChartReady:', isChartReady, 'containerRef:', !!containerRef.current, 'initRef:', initRef.current, 'Chart available:', typeof (window as any).Chart);
+    
     if (!isChartReady || !containerRef.current || initRef.current) return;
 
-    // Small delay to ensure Chart.js is ready
-    const timer = setTimeout(() => {
-      if (initRef.current) return;
-      initRef.current = true;
-      initializeCoverageChart();
-      initializeRegionalDemandChart();
-    }, 50);
-
-    return () => clearTimeout(timer);
+    // Use requestAnimationFrame + setTimeout to ensure DOM is fully ready (matching business page pattern)
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        console.log('⏰ CoverageTab timer fired - attempting to initialize charts');
+        if (initRef.current) return;
+        initRef.current = true;
+        initializeCoverageChart();
+        initializeRegionalDemandChart();
+      }, 100);
+    });
   }, [isChartReady, initializeCoverageChart, initializeRegionalDemandChart]);
 
   return (
@@ -286,6 +302,12 @@ function KPICard({ title, value, change }: { title: string; value: string; chang
     </div>
   );
 }
+
+
+
+
+
+
 
 
 
