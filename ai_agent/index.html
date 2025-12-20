@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next.js + Prisma + Supabase + AI Agent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #f0f0f0;
+            background: #fafafa;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab-button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: white;
+        }
+
+        .tab-button:hover {
+            color: #667eea;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2::before {
+            content: "";
+            width: 4px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 2px;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .diagram {
+            background: #f9f9f9;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .flow-box {
+            display: inline-block;
+            background: white;
+            border: 1px solid #667eea;
+            border-radius: 6px;
+            padding: 12px 20px;
+            margin: 5px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #667eea;
+        }
+
+        .flow-arrow {
+            display: inline-block;
+            color: #667eea;
+            font-size: 18px;
+            margin: 0 10px;
+            vertical-align: middle;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .feature-card {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 14px;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .agent-demo {
+            background: #f0f4ff;
+            border: 1px solid #cdd9ff;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .demo-input {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .demo-input input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .demo-button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: background 0.2s ease;
+        }
+
+        .demo-button:hover {
+            background: #764ba2;
+        }
+
+        .demo-output {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #333;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .api-endpoint {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: monospace;
+        }
+
+        .success {
+            color: #28a745;
+        }
+
+        .error {
+            color: #dc3545;
+        }
+
+        .info {
+            color: #667eea;
+        }
+
+        .deployment-section {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        button.copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .code-block {
+            position: relative;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+        }
+
+        li {
+            margin: 8px 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .highlight {
+            background: #fffacd;
+            padding: 2px 4px;
+            border-radius: 2px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Next.js AI Agent System</h1>
+            <p>Powered by Prisma, Supabase, OpenAI & Vector Embeddings</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab(0)">📋 Architecture</button>
+            <button class="tab-button" onclick="switchTab(1)">🗂️ Setup</button>
+            <button class="tab-button" onclick="switchTab(2)">💻 API Endpoints</button>
+            <button class="tab-button" onclick="switchTab(3)">🚀 Deployment</button>
+            <button class="tab-button" onclick="switchTab(4)">🧪 Agent Demo</button>
+        </div>
+
+        <div class="content">
+            <!-- Tab 1: Architecture -->
+            <div class="tab-panel active">
+                <div class="section">
+                    <h2>System Architecture</h2>
+                    <p style="margin-bottom: 15px; color: #666; font-size: 14px;">
+                        This system integrates Next.js frontend, Prisma ORM, Supabase database with vector embeddings, and OpenAI API to create an intelligent context-aware agent.
+                    </p>
+
+                    <div class="diagram">
+                        <div style="margin-bottom: 15px;">
+                            <div class="flow-box">📱 Next.js UI</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">🔌 API Routes</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">🛠️ Prisma ORM</div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <div class="flow-arrow">↓</div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <div class="flow-box">🗄️ Supabase DB</div>
+                            <div class="flow-arrow">+</div>
+                            <div class="flow-box">📊 pgvector</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">🤖 OpenAI API</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Key Features</h2>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3>✅ Vector Embeddings</h3>
+                            <p>Semantic search via pgvector for context retrieval</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>✅ Type-Safe ORM</h3>
+                            <p>Prisma client for reliable database interactions</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>✅ Context Engineering</h3>
+                            <p>Tab/page-specific system prompts and configs</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>✅ Conversation Memory</h3>
+                            <p>Full message history and context tracking</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>✅ Real-time Queries</h3>
+                            <p>Supabase integration for live data access</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>✅ Serverless Ready</h3>
+                            <p>Deploy on Vercel, AWS Lambda, or any platform</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Data Flow</h2>
+                    <ol>
+                        <li><span class="highlight">User submits query</span> via Next.js UI</li>
+                        <li><span class="highlight">API route</span> receives request with page context</li>
+                        <li><span class="highlight">Semantic search</span> finds relevant documents from Supabase</li>
+                        <li><span class="highlight">Context injection</span> embeds retrieved docs into system prompt</li>
+                        <li><span class="highlight">OpenAI completion</span> generates response with context</li>
+                        <li><span class="highlight">Message storage</span> saves conversation to Prisma</li>
+                        <li><span class="highlight">Response delivery</span> back to UI with context attribution</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Tab 2: Setup -->
+            <div class="tab-panel">
+                <div class="section">
+                    <h2>Installation Steps</h2>
+                    <ol>
+                        <li><strong>Create Next.js project:</strong></li>
+                    </ol>
+                    <div class="code-block">npx create-next-app@latest my-ai-agent --typescript</div>
+
+                    <ol start="2">
+                        <li><strong>Install dependencies:</strong></li>
+                    </ol>
+                    <div class="code-block">npm install prisma @prisma/client @supabase/supabase-js openai langchain @langchain/openai</div>
+
+                    <ol start="3">
+                        <li><strong>Initialize Prisma:</strong></li>
+                    </ol>
+                    <div class="code-block">npx prisma init</div>
+
+                    <ol start="4">
+                        <li><strong>Set environment variables (.env.local):</strong></li>
+                    </ol>
+                    <div class="code-block">DATABASE_URL="postgresql://user:pass@host/db"
+DIRECT_URL="postgresql://user:pass@host/db"
+SUPABASE_URL="https://xxx.supabase.co"
+SUPABASE_ANON_KEY="xxx"
+OPENAI_API_KEY="sk-xxx"</div>
+
+                    <ol start="5">
+                        <li><strong>Deploy schema:</strong></li>
+                    </ol>
+                    <div class="code-block">npx prisma db push</div>
+
+                    <ol start="6">
+                        <li><strong>Run development server:</strong></li>
+                    </ol>
+                    <div class="code-block">npm run dev</div>
+                </div>
+
+                <div class="section">
+                    <h2>Supabase Setup</h2>
+                    <ol>
+                        <li>Create Supabase project at <strong>database.new</strong></li>
+                        <li>Enable pgvector extension:
+                            <div class="code-block">CREATE EXTENSION IF NOT EXISTS vector;</div>
+                        </li>
+                        <li>Create vector search function:
+                            <div class="code-block">CREATE FUNCTION match_documents (
+  query_embedding vector(1536),
+  match_threshold float,
+  match_count int,
+  p_page_id text
+) RETURNS TABLE (id text, text text, similarity float) AS $$
+  SELECT id, text, (embedding &lt;#&gt; query_embedding) * -1 as similarity
+  FROM context_documents_vectors
+  WHERE (p_page_id IS NULL OR page_id = p_page_id)
+  AND (embedding &lt;#&gt; query_embedding) * -1 &gt; match_threshold
+  ORDER BY embedding &lt;#&gt; query_embedding
+  LIMIT match_count;
+$$ LANGUAGE sql;</div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Tab 3: API Endpoints -->
+            <div class="tab-panel">
+                <div class="section">
+                    <h2>Core API Endpoints</h2>
+
+                    <h3 style="margin: 20px 0 10px 0; color: #667eea; font-size: 14px;">POST /api/agent/chat</h3>
+                    <p style="color: #666; font-size: 12px; margin-bottom: 10px;">Send message to AI agent with context retrieval</p>
+                    <div class="code-block">
+{
+  "pageSlug": "documentation",
+  "message": "How to setup the agent?",
+  "userId": "user123",
+  "conversationId": "conv456"
+}
+                    </div>
+
+                    <h3 style="margin: 20px 0 10px 0; color: #667eea; font-size: 14px;">POST /api/embeddings/generate</h3>
+                    <p style="color: #666; font-size: 12px; margin-bottom: 10px;">Generate and store embeddings for documents</p>
+                    <div class="code-block">
+{
+  "pageId": "page123",
+  "text": "Your content here",
+  "metadata": {"type": "documentation"}
+}
+                    </div>
+
+                    <h3 style="margin: 20px 0 10px 0; color: #667eea; font-size: 14px;">GET /api/context/page/[pageId]</h3>
+                    <p style="color: #666; font-size: 12px; margin-bottom: 10px;">Retrieve page context with all sections and documents</p>
+
+                    <h3 style="margin: 20px 0 10px 0; color: #667eea; font-size: 14px;">POST /api/context/create</h3>
+                    <p style="color: #666; font-size: 12px; margin-bottom: 10px;">Create new page context with sections and embeddings</p>
+                    <div class="code-block">
+{
+  "pageSlug": "new-page",
+  "pageTitle": "New Page",
+  "sections": [
+    {
+      "title": "Introduction",
+      "content": "Your content",
+      "order": 1
+    }
+  ],
+  "agentConfig": {
+    "systemPrompt": "You are...",
+    "temperature": 0.7
+  }
+}
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Response Format</h2>
+                    <div class="code-block">
+{
+  "conversationId": "conv123",
+  "messageId": "msg456",
+  "content": "Agent response here...",
+  "contextUsed": [
+    {
+      "documentId": "doc789",
+      "text": "Retrieved context...",
+      "score": 0.95
+    }
+  ],
+  "tokenUsage": {
+    "promptTokens": 150,
+    "completionTokens": 200,
+    "totalTokens": 350
+  }
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Deployment -->
+            <div class="tab-panel">
+                <div class="section">
+                    <h2>Deployment Options</h2>
+
+                    <h3 style="margin: 20px 0 10px 0; color: #667eea; font-size: 14px;">Deploy to Vercel</h3>
+                    <ol>
+                        <li>Push code to GitHub</li>
+                        <li>Connect repo to Vercel</li>
+                        <li>Add environment variables in Vercel dashboard</li>
+                        <li>Deploy automatically on push</li>
+                    </ol>
+
+                    <h3 style="margin: 20px 0 10px 0; color: #667eea; font-size: 14px;">Deploy to AWS Lambda</h3>
+                    <ol>
+                        <li>Install Serverless Framework:
+                            <div class="code-block">npm install -g serverless</div>
+                        </li>
+                        <li>Configure serverless.yml for Next.js</li>
+                        <li>Deploy:
+                            <div class="code-block">serverless deploy</div>
+                        </li>
+                    </ol>
+
+                    <h3 style="margin: 20px 0 10px 0; color: #667eea; font-size: 14px;">Environment Variables</h3>
+                    <div class="deployment-section">
+                        <p style="font-size: 12px; margin-bottom: 10px;"><strong>Required in production:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li><code>DATABASE_URL</code> - Supabase PostgreSQL connection</li>
+                            <li><code>SUPABASE_URL</code> - Supabase project URL</li>
+                            <li><code>SUPABASE_ANON_KEY</code> - Supabase anonymous key</li>
+                            <li><code>OPENAI_API_KEY</code> - OpenAI API key</li>
+                            <li><code>NODE_ENV</code> - Set to "production"</li>
+                        </ul>
+                    </div>
+
+                    <h3 style="margin: 20px 0 10px 0; color: #667eea; font-size: 14px;">Build & Optimize</h3>
+                    <div class="code-block">npm run build
+npm run start</div>
+                </div>
+
+                <div class="section">
+                    <h2>Monitoring & Scaling</h2>
+                    <ul>
+                        <li>Monitor API latency with Vercel Analytics</li>
+                        <li>Track token usage and costs with OpenAI dashboard</li>
+                        <li>Enable Prisma query logging for debugging</li>
+                        <li>Use Supabase metrics for database health</li>
+                        <li>Implement rate limiting on API endpoints</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab 5: Agent Demo -->
+            <div class="tab-panel">
+                <div class="section">
+                    <h2>Interactive Agent Demo</h2>
+                    <div class="agent-demo">
+                        <p style="font-size: 12px; color: #666; margin-bottom: 15px;">
+                            Try the agent with different page contexts:
+                        </p>
+
+                        <div>
+                            <label style="font-size: 12px; font-weight: 500; color: #333;">Page Context:</label>
+                            <select id="pageSelect" style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px;">
+                                <option value="documentation">📚 Documentation</option>
+                                <option value="faq">❓ FAQ</option>
+                                <option value="pricing">💰 Pricing</option>
+                                <option value="features">⭐ Features</option>
+                                <option value="api">🔌 API Reference</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-top: 15px;">
+                            <label style="font-size: 12px; font-weight: 500; color: #333;">Your Question:</label>
+                            <div class="demo-input">
+                                <input 
+                                    type="text" 
+                                    id="userMessage" 
+                                    placeholder="Ask a question..." 
+                                    value="How do I get started with this system?"
+                                />
+                                <button class="demo-button" onclick="sendMessage()">Send</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label style="font-size: 12px; font-weight: 500; color: #333;">Agent Response:</label>
+                            <div class="demo-output" id="output">
+                                <p style="color: #999; font-style: italic;">Agent response will appear here...</p>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 15px;">
+                            <label style="font-size: 12px; font-weight: 500; color: #333;">Context Used:</label>
+                            <div class="demo-output" id="contextOutput">
+                                <p style="color: #999; font-style: italic;">Context documents will be listed here...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Sample Responses</h2>
+                    <p style="color: #666; font-size: 12px; margin-bottom: 10px;">
+                        This demo simulates agent responses. In production, this would query your Supabase database with vector embeddings.
+                    </p>
+                    <div style="background: #f9f9f9; border-radius: 6px; padding: 15px; margin-top: 10px;">
+                        <p style="font-size: 12px; color: #333; line-height: 1.6;">
+                            <span class="success">✓ Sample Response:</span> "To get started with this AI agent system, you'll need to set up Supabase, configure Prisma with your PostgreSQL database, and generate OpenAI API keys. The system uses vector embeddings for semantic search to retrieve relevant context documents automatically..."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sampleResponses = {
+            documentation: "The system uses Next.js for the frontend, Prisma ORM for database access, and Supabase for vector embeddings storage. You can deploy it on Vercel for automatic scaling and CDN distribution.",
+            faq: "Q: How do vector embeddings work? A: Vector embeddings convert text into numerical representations that capture semantic meaning, enabling similarity-based searches across your content database.",
+            pricing: "Our AI agent system is cost-effective with usage-based pricing. You only pay for OpenAI API tokens and Supabase database operations, making it scalable for any size application.",
+            features: "Key features include real-time semantic search, multi-tab context support, conversation memory, serverless deployment, and full TypeScript support for production reliability.",
+            api: "The API provides endpoints for chat interactions, embedding generation, and context retrieval. All endpoints are type-safe and include comprehensive error handling."
+        };
+
+        const sampleContexts = {
+            documentation: [
+                { doc: "Getting Started", score: 0.94 },
+                { doc: "Setup Guide", score: 0.91 },
+                { doc: "Architecture Overview", score: 0.87 }
+            ],
+            faq: [
+                { doc: "Common Questions", score: 0.96 },
+                { doc: "Troubleshooting", score: 0.89 },
+                { doc: "Integration Help", score: 0.85 }
+            ],
+            pricing: [
+                { doc: "Pricing Plans", score: 0.98 },
+                { doc: "Cost Calculator", score: 0.92 },
+                { doc: "FAQ - Billing", score: 0.88 }
+            ],
+            features: [
+                { doc: "Feature List", score: 0.95 },
+                { doc: "Capability Matrix", score: 0.90 },
+                { doc: "Integration Options", score: 0.86 }
+            ],
+            api: [
+                { doc: "API Reference", score: 0.97 },
+                { doc: "Authentication", score: 0.91 },
+                { doc: "Rate Limiting", score: 0.84 }
+            ]
+        };
+
+        function switchTab(index) {
+            const panels = document.querySelectorAll('.tab-panel');
+            const buttons = document.querySelectorAll('.tab-button');
+
+            panels.forEach((panel, i) => {
+                panel.classList.toggle('active', i === index);
+            });
+
+            buttons.forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+        }
+
+        function sendMessage() {
+            const page = document.getElementById('pageSelect').value;
+            const message = document.getElementById('userMessage').value;
+            const output = document.getElementById('output');
+            const contextOutput = document.getElementById('contextOutput');
+
+            if (!message.trim()) return;
+
+            // Simulate API call
+            output.innerHTML = '<p style="color: #999; font-style: italic;">Thinking...</p>';
+
+            setTimeout(() => {
+                const response = sampleResponses[page] || sampleResponses.documentation;
+                output.innerHTML = `<p style="color: #333; font-size: 12px; line-height: 1.6;">${response}</p>`;
+
+                const contexts = sampleContexts[page] || sampleContexts.documentation;
+                const contextHTML = contexts.map((ctx, i) => 
+                    `<p style="font-size: 12px; margin: 5px 0;"><span class="info">[${i+1}]</span> ${ctx.doc} <span style="color: #999;">(${(ctx.score*100).toFixed(0)}%)</span></p>`
+                ).join('');
+                contextOutput.innerHTML = contextHTML;
+            }, 800);
+        }
+
+        // Allow Enter key to send
+        document.getElementById('userMessage')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>
