@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { getMockHourlyForecast, WeatherForecast } from '../utils/mockWeatherData';
 
 interface WeatherForecastAnimationProps {
@@ -25,84 +25,16 @@ export default function WeatherForecastAnimation({
   const markersRef = useRef<{ [key: string]: any }>({});
   const animationIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Load forecasts for sampled towers
-  useEffect(() => {
-    if (!enabled || !map || towers.length === 0) {
-      clearMarkers();
-      return;
-    }
+  // Define clearMarkers first
+  const clearMarkers = useCallback(() => {
+    Object.values(markersRef.current).forEach((marker: any) => {
+      if (map) map.removeLayer(marker);
+    });
+    markersRef.current = {};
+  }, [map]);
 
-    const loadForecasts = () => {
-      setLoading(true);
-      try {
-        // Sample towers (every 20th tower for performance)
-        const sampledTowers = towers.filter((_, index) => index % 20 === 0).slice(0, 30);
-        
-        const forecastMap = new Map<string, WeatherForecast[]>();
-        
-        sampledTowers.forEach((tower) => {
-          try {
-            const hourlyForecast = getMockHourlyForecast(tower.lat, tower.lng);
-            if (hourlyForecast.length > 0) {
-              forecastMap.set(tower.id, hourlyForecast);
-            }
-          } catch (error) {
-            console.error(`Error loading forecast for tower ${tower.id}:`, error);
-          }
-        });
-
-        setForecasts(forecastMap);
-        setCurrentIndex(0);
-      } catch (error) {
-        console.error('Error loading forecasts:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadForecasts();
-  }, [enabled, map, towers]);
-
-  // Animation loop
-  useEffect(() => {
-    if (!enabled || !isPlaying || forecasts.size === 0) {
-      if (animationIntervalRef.current) {
-        clearInterval(animationIntervalRef.current);
-        animationIntervalRef.current = null;
-      }
-      return;
-    }
-
-    const animate = () => {
-      setCurrentIndex((prevIndex) => {
-        const maxIndex = Math.max(...Array.from(forecasts.values()).map(f => f.length - 1));
-        const newIndex = prevIndex >= maxIndex ? 0 : prevIndex + 1;
-        
-        // Update markers for current forecast step
-        updateMarkers(newIndex);
-        
-        return newIndex;
-      });
-    };
-
-    animationIntervalRef.current = setInterval(animate, animationSpeed);
-
-    return () => {
-      if (animationIntervalRef.current) {
-        clearInterval(animationIntervalRef.current);
-        animationIntervalRef.current = null;
-      }
-    };
-  }, [enabled, isPlaying, forecasts, animationSpeed]);
-
-  // Update markers when index changes
-  useEffect(() => {
-    if (enabled && forecasts.size > 0) {
-      updateMarkers(currentIndex);
-    }
-  }, [currentIndex, enabled, forecasts]);
-
-  const updateMarkers = (index: number) => {
+  // Define updateMarkers before it's used in useEffect
+  const updateMarkers = useCallback((index: number) => {
     if (!map) return;
     const L = (window as any).L;
     if (!L) return;
@@ -185,14 +117,80 @@ export default function WeatherForecastAnimation({
 
       onForecastUpdate?.(forecast, index);
     });
-  };
+  }, [map, forecasts, towers, clearMarkers, onForecastUpdate]);
 
-  const clearMarkers = () => {
-    Object.values(markersRef.current).forEach((marker: any) => {
-      if (map) map.removeLayer(marker);
-    });
-    markersRef.current = {};
-  };
+  // Load forecasts for sampled towers
+  useEffect(() => {
+    if (!enabled || !map || towers.length === 0) {
+      clearMarkers();
+      return;
+    }
+
+    const loadForecasts = () => {
+      setLoading(true);
+      try {
+        // Sample towers (every 20th tower for performance)
+        const sampledTowers = towers.filter((_, index) => index % 20 === 0).slice(0, 30);
+        
+        const forecastMap = new Map<string, WeatherForecast[]>();
+        
+        sampledTowers.forEach((tower) => {
+          try {
+            const hourlyForecast = getMockHourlyForecast(tower.lat, tower.lng);
+            if (hourlyForecast.length > 0) {
+              forecastMap.set(tower.id, hourlyForecast);
+            }
+          } catch (error) {
+            console.error(`Error loading forecast for tower ${tower.id}:`, error);
+          }
+        });
+
+        setForecasts(forecastMap);
+        setCurrentIndex(0);
+      } catch (error) {
+        console.error('Error loading forecasts:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadForecasts();
+  }, [enabled, map, towers, clearMarkers]);
+
+  // Animation loop
+  useEffect(() => {
+    if (!enabled || !isPlaying || forecasts.size === 0) {
+      if (animationIntervalRef.current) {
+        clearInterval(animationIntervalRef.current);
+        animationIntervalRef.current = null;
+      }
+      return;
+    }
+
+    const animate = () => {
+      setCurrentIndex((prevIndex) => {
+        const maxIndex = Math.max(...Array.from(forecasts.values()).map(f => f.length - 1));
+        const newIndex = prevIndex >= maxIndex ? 0 : prevIndex + 1;
+        return newIndex;
+      });
+    };
+
+    animationIntervalRef.current = setInterval(animate, animationSpeed);
+
+    return () => {
+      if (animationIntervalRef.current) {
+        clearInterval(animationIntervalRef.current);
+        animationIntervalRef.current = null;
+      }
+    };
+  }, [enabled, isPlaying, forecasts, animationSpeed]);
+
+  // Update markers when index changes
+  useEffect(() => {
+    if (enabled && forecasts.size > 0) {
+      updateMarkers(currentIndex);
+    }
+  }, [currentIndex, enabled, forecasts, updateMarkers]);
 
   const toggleAnimation = () => {
     setIsPlaying(!isPlaying);

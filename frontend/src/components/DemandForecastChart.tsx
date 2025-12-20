@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { memo } from 'react';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 import Card from './Card';
 import { ForecastDataPoint } from '../types';
@@ -8,10 +8,10 @@ interface DemandForecastChartProps {
   data: ForecastDataPoint[];
 }
 
-const DemandForecastChart: React.FC<DemandForecastChartProps> = ({ data }) => {
+const DemandForecastChart: React.FC<DemandForecastChartProps> = memo(({ data }) => {
   return (
     <Card className="h-full">
-      <h3 className="text-lg font-bold text-brand-lightest-slate mb-3">Previsão de Demanda (Últimos 30 Dias)</h3>
+      <h3 className="text-lg font-bold text-brand-lightest-slate mb-4">Previsão de Demanda (Últimos 30 Dias)</h3>
       <div className="h-80">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
@@ -45,6 +45,8 @@ const DemandForecastChart: React.FC<DemandForecastChartProps> = ({ data }) => {
       </div>
     </Card>
   );
-};
+});
+
+DemandForecastChart.displayName = 'DemandForecastChart';
 
 export default DemandForecastChart;
