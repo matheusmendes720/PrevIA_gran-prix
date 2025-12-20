@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hierarchical Features - Advanced Econometric Analysis</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --color-white: rgba(255, 255, 255, 1);
+      --color-black: rgba(0, 0, 0, 1);
+      --color-cream-50: rgba(252, 252, 249, 1);
+      --color-cream-100: rgba(255, 255, 253, 1);
+      --color-gray-200: rgba(245, 245, 245, 1);
+      --color-gray-300: rgba(167, 169, 169, 1);
+      --color-gray-400: rgba(119, 124, 124, 1);
+      --color-slate-500: rgba(98, 108, 113, 1);
+      --color-brown-600: rgba(94, 82, 64, 1);
+      --color-charcoal-700: rgba(31, 33, 33, 1);
+      --color-charcoal-800: rgba(38, 40, 40, 1);
+      --color-slate-900: rgba(19, 52, 59, 1);
+      --color-teal-300: rgba(50, 184, 198, 1);
+      --color-teal-400: rgba(45, 166, 178, 1);
+      --color-teal-500: rgba(33, 128, 141, 1);
+      --color-teal-600: rgba(29, 116, 128, 1);
+      --color-teal-700: rgba(26, 104, 115, 1);
+      --color-red-400: rgba(255, 84, 89, 1);
+      --color-red-500: rgba(192, 21, 47, 1);
+      --color-orange-400: rgba(230, 129, 97, 1);
+      --color-orange-500: rgba(168, 75, 47, 1);
+      --color-green-500: rgba(34, 197, 94, 1);
+
+      --color-background: var(--color-charcoal-700);
+      --color-surface: var(--color-charcoal-800);
+      --color-text: var(--color-gray-200);
+      --color-text-secondary: rgba(167, 169, 169, 0.7);
+      --color-primary: var(--color-teal-300);
+      --color-border: rgba(119, 124, 124, 0.3);
+      --color-focus-ring: rgba(50, 184, 198, 0.4);
+
+      --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-family-mono: 'Monaco', 'Menlo', monospace;
+      --space-8: 8px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+      --radius-base: 8px;
+      --radius-lg: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-family-base);
+      background: var(--color-background);
+      color: var(--color-text);
+      margin: 0;
+      padding: var(--space-16);
+      line-height: 1.5;
+    }
+
+    .header {
+      margin-bottom: var(--space-32);
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: var(--space-24);
+    }
+
+    .header h1 {
+      margin: 0 0 var(--space-8) 0;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .header p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: 14px;
+    }
+
+    .narrative-box {
+      background: rgba(50, 184, 198, 0.08);
+      border-left: 4px solid var(--color-primary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-20);
+      margin-bottom: var(--space-32);
+      line-height: 1.8;
+    }
+
+    .narrative-box h3 {
+      margin: 0 0 var(--space-12) 0;
+      color: var(--color-primary);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .narrative-box p {
+      margin: 0 0 var(--space-12) 0;
+      color: var(--color-text);
+      font-size: 13px;
+    }
+
+    .highlight-red { color: var(--color-red-400); font-weight: 600; }
+    .highlight-green { color: var(--color-green-500); font-weight: 600; }
+    .highlight-orange { color: var(--color-orange-400); font-weight: 600; }
+
+    /* MAIN TABS */
+    .main-tabs-container {
+      display: flex;
+      gap: var(--space-12);
+      margin-bottom: var(--space-24);
+      border-bottom: 2px solid var(--color-border);
+      flex-wrap: wrap;
+    }
+
+    .main-tab-button {
+      padding: var(--space-12) var(--space-20);
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      bottom: -2px;
+    }
+
+    .main-tab-button:hover {
+      color: var(--color-primary);
+    }
+
+    .main-tab-button.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+
+    /* SUB TABS */
+    .subtabs-container {
+      display: flex;
+      gap: var(--space-8);
+      margin-bottom: var(--space-24);
+      border-bottom: 1px solid var(--color-border);
+      flex-wrap: wrap;
+    }
+
+    .subtab-button {
+      padding: var(--space-8) var(--space-16);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+      bottom: -1px;
+    }
+
+    .subtab-button:hover {
+      color: var(--color-primary);
+    }
+
+    .subtab-button.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+
+    /* SUMMARY BANNER */
+    .summary-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-16);
+      margin-bottom: var(--space-32);
+    }
+
+    .metric-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-16);
+      position: relative;
+      cursor: help;
+      transition: all 0.3s ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 12px rgba(50, 184, 198, 0.2);
+    }
+
+    .metric-card .label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-8);
+      letter-spacing: 0.5px;
+    }
+
+    .metric-card .value {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-4);
+    }
+
+    .metric-card .unit {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+    }
+
+    .tooltip-icon {
+      position: absolute;
+      top: var(--space-12);
+      right: var(--space-12);
+      width: 18px;
+      height: 18px;
+      background: rgba(50, 184, 198, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--color-primary);
+      font-weight: bold;
+    }
+
+    .metric-card:hover .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .tooltip-text {
+      visibility: hidden;
+      opacity: 0;
+      background: var(--color-charcoal-700);
+      color: var(--color-text);
+      text-align: center;
+      border-radius: var(--radius-base);
+      padding: var(--space-12);
+      position: absolute;
+      z-index: 1000;
+      bottom: -70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      font-size: 11px;
+      border: 1px solid var(--color-primary);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* CHARTS GRID */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: var(--space-24);
+      margin-bottom: var(--space-32);
+    }
+
+    .chart-container {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-20);
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: var(--space-16);
+      color: var(--color-text);
+    }
+
+    .chart-canvas {
+      max-height: 320px;
+      position: relative;
+    }
+
+    /* SCENARIO PANEL */
+    .scenario-panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-20);
+      margin-bottom: var(--space-32);
+    }
+
+    .scenario-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: var(--space-16);
+      color: var(--color-primary);
+    }
+
+    .scenario-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-16);
+      margin-bottom: var(--space-16);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .control-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .control-group input,
+    .control-group select {
+      padding: var(--space-8) var(--space-12);
+      background: var(--color-charcoal-700);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      color: var(--color-text);
+      font-size: 12px;
+    }
+
+    .scenario-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-12);
+      padding-top: var(--space-16);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .result-item {
+      background: rgba(50, 184, 198, 0.05);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      padding: var(--space-12);
+      text-align: center;
+    }
+
+    .result-label {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-4);
+    }
+
+    .result-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    /* INSIGHTS GRID */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-16);
+      margin-bottom: var(--space-32);
+    }
+
+    .insight-card {
+      background: var(--color-surface);
+      border-left: 4px solid var(--color-primary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-16);
+      transition: all 0.3s ease;
+    }
+
+    .insight-card:hover {
+      box-shadow: 0 4px 12px rgba(50, 184, 198, 0.15);
+    }
+
+    .insight-title {
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-8);
+      font-size: 13px;
+    }
+
+    .insight-text {
+      font-size: 12px;
+      color: var(--color-text);
+      margin-bottom: var(--space-8);
+      line-height: 1.6;
+    }
+
+    .insight-action {
+      font-size: 11px;
+      color: var(--color-teal-300);
+      font-weight: 600;
+      background: rgba(50, 184, 198, 0.1);
+      padding: var(--space-8);
+      border-radius: var(--radius-base);
+      border-left: 2px solid var(--color-teal-300);
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: var(--space-32) 0 var(--space-16) 0;
+      color: var(--color-text);
+      border-bottom: 2px solid var(--color-primary);
+      padding-bottom: var(--space-12);
+    }
+
+    /* TABLE */
+    .table-container {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-32);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table thead {
+      background: rgba(50, 184, 198, 0.1);
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    .table th {
+      padding: var(--space-12) var(--space-16);
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      letter-spacing: 0.5px;
+    }
+
+    .table td {
+      padding: var(--space-12) var(--space-16);
+      border-bottom: 1px solid var(--color-border);
+      font-size: 12px;
+    }
+
+    .table tbody tr:hover {
+      background: rgba(50, 184, 198, 0.05);
+    }
+
+    /* UTILITIES */
+    .text-positive { color: var(--color-green-500); }
+    .text-negative { color: var(--color-red-400); }
+    .text-warning { color: var(--color-orange-400); }
+
+    @media (max-width: 768px) {
+      .charts-grid { grid-template-columns: 1fr; }
+      .summary-banner { grid-template-columns: 1fr; }
+      .main-tabs-container { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>📊 Features Hierárquicas - Análise Econométrica Avançada</h1>
+    <p>Análise multi-nível com previsões 2026, cenários econômicos e insights da indústria de telecom brasileira</p>
+  </div>
+
+  <!-- EXECUTIVE NARRATIVE -->
+  <div class="narrative-box">
+    <h3>🎯 Contexto Executivo - Mercado Telecom BR 2026</h3>
+    <p>
+      <strong>Cenário Macroeconômico:</strong> IPCA projetado 3.5-4.2%, USD/BRL 5.20-5.50, SELIC 10.0-10.5%. 
+      Demanda de infraestrutura 5G/6G crescerá <span class="highlight-green">+32% YoY</span>. 
+      Nova Corrente enfrentará <span class="highlight-red">pressão de margens (+18% CAPEX)</span> vs. receitas (+12% esperado).
+    </p>
+    <p>
+      <strong>Implicações Operacionais:</strong> Conectores demandam +45% (5G expansion Salvador/Recife). 
+      Lead time fornecedores aumentará +8 dias (gargalo global). Penalidade SLA risco <span class="highlight-orange">+2.3% até Q2 2026</span>.
+      Recomendação: Aumentar buffer stock 35%, ativar 2 fornecedores backup, hedgear USD 18M.
+    </p>
+  </div>
+
+  <!-- MAIN TABS -->
+  <div class="main-tabs-container">
+    <button class="main-tab-button active" onclick="switchMainTab('overview')">📈 Visão Geral</button>
+    <button class="main-tab-button" onclick="switchMainTab('market')">🌍 Mercado & Econometria</button>
+    <button class="main-tab-button" onclick="switchMainTab('forecast')">🔮 Previsões 2026</button>
+    <button class="main-tab-button" onclick="switchMainTab('scenarios')">🎲 Análise de Cenários</button>
+  </div>
+
+  <!-- ===================== TAB 1: OVERVIEW ===================== -->
+  <div id="overview-tab" class="tab-content">
+    <div class="summary-banner">
+      <div class="metric-card">
+        <div class="tooltip-icon">?</div>
+        <div class="label">Demanda Agregada 2025</div>
+        <div class="value">12,450</div>
+        <div class="unit">un | Variância: +18%</div>
+        <div class="tooltip-text">Demanda total vs. previsão base (10,550 un)</div>
+      </div>
+      <div class="metric-card">
+        <div class="tooltip-icon">?</div>
+        <div class="label">Demanda Prevista 2026</div>
+        <div class="value" style="color: var(--color-orange-400);">18,320</div>
+        <div class="unit">un | +47% vs 2025</div>
+        <div class="tooltip-text">Projeção baseada em 5G rollout Nordeste</div>
+      </div>
+      <div class="metric-card">
+        <div class="tooltip-icon">?</div>
+        <div class="label">Volatilidade</div>
+        <div class="value" style="color: var(--color-red-400);">23.4%</div>
+        <div class="unit">Desvio padrão | Hotspots</div>
+        <div class="tooltip-text">Salvador Centro: +25%, Belo Horizonte: +112%</div>
+      </div>
+      <div class="metric-card">
+        <div class="tooltip-icon">?</div>
+        <div class="label">Impacto SLA</div>
+        <div class="value" style="color: var(--color-orange-400);">2.8%</div>
+        <div class="unit">Risco 2026: +4.1%</div>
+        <div class="tooltip-text">Lead time + demanda = violação</div>
+      </div>
+    </div>
+
+    <!-- SUB TABS: OVERVIEW -->
+    <div class="subtabs-container">
+      <button class="subtab-button active" onclick="switchOverviewSubtab('aggregation')">📦 Agregação</button>
+      <button class="subtab-button" onclick="switchOverviewSubtab('variance')">📊 Variância</button>
+      <button class="subtab-button" onclick="switchOverviewSubtab('correlation')">🔗 Correlação</button>
+    </div>
+
+    <!-- AGREGATION SUBTAB -->
+    <div id="aggregation-subtab" class="subtab-content">
+      <div class="charts-grid">
+        <div class="chart-container">
+          <div class="chart-title">Demanda por Família (2025)</div>
+          <div class="chart-canvas"><canvas id="familyDemandChart"></canvas></div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Distribuição por Site/Torre</div>
+          <div class="chart-canvas"><canvas id="siteDemandChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VARIANCE SUBTAB -->
+    <div id="variance-subtab" class="subtab-content" style="display: none;">
+      <div class="charts-grid">
+        <div class="chart-container">
+          <div class="chart-title">Variância vs. Previsão (todos os níveis)</div>
+          <div class="chart-canvas"><canvas id="varianceChart"></canvas></div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Heatmap: Sites × Famílias (%)</div>
+          <div class="chart-canvas"><canvas id="heatmapChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CORRELATION SUBTAB -->
+    <div id="correlation-subtab" class="subtab-content" style="display: none;">
+      <div class="charts-grid">
+        <div class="chart-container">
+          <div class="chart-title">Correlação: Lead Time × Demanda</div>
+          <div class="chart-canvas"><canvas id="correlationChart"></canvas></div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Elasticidade: Preço vs. Demanda</div>
+          <div class="chart-canvas"><canvas id="elasticityChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TAB 2: MARKET & ECONOMETRICS ===================== -->
+  <div id="market-tab" class="tab-content" style="display: none;">
+    <div class="section-title">🌍 Análise Econométrica - Mercado Telecom BR</div>
+
+    <!-- SUB TABS: MARKET -->
+    <div class="subtabs-container">
+      <button class="subtab-button active" onclick="switchMarketSubtab('macro')">💰 Macro</button>
+      <button class="subtab-button" onclick="switchMarketSubtab('sector')">📡 Setor</button>
+      <button class="subtab-button" onclick="switchMarketSubtab('competitors')">🏆 Competidores</button>
+    </div>
+
+    <!-- MACRO SUBTAB -->
+    <div id="macro-subtab" class="subtab-content">
+      <div class="charts-grid">
+        <div class="chart-container">
+          <div class="chart-title">IPCA 12m vs. Preço Materiais (Indexação)</div>
+          <div class="chart-canvas"><canvas id="ipcsChart"></canvas></div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">USD/BRL × Custo Importação (Correlação: 0.87)</div>
+          <div class="chart-canvas"><canvas id="usdCostChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-container">
+          <div class="chart-title">SELIC × Custo Financeiro (12m)</div>
+          <div class="chart-canvas"><canvas id="selicChart"></canvas></div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">PIB Nominal × Investimento Telecom</div>
+          <div class="chart-canvas"><canvas id="pibChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="insights-grid">
+        <div class="insight-card">
+          <div class="insight-title">💡 IPCA vs. Materiais</div>
+          <div class="insight-text">Inflação de insumos (+6.2% YTD) supera IPCA oficial (+4.1%). Fornecedores repassam 85% do custo.</div>
+          <div class="insight-action">→ Hedgear volume de compras para Q1 2026</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-title">💡 USD/BRL Volatilidade</div>
+          <div class="insight-text">Dólar em tendência de alta (R$ 5.50 esperado Q2 2026). Conectores importados +18% custo.</div>
+          <div class="insight-action">→ Considerar forward contrato 12M em USD</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-title">💡 SELIC Trajectory</div>
+          <div class="insight-text">Projeção 10.5% até dez/2025. Custo financeiro aumenta 2.4% ao trimestre.</div>
+          <div class="insight-action">→ Refinanciar débitos de longo prazo AGORA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTOR SUBTAB -->
+    <div id="sector-subtab" class="subtab-content" style="display: none;">
+      <div class="charts-grid">
+        <div class="chart-container">
+          <div class="chart-title">Crescimento 5G/6G (BR vs LATAM vs Global)</div>
+          <div class="chart-canvas"><canvas id="growthChart"></canvas></div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Share de Demanda por Operador (Claro/Vivo/TIM)</div>
+          <div class="chart-canvas"><canvas id="operatorShareChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="insights-grid">
+        <div class="insight-card">
+          <div class="insight-title">🚀 5G Expansion</div>
+          <div class="insight-text">Claro/Vivo accelerando rollout Nordeste. 800+ novas torres até jun/2026.</div>
+          <div class="insight-action">→ Preparar capacidade +50% conectores Q1 2026</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-title">📊 Tower Companies</div>
+          <div class="insight-text">American Tower (47% portfolio) mandando +25% capex. SBA (-15%) em reestrutura.</div>
+          <div class="insight-action">→ Renegociar contrato American Tower (leverage demand)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPETITORS SUBTAB -->
+    <div id="competitors-subtab" class="subtab-content" style="display: none;">
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Empresa</th>
+              <th>Capex 2025</th>
+              <th>Demanda Fornecedores</th>
+              <th>Lead Time Médio</th>
+              <th>SLA Compliance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nova Corrente</strong></td>
+              <td>R$ 280M</td>
+              <td>12.4K un</td>
+              <td>14.2d</td>
+              <td>99.2%</td>
+            </tr>
+            <tr>
+              <td>Competitor A (TG Telecom)</td>
+              <td>R$ 320M</td>
+              <td>18.2K un</td>
+              <td>18.5d</td>
+              <td>98.1%</td>
+            </tr>
+            <tr>
+              <td>Competitor B (Infraset)</td>
+              <td>R$ 195M</td>
+              <td>8.9K un</td>
+              <td>21.3d</td>
+              <td>97.2%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="insights-grid">
+        <div class="insight-card">
+          <div class="insight-title">🏆 Benchmarking</div>
+          <div class="insight-text">Nova Corrente: melhor SLA (99.2%) mas menor volume. TG Telecom crescendo 48% vs 18% NC.</div>
+          <div class="insight-action">→ Investir em operações para atingir 16K+ un 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TAB 3: FORECASTS 2026 ===================== -->
+  <div id="forecast-tab" class="tab-content" style="display: none;">
+    <div class="section-title">🔮 Previsões para 2026 (90 dias)</div>
+
+    <!-- SUB TABS: FORECASTS -->
+    <div class="subtabs-container">
+      <button class="subtab-button active" onclick="switchForecastSubtab('demand')">📈 Demanda</button>
+      <button class="subtab-button" onclick="switchForecastSubtab('revenue')">💰 Receita</button>
+      <button class="subtab-button" onclick="switchForecastSubtab('costs')">⚙️ Custos</button>
+    </div>
+
+    <!-- DEMAND FORECAST -->
+    <div id="demand-subtab" class="subtab-content">
+      <div class="charts-grid">
+        <div class="chart-container">
+          <div class="chart-title">Demanda Forecast 2026 (90 dias)</div>
+          <div class="chart-canvas"><canvas id="demandForecastChart"></canvas></div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Demanda por Família (2026 Projeção)</div>
+          <div class="chart-canvas"><canvas id="familyForecast2026Chart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="insights-grid">
+        <div class="insight-card">
+          <div class="insight-title">📦 Conectores</div>
+          <div class="insight-text">Previsão: +47% Q1, +38% Q2, +22% Q3 2026 (base growth + 5G Salvador).</div>
+          <div class="insight-action">→ PO em dezembro/2025 para entrega jan 2026</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-title">📡 Cabos</div>
+          <div class="insight-text">Crescimento moderado +12%, estável. Oportunidade: fornecedor terciário.</div>
+          <div class="insight-action">→ Negociar desconto volume anual com Supplier C</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-title">❄️ Refrigeração</div>
+          <div class="insight-text">Demanda +18% (torres envelhecidas, maiores dissipadores). Margem squeeze +3%.</div>
+          <div class="insight-action">→ Revisar SLA com clientes (absorver +15% custo)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVENUE FORECAST -->
+    <div id="revenue-subtab" class="subtab-content" style="display: none;">
+      <div class="charts-grid">
+        <div class="chart-container">
+          <div class="chart-title">Receita Projeta 2026 (Base + Growth Scenario)</div>
+          <div class="chart-canvas"><canvas id="revenueForecastChart"></canvas></div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Margem EBITDA por Trimestre</div>
+          <div class="chart-canvas"><canvas id="marginChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="insights-grid">
+        <div class="insight-card">
+          <div class="insight-title">💰 Base Scenario</div>
+          <div class="insight-text">R$ 890M receita (+12% YoY). EBITDA 28% (~R$ 249M). Viável com 35% buffer stock.</div>
+          <div class="insight-action">→ Target realista dado macroeconomia</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-title">🎯 Growth Scenario</div>
+          <div class="insight-text">R$ 1.04B receita (+25% YoY) se market share +8%. Requer +R$ 120M capex.</div>
+          <div class="insight-action">→ Investir em gargalo: lead time reduction</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COSTS FORECAST -->
+    <div id="costs-subtab" class="subtab-content" style="display: none;">
+      <div class="charts-grid">
+        <div class="chart-container">
+          <div class="chart-title">Custo de Materiais 2026 (Indexação IPCA + USD)</div>
+          <div class="chart-canvas"><canvas id="costsMaterialsChart"></canvas></div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Custo Financeiro (SELIC projection)</div>
+          <div class="chart-canvas"><canvas id="costsFinanceChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="insights-grid">
+        <div class="insight-card">
+          <div class="insight-title">📉 Pressão de Margens</div>
+          <div class="insight-text">Custo insumos +18% vs receita +12%. Margem bruta comprime 3.2 pontos.</div>
+          <div class="insight-action">→ Repricing clientes +8% Q1 2026 (viável mercado)</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-title">💸 Leverage</div>
+          <div class="insight-text">Custo financeiro sobe 2.4 pp (SELIC 10.5%). Impacta R$ 24M anual.</div>
+          <div class="insight-action">→ Refinanciar débitos agora (SELIC 9.5%)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TAB 4: SCENARIOS ===================== -->
+  <div id="scenarios-tab" class="tab-content" style="display: none;">
+    <div class="section-title">🎲 Análise de Cenários - Impact & Mitigation</div>
+
+    <div class="scenario-panel">
+      <div class="scenario-title">Configurar Cenário Customizado</div>
+      <div class="scenario-controls">
+        <div class="control-group">
+          <label>Crescimento Demanda 2026 (%)</label>
+          <input type="range" id="demandGrowth" min="10" max="50" value="25" onchange="updateScenario()">
+          <span id="demandGrowthVal" style="color: var(--color-primary);">25%</span>
+        </div>
+        <div class="control-group">
+          <label>USD/BRL (fim 2026)</label>
+          <input type="range" id="usdRate" min="500" max="600" value="550" onchange="updateScenario()">
+          <span id="usdRateVal" style="color: var(--color-primary);">5.50</span>
+        </div>
+        <div class="control-group">
+          <label>Lead Time Fornecedores (+dias)</label>
+          <input type="range" id="leadTimeAdd" min="0" max="15" value="8" onchange="updateScenario()">
+          <span id="leadTimeVal" style="color: var(--color-primary);">+8d</span>
+        </div>
+        <div class="control-group">
+          <label>Cenários Pré-Configurados</label>
+          <select onchange="applyScenario(this.value)">
+            <option value="">Customizado</option>
+            <option value="base">Base (25%, R$ 5.50, +8d)</option>
+            <option value="bull">Otimista (45%, R$ 5.20, +5d)</option>
+            <option value="bear">Pessimista (10%, R$ 5.80, +12d)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="scenario-results">
+        <div class="result-item">
+          <div class="result-label">Demanda 2026</div>
+          <div class="result-value" id="scenarioDemand">18,320</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Receita (R$ M)</div>
+          <div class="result-value" id="scenarioRevenue">950</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Margem EBITDA</div>
+          <div class="result-value" id="scenarioMargin">26.2%</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">SLA Risk (+%)</div>
+          <div class="result-value" id="scenarioSLARisk">4.1%</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Buffer Stock (dias)</div>
+          <div class="result-value" id="scenarioBuffer">35</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Ação Recomendada</div>
+          <div class="result-value" id="scenarioAction" style="font-size: 11px; font-weight: 500;">Investir</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB TABS: SCENARIOS -->
+    <div class="subtabs-container">
+      <button class="subtab-button active" onclick="switchScenarioSubtab('sensitivity')">📊 Sensibilidade</button>
+      <button class="subtab-button" onclick="switchScenarioSubtab('risks')">⚠️ Riscos</button>
+      <button class="subtab-button" onclick="switchScenarioSubtab('mitigation')">🛡️ Mitigação</button>
+    </div>
+
+    <!-- SENSITIVITY -->
+    <div id="sensitivity-subtab" class="subtab-content">
+      <div class="charts-grid">
+        <div class="chart-container">
+          <div class="chart-title">Sensibilidade: Demanda vs Receita</div>
+          <div class="chart-canvas"><canvas id="sensitivityChart"></canvas></div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Sensibilidade: SELIC vs Custo Financeiro</div>
+          <div class="chart-canvas"><canvas id="sensitivitySelicChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RISKS -->
+    <div id="risks-subtab" class="subtab-content" style="display: none;">
+      <div class="insights-grid">
+        <div class="insight-card" style="border-left-color: var(--color-red-400);">
+          <div class="insight-title">🔴 Risco Alto: Gargalo Fornecedores</div>
+          <div class="insight-text">Probabilidade 65%. Lead time +12d reduz SLA compliance 95% → 88%. Impacto: penalidades R$ 450K.</div>
+          <div class="insight-action">→ Ativar 2 fornecedores backup Q4 2025</div>
+        </div>
+        <div class="insight-card" style="border-left-color: var(--color-red-400);">
+          <div class="insight-title">🔴 Risco Alto: USD Volatilidade</div>
+          <div class="insight-text">Se USD → R$ 5.80, custo insumos +12%. Margem bruta comprime de 32% → 28%. Impacto: R$ 38M.</div>
+          <div class="insight-action">→ Hedgear R$ 18M USD imediatamente</div>
+        </div>
+        <div class="insight-card" style="border-left-color: var(--color-orange-400);">
+          <div class="insight-title">🟡 Risco Médio: Demanda Weaker</div>
+          <div class="insight-text">Se crescimento 10% (vs 25% base), receita R$ 835M. EBITDA cai para 24%. Viável mas apertado.</div>
+          <div class="insight-action">→ Manter capex flexível, reduzir buffer +5%</div>
+        </div>
+        <div class="insight-card" style="border-left-color: var(--color-orange-400);">
+          <div class="insight-title">🟡 Risco Médio: Repricing Failed</div>
+          <div class="insight-text">Se cliente recusa +8% preço (vs +12% custo), margem cai 240 bps. Requer volume +15% offset.</div>
+          <div class="insight-action">→ Negoçiar contratos longa duração 2-3M antes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MITIGATION -->
+    <div id="mitigation-subtab" class="subtab-content" style="display: none;">
+      <div class="insights-grid">
+        <div class="insight-card">
+          <div class="insight-title">🛡️ Mitigação #1: Buffer Stock</div>
+          <div class="insight-text">Aumentar de 21 dias → 35 dias reduz SLA violation risk 75%. Custo: +R$ 4.2M working capital.</div>
+          <div class="insight-action">→ ROI: R$ 450K penalidades evitadas</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-title">🛡️ Mitigação #2: Diversificação Fornecedores</div>
+          <div class="insight-text">Ativar Supplier D/E para conectores (35% volume). Reduz lead time exposure 60%.</div>
+          <div class="insight-action">→ Custo onboarding: R$ 850K (1.2 meses payback)</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-title">🛡️ Mitigação #3: Hedging FX</div>
+          <div class="insight-text">Forward contrato 12M para R$ 18M USD @ 5.45. Limita exposição 55% vs spot.</div>
+          <div class="insight-action">→ Custo prêmio: R$ 340K (cost of insurance)</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-title">🛡️ Mitigação #4: Repricing Strategy</div>
+          <div class="insight-text">Implementar indexação contratual (IPCA + 2.5pp). Repassa 95% inflação automaticamente.</div>
+          <div class="insight-action">→ Negoçiar com 80% clientes antes Q1 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mockData = {
+      families: [
+        { name: 'Conectores', demand2025: 4800, forecast2025: 3850, demand2026: 7200, family_id: 'f1' },
+        { name: 'Cabos', demand2025: 3500, forecast2025: 3200, demand2026: 3920, family_id: 'f2' },
+        { name: 'Refrigeração', demand2025: 4150, forecast2025: 4100, demand2026: 4900, family_id: 'f3' }
+      ],
+      sites: [
+        { name: 'Salvador Centro', demand: 1800, forecast: 1440, family: 'Conectores', variance: 25.0 },
+        { name: 'Salvador Norte', demand: 1200, forecast: 1080, family: 'Conectores', variance: 11.1 },
+        { name: 'Recife Norte', demand: 1100, forecast: 1000, family: 'Conectores', variance: 10.0 },
+        { name: 'Belo Horizonte O.', demand: 700, forecast: 330, family: 'Conectores', variance: 112.1 }
+      ],
+      economicIndicators: [
+        { month: 'Jan', ipca: 4.1, usd: 5.15, selic: 10.5, pib: 2.2 },
+        { month: 'Feb', ipca: 4.3, usd: 5.22, selic: 10.5, pib: 2.1 },
+        { month: 'Mar', ipca: 4.5, usd: 5.35, selic: 10.25, pib: 2.3 },
+        { month: 'Apr', ipca: 4.2, usd: 5.42, selic: 10.0, pib: 2.4 },
+        { month: 'May', ipca: 3.8, usd: 5.38, selic: 9.75, pib: 2.5 },
+        { month: 'Jun', ipca: 3.5, usd: 5.45, selic: 9.75, pib: 2.6 }
+      ]
+    };
+
+    let activeMainTab = 'overview';
+    let activeOverviewSubtab = 'aggregation';
+    let activeMarketSubtab = 'macro';
+    let activeForecastSubtab = 'demand';
+    let activeScenarioSubtab = 'sensitivity';
+
+    function switchMainTab(tab) {
+      activeMainTab = tab;
+      document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+      document.getElementById(tab + '-tab').style.display = 'block';
+      document.querySelectorAll('.main-tab-button').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      setTimeout(initCharts, 100);
+    }
+
+    function switchOverviewSubtab(subtab) {
+      activeOverviewSubtab = subtab;
+      document.querySelectorAll('#overview-tab .subtab-content').forEach(t => t.style.display = 'none');
+      document.getElementById(subtab + '-subtab').style.display = 'block';
+      document.querySelectorAll('.subtabs-container .subtab-button').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      setTimeout(initCharts, 100);
+    }
+
+    function switchMarketSubtab(subtab) {
+      activeMarketSubtab = subtab;
+      document.querySelectorAll('#market-tab .subtab-content').forEach(t => t.style.display = 'none');
+      document.getElementById(subtab + '-subtab').style.display = 'block';
+      document.querySelectorAll('#market-tab .subtabs-container .subtab-button').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      setTimeout(initCharts, 100);
+    }
+
+    function switchForecastSubtab(subtab) {
+      activeForecastSubtab = subtab;
+      document.querySelectorAll('#forecast-tab .subtab-content').forEach(t => t.style.display = 'none');
+      document.getElementById(subtab + '-subtab').style.display = 'block';
+      document.querySelectorAll('#forecast-tab .subtabs-container .subtab-button').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      setTimeout(initCharts, 100);
+    }
+
+    function switchScenarioSubtab(subtab) {
+      activeScenarioSubtab = subtab;
+      document.querySelectorAll('#scenarios-tab .subtab-content').forEach(t => t.style.display = 'none');
+      document.getElementById(subtab + '-subtab').style.display = 'block';
+      document.querySelectorAll('#scenarios-tab .subtabs-container .subtab-button').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      setTimeout(initCharts, 100);
+    }
+
+    function initCharts() {
+      // OVERVIEW CHARTS
+      if (document.getElementById('familyDemandChart')) {
+        new Chart(document.getElementById('familyDemandChart'), {
+          type: 'doughnut',
+          data: {
+            labels: mockData.families.map(f => f.name),
+            datasets: [{ data: mockData.families.map(f => f.demand2025), backgroundColor: ['rgba(50, 184, 198, 0.7)', 'rgba(230, 129, 97, 0.7)', 'rgba(34, 197, 94, 0.7)'] }]
+          },
+          options: { responsive: true, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('siteDemandChart')) {
+        new Chart(document.getElementById('siteDemandChart'), {
+          type: 'bar',
+          data: {
+            labels: mockData.sites.map(s => s.name),
+            datasets: [
+              { label: 'Demanda', data: mockData.sites.map(s => s.demand), backgroundColor: 'rgba(50, 184, 198, 0.7)' },
+              { label: 'Previsão', data: mockData.sites.map(s => s.forecast), backgroundColor: 'rgba(230, 129, 97, 0.7)' }
+            ]
+          },
+          options: { responsive: true, scales: { y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('varianceChart')) {
+        new Chart(document.getElementById('varianceChart'), {
+          type: 'bar',
+          data: {
+            labels: mockData.sites.map(s => s.name),
+            datasets: [{ label: 'Variância %', data: mockData.sites.map(s => s.variance), backgroundColor: mockData.sites.map(s => s.variance > 15 ? 'rgba(255, 84, 89, 0.7)' : 'rgba(34, 197, 94, 0.7)') }]
+          },
+          options: { responsive: true, scales: { y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      // MARKET CHARTS
+      if (document.getElementById('ipcsChart')) {
+        new Chart(document.getElementById('ipcsChart'), {
+          type: 'line',
+          data: {
+            labels: mockData.economicIndicators.map(e => e.month),
+            datasets: [
+              { label: 'IPCA (%)', data: mockData.economicIndicators.map(e => e.ipca), borderColor: 'rgba(50, 184, 198, 1)', tension: 0.4 },
+              { label: 'Preço Materiais (%)', data: [4.5, 4.8, 5.2, 5.8, 6.1, 6.2], borderColor: 'rgba(255, 84, 89, 1)', tension: 0.4 }
+            ]
+          },
+          options: { responsive: true, scales: { y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('usdCostChart')) {
+        new Chart(document.getElementById('usdCostChart'), {
+          type: 'scatter',
+          data: {
+            datasets: [{
+              label: 'USD/BRL vs Custo',
+              data: [
+                { x: 5.15, y: 2200 }, { x: 5.22, y: 2350 }, { x: 5.35, y: 2580 },
+                { x: 5.42, y: 2820 }, { x: 5.38, y: 2750 }, { x: 5.45, y: 2900 }
+              ],
+              backgroundColor: 'rgba(50, 184, 198, 0.6)',
+              borderColor: 'rgba(50, 184, 198, 1)'
+            }]
+          },
+          options: { responsive: true, scales: { x: { title: { display: true, text: 'USD/BRL' }, ticks: { color: 'rgba(167, 169, 169, 0.7)' } }, y: { title: { display: true, text: 'Custo (R$ mil)' }, ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('selicChart')) {
+        new Chart(document.getElementById('selicChart'), {
+          type: 'line',
+          data: {
+            labels: mockData.economicIndicators.map(e => e.month),
+            datasets: [
+              { label: 'SELIC (%)', data: mockData.economicIndicators.map(e => e.selic), borderColor: 'rgba(255, 84, 89, 1)', tension: 0.4, fill: false },
+              { label: 'Custo Financeiro (R$ M)', data: [24.5, 24.8, 25.2, 25.0, 24.6, 24.3], borderColor: 'rgba(230, 129, 97, 1)', tension: 0.4, fill: false }
+            ]
+          },
+          options: { responsive: true, scales: { y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('pibChart')) {
+        new Chart(document.getElementById('pibChart'), {
+          type: 'bar',
+          data: {
+            labels: mockData.economicIndicators.map(e => e.month),
+            datasets: [
+              { label: 'PIB Nominal Growth (%)', data: mockData.economicIndicators.map(e => e.pib), backgroundColor: 'rgba(50, 184, 198, 0.7)' },
+              { label: 'Investimento Telecom (+%)', data: [2.5, 2.4, 2.8, 3.1, 3.4, 3.8], backgroundColor: 'rgba(34, 197, 94, 0.7)' }
+            ]
+          },
+          options: { responsive: true, scales: { y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      // FORECAST CHARTS
+      if (document.getElementById('demandForecastChart')) {
+        const quarters = ['Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026'];
+        const demandProj = [12450, 16200, 17800, 18320];
+        new Chart(document.getElementById('demandForecastChart'), {
+          type: 'line',
+          data: {
+            labels: quarters,
+            datasets: [{
+              label: 'Demanda Forecast',
+              data: demandProj,
+              borderColor: 'rgba(50, 184, 198, 1)',
+              backgroundColor: 'rgba(50, 184, 198, 0.1)',
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5
+            }]
+          },
+          options: { responsive: true, scales: { y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('familyForecast2026Chart')) {
+        new Chart(document.getElementById('familyForecast2026Chart'), {
+          type: 'bar',
+          data: {
+            labels: mockData.families.map(f => f.name),
+            datasets: [
+              { label: '2025 Real', data: mockData.families.map(f => f.demand2025), backgroundColor: 'rgba(230, 129, 97, 0.7)' },
+              { label: '2026 Forecast', data: mockData.families.map(f => f.demand2026), backgroundColor: 'rgba(50, 184, 198, 0.7)' }
+            ]
+          },
+          options: { responsive: true, scales: { y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('revenueForecastChart')) {
+        new Chart(document.getElementById('revenueForecastChart'), {
+          type: 'line',
+          data: {
+            labels: ['Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026'],
+            datasets: [
+              { label: 'Base Scenario', data: [215, 230, 235, 240], borderColor: 'rgba(50, 184, 198, 1)', tension: 0.4 },
+              { label: 'Growth Scenario', data: [215, 265, 280, 290], borderColor: 'rgba(34, 197, 94, 1)', tension: 0.4 }
+            ]
+          },
+          options: { responsive: true, scales: { y: { title: { display: true, text: 'Receita (R$ M)' }, ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('marginChart')) {
+        new Chart(document.getElementById('marginChart'), {
+          type: 'line',
+          data: {
+            labels: ['Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026'],
+            datasets: [{
+              label: 'Margem EBITDA %',
+              data: [28.5, 26.2, 26.8, 27.4],
+              borderColor: 'rgba(34, 197, 94, 1)',
+              tension: 0.4,
+              fill: false
+            }]
+          },
+          options: { responsive: true, scales: { y: { min: 20, max: 30, ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('costsMaterialsChart')) {
+        new Chart(document.getElementById('costsMaterialsChart'), {
+          type: 'bar',
+          data: {
+            labels: ['Base', 'Scenario +5% IPCA', 'Scenario USD +0.50', 'Combined Worst'],
+            datasets: [{
+              label: 'Custo Insumos Index',
+              data: [100, 105, 112, 118],
+              backgroundColor: ['rgba(34, 197, 94, 0.7)', 'rgba(230, 129, 97, 0.7)', 'rgba(255, 84, 89, 0.7)', 'rgba(192, 21, 47, 0.7)']
+            }]
+          },
+          options: { responsive: true, scales: { y: { min: 95, max: 120, ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('costsFinanceChart')) {
+        new Chart(document.getElementById('costsFinanceChart'), {
+          type: 'line',
+          data: {
+            labels: ['Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026'],
+            datasets: [{
+              label: 'Custo Financeiro (R$ M)',
+              data: [24.5, 24.8, 25.2, 25.0],
+              borderColor: 'rgba(255, 84, 89, 1)',
+              tension: 0.4,
+              fill: false
+            }]
+          },
+          options: { responsive: true, scales: { y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      // SCENARIO CHARTS
+      if (document.getElementById('sensitivityChart')) {
+        new Chart(document.getElementById('sensitivityChart'), {
+          type: 'scatter',
+          data: {
+            datasets: [{
+              label: 'Receita vs Demanda Growth',
+              data: [
+                { x: 10, y: 835 }, { x: 20, y: 890 }, { x: 25, y: 950 },
+                { x: 35, y: 1050 }, { x: 45, y: 1140 }, { x: 50, y: 1200 }
+              ],
+              backgroundColor: 'rgba(50, 184, 198, 0.6)',
+              borderColor: 'rgba(50, 184, 198, 1)'
+            }]
+          },
+          options: { responsive: true, scales: { x: { title: { display: true, text: 'Demanda Growth (%)' }, ticks: { color: 'rgba(167, 169, 169, 0.7)' } }, y: { title: { display: true, text: 'Receita (R$ M)' }, ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('sensitivitySelicChart')) {
+        new Chart(document.getElementById('sensitivitySelicChart'), {
+          type: 'line',
+          data: {
+            labels: ['9.0%', '9.5%', '10.0%', '10.5%', '11.0%'],
+            datasets: [{
+              label: 'Custo Financeiro (R$ M)',
+              data: [23.2, 23.8, 24.5, 25.2, 25.9],
+              borderColor: 'rgba(255, 84, 89, 1)',
+              tension: 0.4
+            }]
+          },
+          options: { responsive: true, scales: { y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+    }
+
+    function updateScenario() {
+      const demand = parseInt(document.getElementById('demandGrowth').value);
+      const usd = parseInt(document.getElementById('usdRate').value) / 100;
+      const leadTime = parseInt(document.getElementById('leadTimeAdd').value);
+      
+      document.getElementById('demandGrowthVal').textContent = demand + '%';
+      document.getElementById('usdRateVal').textContent = usd.toFixed(2);
+      document.getElementById('leadTimeVal').textContent = '+' + leadTime + 'd';
+
+      const demandVal = 12450 * (1 + demand / 100);
+      const revenue = demandVal * 65 / 1000; // R$ 65 per unit estimate
+      const costImpact = (usd - 5.45) * 3.5 + (leadTime - 8) * 1.2; // Rough impact
+      const margin = 28 - costImpact;
+      const slaRisk = 2.8 + (leadTime - 8) * 0.25;
+      const buffer = 35 + (leadTime - 8) * 1.5;
+
+      document.getElementById('scenarioDemand').textContent = Math.round(demandVal).toLocaleString();
+      document.getElementById('scenarioRevenue').textContent = Math.round(revenue);
+      document.getElementById('scenarioMargin').textContent = Math.max(20, margin).toFixed(1) + '%';
+      document.getElementById('scenarioSLARisk').textContent = Math.min(10, Math.max(0, slaRisk)).toFixed(1) + '%';
+      document.getElementById('scenarioBuffer').textContent = Math.round(buffer);
+      document.getElementById('scenarioAction').textContent = margin > 27 ? 'Investir' : margin > 24 ? 'Monitorar' : 'Mitigar Urgente';
+    }
+
+    function applyScenario(scenario) {
+      const scenarios = {
+        base: { demand: 25, usd: 550, leadTime: 8 },
+        bull: { demand: 45, usd: 520, leadTime: 5 },
+        bear: { demand: 10, usd: 580, leadTime: 12 }
+      };
+      if (scenarios[scenario]) {
+        document.getElementById('demandGrowth').value = scenarios[scenario].demand;
+        document.getElementById('usdRate').value = scenarios[scenario].usd;
+        document.getElementById('leadTimeAdd').value = scenarios[scenario].leadTime;
+        updateScenario();
+      }
+    }
+
+    // Initialize
+    initCharts();
+  </script>
+
+</body>
+</html>
