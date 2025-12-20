@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead Time Analytics - Supply Chain Cost Optimization</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --color-white: rgba(255, 255, 255, 1);
+      --color-black: rgba(0, 0, 0, 1);
+      --color-cream-50: rgba(252, 252, 249, 1);
+      --color-cream-100: rgba(255, 255, 253, 1);
+      --color-gray-200: rgba(245, 245, 245, 1);
+      --color-gray-300: rgba(167, 169, 169, 1);
+      --color-gray-400: rgba(119, 124, 124, 1);
+      --color-slate-500: rgba(98, 108, 113, 1);
+      --color-brown-600: rgba(94, 82, 64, 1);
+      --color-charcoal-700: rgba(31, 33, 33, 1);
+      --color-charcoal-800: rgba(38, 40, 40, 1);
+      --color-slate-900: rgba(19, 52, 59, 1);
+      --color-teal-300: rgba(50, 184, 198, 1);
+      --color-teal-400: rgba(45, 166, 178, 1);
+      --color-teal-500: rgba(33, 128, 141, 1);
+      --color-teal-600: rgba(29, 116, 128, 1);
+      --color-teal-700: rgba(26, 104, 115, 1);
+      --color-red-400: rgba(255, 84, 89, 1);
+      --color-red-500: rgba(192, 21, 47, 1);
+      --color-orange-400: rgba(230, 129, 97, 1);
+      --color-orange-500: rgba(168, 75, 47, 1);
+      --color-green-500: rgba(34, 197, 94, 1);
+      --color-yellow-400: rgba(251, 191, 36, 1);
+
+      --color-background: var(--color-charcoal-700);
+      --color-surface: var(--color-charcoal-800);
+      --color-text: var(--color-gray-200);
+      --color-text-secondary: rgba(167, 169, 169, 0.7);
+      --color-primary: var(--color-teal-300);
+      --color-border: rgba(119, 124, 124, 0.3);
+      --color-focus-ring: rgba(50, 184, 198, 0.4);
+
+      --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-family-mono: 'Monaco', 'Menlo', monospace;
+      --space-8: 8px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+      --radius-base: 8px;
+      --radius-lg: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-family-base);
+      background: var(--color-background);
+      color: var(--color-text);
+      margin: 0;
+      padding: var(--space-16);
+      line-height: 1.5;
+    }
+
+    .header {
+      margin-bottom: var(--space-32);
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: var(--space-24);
+    }
+
+    .header h1 {
+      margin: 0 0 var(--space-8) 0;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .header p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: 14px;
+    }
+
+    .narrative-box {
+      background: rgba(50, 184, 198, 0.08);
+      border-left: 4px solid var(--color-primary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-20);
+      margin-bottom: var(--space-32);
+      line-height: 1.8;
+    }
+
+    .narrative-box h3 {
+      margin: 0 0 var(--space-12) 0;
+      color: var(--color-primary);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .narrative-box p {
+      margin: 0 0 var(--space-12) 0;
+      color: var(--color-text);
+      font-size: 13px;
+    }
+
+    .highlight-red { color: var(--color-red-400); font-weight: 600; }
+    .highlight-green { color: var(--color-green-500); font-weight: 600; }
+    .highlight-orange { color: var(--color-orange-400); font-weight: 600; }
+    .highlight-yellow { color: var(--color-yellow-400); font-weight: 600; }
+
+    .tabs-container {
+      display: flex;
+      gap: var(--space-12);
+      margin-bottom: var(--space-24);
+      border-bottom: 1px solid var(--color-border);
+      flex-wrap: wrap;
+    }
+
+    .tab-button {
+      padding: var(--space-12) var(--space-20);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      bottom: -1px;
+    }
+
+    .tab-button:hover { color: var(--color-primary); }
+    .tab-button.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+
+    .summary-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-16);
+      margin-bottom: var(--space-32);
+    }
+
+    .metric-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-16);
+      position: relative;
+      cursor: help;
+      transition: all 0.3s ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 12px rgba(50, 184, 198, 0.2);
+    }
+
+    .metric-card .label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-8);
+      letter-spacing: 0.5px;
+    }
+
+    .metric-card .value {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-4);
+    }
+
+    .metric-card .unit {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+    }
+
+    .tooltip-icon {
+      position: absolute;
+      top: var(--space-12);
+      right: var(--space-12);
+      width: 18px;
+      height: 18px;
+      background: rgba(50, 184, 198, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--color-primary);
+      font-weight: bold;
+    }
+
+    .metric-card:hover .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .tooltip-text {
+      visibility: hidden;
+      opacity: 0;
+      background: var(--color-charcoal-700);
+      color: var(--color-text);
+      text-align: center;
+      border-radius: var(--radius-base);
+      padding: var(--space-12);
+      position: absolute;
+      z-index: 1000;
+      bottom: -70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      font-size: 11px;
+      border: 1px solid var(--color-primary);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .control-panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-20);
+      margin-bottom: var(--space-32);
+    }
+
+    .control-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: var(--space-16);
+      color: var(--color-primary);
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-16);
+      margin-bottom: var(--space-16);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .control-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .control-group input,
+    .control-group select {
+      padding: var(--space-8) var(--space-12);
+      background: var(--color-charcoal-700);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      color: var(--color-text);
+      font-size: 12px;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: var(--space-24);
+      margin-bottom: var(--space-32);
+    }
+
+    .chart-container {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-20);
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: var(--space-16);
+      color: var(--color-text);
+    }
+
+    .chart-canvas {
+      max-height: 320px;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: var(--space-32) 0 var(--space-16) 0;
+      color: var(--color-text);
+      border-bottom: 2px solid var(--color-primary);
+      padding-bottom: var(--space-12);
+    }
+
+    .table-container {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-32);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .table thead {
+      background: rgba(50, 184, 198, 0.1);
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    .table th {
+      padding: var(--space-12) var(--space-16);
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .table td {
+      padding: var(--space-12) var(--space-16);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .table tbody tr:hover {
+      background: rgba(50, 184, 198, 0.05);
+    }
+
+    .alerts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-16);
+      margin-bottom: var(--space-32);
+    }
+
+    .alert-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-16);
+      border-left: 4px solid var(--color-primary);
+    }
+
+    .alert-card.critical {
+      border-left-color: var(--color-red-400);
+      background: rgba(255, 84, 89, 0.05);
+    }
+
+    .alert-card.warning {
+      border-left-color: var(--color-orange-400);
+      background: rgba(230, 129, 97, 0.05);
+    }
+
+    .alert-card.info {
+      border-left-color: var(--color-teal-300);
+      background: rgba(50, 184, 198, 0.05);
+    }
+
+    .alert-severity {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: var(--space-4) var(--space-8);
+      border-radius: var(--radius-base);
+      margin-bottom: var(--space-8);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .alert-severity.critical {
+      background: rgba(192, 21, 47, 0.2);
+      color: var(--color-red-400);
+    }
+
+    .alert-severity.warning {
+      background: rgba(230, 129, 97, 0.2);
+      color: var(--color-orange-400);
+    }
+
+    .alert-title {
+      font-weight: 600;
+      color: var(--color-text);
+      margin-bottom: var(--space-8);
+      font-size: 13px;
+    }
+
+    .alert-message {
+      font-size: 12px;
+      color: var(--color-text);
+      margin-bottom: var(--space-12);
+      line-height: 1.5;
+    }
+
+    .alert-action {
+      font-size: 11px;
+      color: var(--color-teal-300);
+      font-weight: 600;
+      background: rgba(50, 184, 198, 0.1);
+      padding: var(--space-8);
+      border-radius: var(--radius-base);
+      border-left: 2px solid var(--color-teal-300);
+    }
+
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-16);
+      margin-bottom: var(--space-32);
+    }
+
+    .insight-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-16);
+      border-left: 4px solid var(--color-primary);
+    }
+
+    .insight-card.recommendation {
+      border-left-color: var(--color-green-500);
+      background: rgba(34, 197, 94, 0.05);
+    }
+
+    .insight-icon {
+      font-size: 18px;
+      margin-bottom: var(--space-8);
+    }
+
+    .insight-title {
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-8);
+      font-size: 13px;
+    }
+
+    .insight-text {
+      font-size: 12px;
+      color: var(--color-text);
+      margin-bottom: var(--space-8);
+      line-height: 1.5;
+    }
+
+    .insight-impact {
+      font-size: 11px;
+      color: var(--color-green-500);
+      font-weight: 600;
+      background: rgba(34, 197, 94, 0.1);
+      padding: var(--space-8);
+      border-radius: var(--radius-base);
+    }
+
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-16);
+      margin-bottom: var(--space-32);
+    }
+
+    .forecast-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-16);
+    }
+
+    .forecast-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-12);
+    }
+
+    .forecast-material {
+      font-weight: 600;
+      color: var(--color-primary);
+      font-size: 13px;
+    }
+
+    .forecast-urgency {
+      font-size: 11px;
+      font-weight: 600;
+      padding: var(--space-4) var(--space-8);
+      border-radius: var(--radius-base);
+      text-transform: uppercase;
+    }
+
+    .forecast-urgency.critical {
+      background: rgba(192, 21, 47, 0.2);
+      color: var(--color-red-400);
+    }
+
+    .forecast-urgency.warning {
+      background: rgba(230, 129, 97, 0.2);
+      color: var(--color-orange-400);
+    }
+
+    .forecast-urgency.ok {
+      background: rgba(34, 197, 94, 0.2);
+      color: var(--color-green-500);
+    }
+
+    .forecast-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: var(--space-8);
+      color: var(--color-text);
+    }
+
+    .forecast-label {
+      color: var(--color-text-secondary);
+    }
+
+    .forecast-value {
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .forecast-action {
+      background: rgba(50, 184, 198, 0.1);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      padding: var(--space-8);
+      margin-top: var(--space-12);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .forecast-action:hover {
+      background: rgba(50, 184, 198, 0.2);
+      border-color: var(--color-primary);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: var(--space-4) var(--space-8);
+      border-radius: var(--radius-base);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-risk-high {
+      background: rgba(192, 21, 47, 0.2);
+      color: var(--color-red-400);
+    }
+
+    .badge-risk-medium {
+      background: rgba(230, 129, 97, 0.2);
+      color: var(--color-orange-400);
+    }
+
+    .badge-risk-low {
+      background: rgba(34, 197, 94, 0.2);
+      color: var(--color-green-500);
+    }
+
+    .positive { color: var(--color-green-500); }
+    .negative { color: var(--color-red-400); }
+    .warning { color: var(--color-orange-400); }
+
+    @media (max-width: 768px) {
+      .charts-grid { grid-template-columns: 1fr; }
+      .summary-banner { grid-template-columns: 1fr; }
+      .control-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>⏱️ Lead Time Analytics - Supply Chain Cost Optimization</h1>
+    <p>Supplier performance monitoring, reorder point optimization, and SLA-aligned procurement strategy for C-level decision makers</p>
+  </div>
+
+  <div class="narrative-box">
+    <h3>🎯 Executive Summary - Immediate Actions Required</h3>
+    <p>
+      <strong>Current Crisis:</strong> Average lead time <span class="highlight-yellow">12.3 dias</span> (vs 11.8d baseline), 
+      with <span class="highlight-red">Supplier A deteriorating +3 dias</span> due to transport strikes. 
+      <strong>Financial Impact:</strong> <span class="highlight-red">R$ 480K SLA penalty risk</span> + 
+      <span class="highlight-orange">-2.3% margin compression</span> from buffer stock costs.
+    </p>
+    <p>
+      <strong>Strategic Recommendations (ROI-Ranked):</strong>
+      1) <span class="highlight-green">Supplier consolidation (+1,200% ROI, -R$ 420K overhead)</span> 
+      2) <span class="highlight-green">Supplier F allocation +35% (+960K revenue)</span>
+      3) <span class="highlight-orange">Buffer optimization +7d (228% ROI, R$ 2.1M capex but saves R$ 480K penalty)</span>
+      4) <span class="highlight-orange">Repricing +2.5% (+R$ 980K annual)</span>
+    </p>
+  </div>
+
+  <div class="tabs-container">
+    <button class="tab-button active" onclick="switchTab('overview')">📊 Visão Geral</button>
+    <button class="tab-button" onclick="switchTab('suppliers')">🤝 Performance Fornecedores</button>
+    <button class="tab-button" onclick="switchTab('forecast')">📈 Previsões & Reorder</button>
+    <button class="tab-button" onclick="switchTab('optimization')">💰 Otimização Financeira</button>
+  </div>
+
+  <!-- TAB 1: OVERVIEW -->
+  <div id="overview-tab" class="tab-content">
+    <div class="summary-banner">
+      <div class="metric-card">
+        <div class="tooltip-icon">?</div>
+        <div class="label">Lead Time Médio</div>
+        <div class="value">12.3</div>
+        <div class="unit">dias | vs 11.8d baseline</div>
+        <div class="tooltip-text">Média ponderada de 6 fornecedores principais</div>
+      </div>
+      <div class="metric-card">
+        <div class="tooltip-icon">?</div>
+        <div class="label">Variância Crítica</div>
+        <div class="value" style="color: var(--color-red-400);">28%</div>
+        <div class="unit">Supplier A | +3d trend</div>
+        <div class="tooltip-text">Acima de 20% limiar = alerta acionador</div>
+      </div>
+      <div class="metric-card">
+        <div class="tooltip-icon">?</div>
+        <div class="label">Confiabilidade (Avg)</div>
+        <div class="value" style="color: var(--color-orange-400);">78%</div>
+        <div class="unit">Score | Target: 90%+</div>
+        <div class="tooltip-text">% de entregas no prazo vs SLA</div>
+      </div>
+      <div class="metric-card">
+        <div class="tooltip-icon">?</div>
+        <div class="label">Risco SLA</div>
+        <div class="value" style="color: var(--color-red-400);">R$ 480K</div>
+        <div class="unit">Penalidade Potencial | Crítico</div>
+        <div class="tooltip-text">Se reorder point violado (estoque + lead time)</div>
+      </div>
+    </div>
+
+    <div class="section-title">📊 Lead Time Performance & Trends</div>
+    <div class="charts-grid">
+      <div class="chart-container">
+        <div class="chart-title">Lead Time por Fornecedor (Boxplot + Trend)</div>
+        <div class="chart-canvas"><canvas id="leadTimeBoxChart"></canvas></div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Trend Temporal: Últimos 12 meses</div>
+        <div class="chart-canvas"><canvas id="leadTimeTrendChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-container">
+        <div class="chart-title">Confiabilidade vs Lead Time (Scatter)</div>
+        <div class="chart-canvas"><canvas id="reliabilityChart"></canvas></div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Distribuição de Probabilidade (Lead Time)</div>
+        <div class="chart-canvas"><canvas id="distributionChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section-title">🚨 Alert Center - Actions Required</div>
+    <div class="alerts-grid">
+      <div class="alert-card critical">
+        <div class="alert-severity critical">🔴 CRÍTICO</div>
+        <div class="alert-title">Supplier A - Lead Time Deterioration</div>
+        <div class="alert-message">Lead time aumentou de 14d → 17d (+21% variance). Greve de transporte em São Paulo impactando +3 dias. Backlog: 8 pedidos.</div>
+        <div class="alert-action">→ Ativar Supplier F backup IMEDIATAMENTE. Impacto: -2d lead time, +2% custo.</div>
+      </div>
+      <div class="alert-card warning">
+        <div class="alert-severity warning">🟡 AVISO</div>
+        <div class="alert-title">Supplier D - High Variance (±4.2 dias)</div>
+        <div class="alert-message">Variabilidade extrema causando reorder point instability. Demanda Conectores em pico (+32% vs baseline).</div>
+        <div class="alert-action">→ Aumentar buffer +7 dias. Negociar SLA mais flexível com cliente.</div>
+      </div>
+      <div class="alert-card info">
+        <div class="alert-severity warning" style="background: rgba(50, 184, 198, 0.2); color: var(--color-teal-300);">ℹ️ INFO</div>
+        <div class="alert-title">Supplier F - Performance Positive</div>
+        <div class="alert-message">Lead time: 9d (melhor performer). Confiabilidade: 92%. Oportunidade: usar como primary para Conectores.</div>
+        <div class="alert-action">→ Aumentar volume alocação em 35%. Negoçar volume discount 8-12%.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: SUPPLIER PERFORMANCE -->
+  <div id="suppliers-tab" class="tab-content" style="display: none;">
+    <div class="section-title">🤝 Supplier Performance Dashboard</div>
+
+    <div class="control-panel">
+      <div class="control-title">Filtros & Análise</div>
+      <div class="control-row">
+        <div class="control-group">
+          <label>Filtrar por Material</label>
+          <select id="materialFilter" onchange="filterSuppliers()">
+            <option value="">Todos</option>
+            <option value="conectores">Conectores</option>
+            <option value="cabos">Cabos</option>
+            <option value="refrigeracao">Refrigeração</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Variância Mínima (%)</label>
+          <input type="range" id="varianceFilter" min="0" max="50" value="0" onchange="filterSuppliers()">
+          <span id="varianceVal" style="color: var(--color-primary);">0%+</span>
+        </div>
+        <div class="control-group">
+          <label>Lead Time (dias)</label>
+          <select id="leadTimeFilter" onchange="filterSuppliers()">
+            <option value="">Todos</option>
+            <option value="quick">Rápido (≤10d)</option>
+            <option value="medium">Médio (11-15d)</option>
+            <option value="slow">Lento (>15d)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table class="table" id="supplierTable">
+        <thead>
+          <tr>
+            <th onclick="sortTable(0)">Fornecedor</th>
+            <th onclick="sortTable(1)">Lead Time Médio</th>
+            <th onclick="sortTable(2)">Trend (12m)</th>
+            <th onclick="sortTable(3)">Variância</th>
+            <th onclick="sortTable(4)">Confiabilidade</th>
+            <th onclick="sortTable(5)">Backlog</th>
+            <th>Materiais</th>
+            <th>Risk</th>
+          </tr>
+        </thead>
+        <tbody id="supplierTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="section-title">📊 Supplier Comparative Analysis</div>
+    <div class="charts-grid">
+      <div class="chart-container">
+        <div class="chart-title">Lead Time Comparison (Avg ± Std Dev)</div>
+        <div class="chart-canvas"><canvas id="comparisonChart"></canvas></div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Reliability Score Distribution</div>
+        <div class="chart-canvas"><canvas id="scoreDistributionChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section-title">💡 Supplier Insights & Recommendations</div>
+    <div class="insights-grid">
+      <div class="insight-card recommendation">
+        <div class="insight-icon">🏆</div>
+        <div class="insight-title">Supplier F - Top Performer</div>
+        <div class="insight-text">Menor lead time (9d), maior confiabilidade (92%). Ideal para SKUs críticos.</div>
+        <div class="insight-impact">💰 Ação: +35% volume allocation (economiza R$ 960K/ano)</div>
+      </div>
+      <div class="insight-card recommendation">
+        <div class="insight-icon">⚠️</div>
+        <div class="insight-title">Supplier A - Urgent Intervention</div>
+        <div class="insight-text">Deterioração trend (+3d), confiabilidade caindo (78%). Necessita mitigation.</div>
+        <div class="insight-impact">💰 Ação: Ativar backup, evita R$ 480K penalidade risk</div>
+      </div>
+      <div class="insight-card recommendation">
+        <div class="insight-icon">📈</div>
+        <div class="insight-title">Supplier D - Stabilization</div>
+        <div class="insight-text">Alta variância (±4.2d) causa reorder instability. Renegociação oportunidade.</div>
+        <div class="insight-impact">💰 Ação: Buffer +7d evita R$ 240K penalidades</div>
+      </div>
+      <div class="insight-card recommendation">
+        <div class="insight-icon">🎯</div>
+        <div class="insight-title">Portfolio Consolidation</div>
+        <div class="insight-text">Consolidar 3 fornecedores em 2 (A, F) = simplificar + reduzir overhead.</div>
+        <div class="insight-impact">💰 ROI: 1,200% | Economia: R$ 420K/ano | Payback: Imediato</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: FORECAST & REORDER -->
+  <div id="forecast-tab" class="tab-content" style="display: none;">
+    <div class="section-title">📈 Reorder Point Forecasting & Safety Stock</div>
+
+    <div class="control-panel">
+      <div class="control-title">Reorder Point Calculator (PP Formula)</div>
+      <div class="control-row">
+        <div class="control-group">
+          <label>Demanda Diária (un)</label>
+          <input type="number" id="dailyDemand" value="150" onchange="recalculateReorder()">
+        </div>
+        <div class="control-group">
+          <label>Lead Time (dias)</label>
+          <input type="number" id="leadTimeInput" value="14" onchange="recalculateReorder()">
+        </div>
+        <div class="control-group">
+          <label>Desvio Padrão Demanda (un)</label>
+          <input type="number" id="stdDev" value="45" onchange="recalculateReorder()">
+        </div>
+        <div class="control-group">
+          <label>Service Level (%)</label>
+          <select id="serviceLevel" onchange="recalculateReorder()">
+            <option value="90">90% (Z=1.28)</option>
+            <option value="95" selected>95% (Z=1.645)</option>
+            <option value="99">99% (Z=2.326)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-banner">
+      <div class="metric-card">
+        <div class="label">Reorder Point</div>
+        <div class="value" id="reorderPoint">2,310</div>
+        <div class="unit">unidades | PP = D×L + SS</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Safety Stock</div>
+        <div class="value" id="safetyStock">945</div>
+        <div class="unit">unidades | SS = Z×σ×√L</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">EOQ (Economic Order Qty)</div>
+        <div class="value" id="eoq">8,450</div>
+        <div class="unit">unidades | Otimal batch</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Dias até Violação</div>
+        <div class="value" id="daysUntilDepletion">-1.7</div>
+        <div class="unit">dias | Current 1,800 un</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-container">
+        <div class="chart-title">Stock Depletion Timeline (Next 60 days)</div>
+        <div class="chart-canvas"><canvas id="depletionChart"></canvas></div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Reorder Point Impact on SLA Risk</div>
+        <div class="chart-canvas"><canvas id="slaRiskChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section-title">📅 Reorder Recommendations (Action Items)</div>
+    <div class="forecast-grid">
+      <div class="forecast-card">
+        <div class="forecast-header">
+          <div class="forecast-material">Conectores</div>
+          <div class="forecast-urgency critical">URGENTE</div>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Stock Atual:</span>
+          <span class="forecast-value">1,800 un</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Reorder Point:</span>
+          <span class="forecast-value">2,310 un</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Dias até Violação:</span>
+          <span class="forecast-value" style="color: var(--color-red-400);">-1.7 dias ⚠️</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Qtd Recomendada:</span>
+          <span class="forecast-value">8,450 un</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">ETA (Supplier F):</span>
+          <span class="forecast-value">14/01/2026 (9d)</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Risco Stockout:</span>
+          <span class="forecast-value" style="color: var(--color-red-400);">ALTO (62%)</span>
+        </div>
+        <div class="forecast-action" onclick="alert('PO triggered: Supplier F, 8,450 un Conectores')">📦 Trigger PO NOW</div>
+      </div>
+
+      <div class="forecast-card">
+        <div class="forecast-header">
+          <div class="forecast-material">Cabos</div>
+          <div class="forecast-urgency warning">AVISO</div>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Stock Atual:</span>
+          <span class="forecast-value">2,850 un</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Reorder Point:</span>
+          <span class="forecast-value">1,950 un</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Dias até Violação:</span>
+          <span class="forecast-value">+8.2 dias</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Qtd Recomendada:</span>
+          <span class="forecast-value">5,200 un</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">ETA (Supplier C):</span>
+          <span class="forecast-value">17/01/2026 (11d)</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Risco Stockout:</span>
+          <span class="forecast-value" style="color: var(--color-orange-400);">MÉDIO (18%)</span>
+        </div>
+        <div class="forecast-action" onclick="alert('PO triggered: Supplier C, 5,200 un Cabos')">📦 Trigger PO</div>
+      </div>
+
+      <div class="forecast-card">
+        <div class="forecast-header">
+          <div class="forecast-material">Refrigeração</div>
+          <div class="forecast-urgency ok">OK</div>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Stock Atual:</span>
+          <span class="forecast-value">4,100 un</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Reorder Point:</span>
+          <span class="forecast-value">1,680 un</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Dias até Violação:</span>
+          <span class="forecast-value" style="color: var(--color-green-500);">+22.4 dias ✓</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Qtd Recomendada:</span>
+          <span class="forecast-value">3,950 un</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">ETA (Supplier B):</span>
+          <span class="forecast-value">19/01/2026 (12d)</span>
+        </div>
+        <div class="forecast-row">
+          <span class="forecast-label">Risco Stockout:</span>
+          <span class="forecast-value" style="color: var(--color-green-500);">BAIXO (2%)</span>
+        </div>
+        <div class="forecast-action" onclick="alert('PO triggered: Supplier B, 3,950 un Refrigeração')">📦 Schedule PO</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: FINANCIAL OPTIMIZATION -->
+  <div id="optimization-tab" class="tab-content" style="display: none;">
+    <div class="section-title">💰 Supply Chain Cost & Margin Optimization</div>
+
+    <div class="summary-banner">
+      <div class="metric-card">
+        <div class="tooltip-icon">?</div>
+        <div class="label">Working Capital</div>
+        <div class="value">R$ 12.4M</div>
+        <div class="unit">Inventory | Target: R$ 11.2M</div>
+        <div class="tooltip-text">= (Avg Stock) × (Unit Cost)</div>
+      </div>
+      <div class="metric-card">
+        <div class="tooltip-icon">?</div>
+        <div class="label">SLA Penalty Risk</div>
+        <div class="value" style="color: var(--color-red-400);">R$ 480K</div>
+        <div class="unit">Se reorder ponto violado</div>
+        <div class="tooltip-text">Penalidades + revenue loss</div>
+      </div>
+      <div class="metric-card">
+        <div class="tooltip-icon">?</div>
+        <div class="label">Procurement Cost</div>
+        <div class="value">R$ 45.2M</div>
+        <div class="unit">Anual | 72% COGS</div>
+        <div class="tooltip-text">Material + Logistics + Lead time cost</div>
+      </div>
+      <div class="metric-card">
+        <div class="tooltip-icon">?</div>
+        <div class="label">Margin Impact</div>
+        <div class="value" style="color: var(--color-orange-400);">-2.3%</div>
+        <div class="unit">vs baseline</div>
+        <div class="tooltip-text">Buffer cost + penalty risk</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-container">
+        <div class="chart-title">Working Capital vs Buffer Stock Trade-off</div>
+        <div class="chart-canvas"><canvas id="tradeoffChart"></canvas></div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Cost Breakdown: Lead Time Impact</div>
+        <div class="chart-canvas"><canvas id="costBreakdownChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-container">
+        <div class="chart-title">Margin Sensitivity: Lead Time vs Repricing</div>
+        <div class="chart-canvas"><canvas id="marginSensitivityChart"></canvas></div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">ROI: Mitigation Strategies (12-Month)</div>
+        <div class="chart-canvas"><canvas id="roiChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section-title">🎯 Financial Mitigation Roadmap (Prioritized by ROI)</div>
+    <div class="insights-grid">
+      <div class="insight-card recommendation">
+        <div class="insight-icon">🤝</div>
+        <div class="insight-title">#1 Supplier Consolidation</div>
+        <div class="insight-text">Consolidar 3 fornecedores em 2 (A, F). Reduz overhead 25%, melhora eficiência.</div>
+        <div class="insight-impact">💰 ROI: 1,200% | Economia: R$ 420K/ano | Payback: Imediato</div>
+      </div>
+      <div class="insight-card recommendation">
+        <div class="insight-icon">📦</div>
+        <div class="insight-title">#2 Buffer Stock Optimization</div>
+        <div class="insight-text">Aumentar de 21d → 28d para críticos. Capex: R$ 2.1M. Evita: R$ 480K penalidade.</div>
+        <div class="insight-impact">💰 ROI: 228% | Payback: 45 dias | RECOMENDADO</div>
+      </div>
+      <div class="insight-card recommendation">
+        <div class="insight-icon">🏆</div>
+        <div class="insight-title">#3 Supplier F Allocation</div>
+        <div class="insight-text">Aumentar volume +35% (lead time 9d vs 17d Supplier A). Melhora SLA compliance.</div>
+        <div class="insight-impact">💰 Impacto: +R$ 960K/ano | Risco: LOW | Viável</div>
+      </div>
+      <div class="insight-card recommendation">
+        <div class="insight-icon">💸</div>
+        <div class="insight-title">#4 Strategic Repricing</div>
+        <div class="insight-text">Cliente repricing +2.5% tied to lead time improvement. Absorve 80% margin compression.</div>
+        <div class="insight-impact">💰 Impacto: +R$ 980K/ano | Viável: 80% cliente acceptance</div>
+      </div>
+    </div>
+
+    <div class="section-title">📊 Financial Impact Scenarios</div>
+    <div class="charts-grid">
+      <div class="chart-container">
+        <div class="chart-title">Base vs. Optimized Scenario (12 meses)</div>
+        <div class="chart-canvas"><canvas id="scenarioComparisonChart"></canvas></div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Cumulative Savings Projection</div>
+        <div class="chart-canvas"><canvas id="savingsProjectionChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mockData = {
+      suppliers: [
+        { id: 'sup1', name: 'Supplier A', avgLeadTime: 17, trend: 3, reliability: 0.78, variance: 28, backlog: 8, materials: 'Conectores', riskScore: 8.2 },
+        { id: 'sup2', name: 'Supplier B', avgLeadTime: 11, trend: -1, reliability: 0.85, variance: 18, backlog: 3, materials: 'Cabos', riskScore: 4.1 },
+        { id: 'sup3', name: 'Supplier C', avgLeadTime: 13, trend: 1, reliability: 0.82, variance: 22, backlog: 5, materials: 'Conectores, Cabos', riskScore: 5.3 },
+        { id: 'sup4', name: 'Supplier D', avgLeadTime: 16, trend: 2, reliability: 0.76, variance: 35, backlog: 12, materials: 'Refrigeração', riskScore: 8.9 },
+        { id: 'sup5', name: 'Supplier E', avgLeadTime: 14, trend: 0, reliability: 0.81, variance: 20, backlog: 4, materials: 'Cabos', riskScore: 5.0 },
+        { id: 'sup6', name: 'Supplier F', avgLeadTime: 9, trend: -2, reliability: 0.92, variance: 15, backlog: 1, materials: 'Conectores', riskScore: 2.1 }
+      ],
+      economicMetrics: [
+        { month: 'Jan', leadTime: 11.8, cost: 38.2, margin: 32.1 },
+        { month: 'Feb', leadTime: 12.0, cost: 38.8, margin: 31.8 },
+        { month: 'Mar', leadTime: 12.1, cost: 39.2, margin: 31.5 },
+        { month: 'Apr', leadTime: 12.4, cost: 40.1, margin: 30.8 },
+        { month: 'May', leadTime: 12.3, cost: 40.5, margin: 30.3 },
+        { month: 'Jun', leadTime: 12.3, cost: 41.2, margin: 29.8 }
+      ]
+    };
+
+    let activeTab = 'overview';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+      document.getElementById(tab + '-tab').style.display = 'block';
+      document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      setTimeout(initCharts, 100);
+    }
+
+    function filterSuppliers() {
+      const material = document.getElementById('materialFilter').value;
+      const variance = parseInt(document.getElementById('varianceFilter').value);
+      document.getElementById('varianceVal').textContent = variance + '%+';
+
+      let filtered = mockData.suppliers.filter(s => {
+        if (material && !s.materials.toLowerCase().includes(material)) return false;
+        if (s.variance < variance) return false;
+        return true;
+      });
+
+      populateSupplierTable(filtered);
+    }
+
+    function populateSupplierTable(suppliers) {
+      const tbody = document.getElementById('supplierTableBody');
+      tbody.innerHTML = '';
+      suppliers.forEach(s => {
+        const riskClass = s.riskScore > 7 ? 'badge-risk-high' : s.riskScore > 4 ? 'badge-risk-medium' : 'badge-risk-low';
+        const trendClass = s.trend > 0 ? 'negative' : 'positive';
+        const row = `<tr>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.avgLeadTime}d</td>
+          <td class="${trendClass}">${s.trend > 0 ? '+' : ''}${s.trend}d</td>
+          <td><span class="badge ${riskClass}">${s.variance}%</span></td>
+          <td>${(s.reliability * 100).toFixed(0)}%</td>
+          <td><strong>${s.backlog}</strong></td>
+          <td><small>${s.materials}</small></td>
+          <td><span class="badge ${riskClass}">${s.riskScore.toFixed(1)}</span></td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+
+    function sortTable(col) {
+      alert('Sort by column ' + col);
+    }
+
+    function recalculateReorder() {
+      const demand = parseInt(document.getElementById('dailyDemand').value);
+      const leadTime = parseInt(document.getElementById('leadTimeInput').value);
+      const stdDev = parseInt(document.getElementById('stdDev').value);
+      const serviceLevel = document.getElementById('serviceLevel').value;
+      const z = serviceLevel === '90' ? 1.28 : serviceLevel === '99' ? 2.326 : 1.645;
+
+      const safetyStock = Math.round(z * stdDev * Math.sqrt(leadTime));
+      const reorderPt = Math.round(demand * leadTime + safetyStock);
+      const eoq = Math.round(Math.sqrt(2 * 54750 * demand / 0.25));
+
+      document.getElementById('reorderPoint').textContent = reorderPt.toLocaleString();
+      document.getElementById('safetyStock').textContent = safetyStock.toLocaleString();
+      document.getElementById('eoq').textContent = eoq.toLocaleString();
+
+      const currentStock = 2100;
+      const daysLeft = ((currentStock - reorderPt) / demand).toFixed(1);
+      document.getElementById('daysUntilDepletion').textContent = daysLeft;
+    }
+
+    function initCharts() {
+      if (document.getElementById('leadTimeBoxChart')) {
+        new Chart(document.getElementById('leadTimeBoxChart'), {
+          type: 'bar',
+          data: {
+            labels: mockData.suppliers.map(s => s.name),
+            datasets: [{
+              label: 'Lead Time (dias)',
+              data: mockData.suppliers.map(s => s.avgLeadTime),
+              backgroundColor: mockData.suppliers.map(s => s.avgLeadTime > 15 ? 'rgba(255, 84, 89, 0.7)' : s.avgLeadTime > 12 ? 'rgba(230, 129, 97, 0.7)' : 'rgba(34, 197, 94, 0.7)'),
+              borderColor: mockData.suppliers.map(s => s.avgLeadTime > 15 ? 'rgba(192, 21, 47, 1)' : s.avgLeadTime > 12 ? 'rgba(168, 75, 47, 1)' : 'rgba(21, 128, 61, 1)'),
+              borderWidth: 1
+            }]
+          },
+          options: { responsive: true, scales: { y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('leadTimeTrendChart')) {
+        new Chart(document.getElementById('leadTimeTrendChart'), {
+          type: 'line',
+          data: {
+            labels: mockData.economicMetrics.map(e => e.month),
+            datasets: [{
+              label: 'Lead Time Trend (dias)',
+              data: mockData.economicMetrics.map(e => e.leadTime),
+              borderColor: 'rgba(255, 84, 89, 1)',
+              backgroundColor: 'rgba(255, 84, 89, 0.1)',
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5
+            }]
+          },
+          options: { responsive: true, scales: { y: { min: 11, max: 13, ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('reliabilityChart')) {
+        new Chart(document.getElementById('reliabilityChart'), {
+          type: 'scatter',
+          data: {
+            datasets: [{
+              label: 'Supplier Performance',
+              data: mockData.suppliers.map(s => ({ x: s.avgLeadTime, y: s.reliability * 100 })),
+              backgroundColor: 'rgba(50, 184, 198, 0.6)',
+              borderColor: 'rgba(50, 184, 198, 1)',
+              pointRadius: 6
+            }]
+          },
+          options: { responsive: true, scales: { x: { title: { display: true, text: 'Lead Time (dias)' }, ticks: { color: 'rgba(167, 169, 169, 0.7)' } }, y: { title: { display: true, text: 'Reliability (%)' }, min: 75, max: 95, ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('distributionChart')) {
+        new Chart(document.getElementById('distributionChart'), {
+          type: 'bar',
+          data: {
+            labels: ['7-10d', '11-13d', '14-16d', '17-20d'],
+            datasets: [{ label: 'Supplier Count', data: [1, 2, 2, 1], backgroundColor: ['rgba(34, 197, 94, 0.7)', 'rgba(50, 184, 198, 0.7)', 'rgba(230, 129, 97, 0.7)', 'rgba(255, 84, 89, 0.7)'] }]
+          },
+          options: { responsive: true, scales: { y: { beginAtZero: true, ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('comparisonChart')) {
+        new Chart(document.getElementById('comparisonChart'), {
+          type: 'bar',
+          data: {
+            labels: mockData.suppliers.map(s => s.name),
+            datasets: [{ label: 'Avg Lead Time (dias)', data: mockData.suppliers.map(s => s.avgLeadTime), backgroundColor: 'rgba(50, 184, 198, 0.7)', borderColor: 'rgba(50, 184, 198, 1)', borderWidth: 1 }]
+          },
+          options: { responsive: true, scales: { y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('scoreDistributionChart')) {
+        new Chart(document.getElementById('scoreDistributionChart'), {
+          type: 'bar',
+          data: {
+            labels: mockData.suppliers.map(s => s.name),
+            datasets: [{ label: 'Reliability Score (%)', data: mockData.suppliers.map(s => s.reliability * 100), backgroundColor: mockData.suppliers.map(s => s.reliability > 0.88 ? 'rgba(34, 197, 94, 0.7)' : s.reliability > 0.80 ? 'rgba(50, 184, 198, 0.7)' : 'rgba(255, 84, 89, 0.7)') }]
+          },
+          options: { responsive: true, scales: { y: { min: 70, max: 100, ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('depletionChart')) {
+        const days = Array.from({length: 60}, (_, i) => i);
+        const currentStock = 2100;
+        const dailyDemand = 150;
+        const reorderPt = 2310;
+        const stocks = days.map(d => Math.max(0, currentStock - (d * dailyDemand)));
+
+        new Chart(document.getElementById('depletionChart'), {
+          type: 'line',
+          data: {
+            labels: days.map(d => `Day ${d}`),
+            datasets: [
+              { label: 'Current Stock', data: stocks, borderColor: 'rgba(50, 184, 198, 1)', backgroundColor: 'rgba(50, 184, 198, 0.1)', tension: 0.2, fill: true },
+              { label: 'Reorder Point', data: days.map(() => reorderPt), borderColor: 'rgba(255, 84, 89, 1)', borderDash: [5, 5], tension: 0 }
+            ]
+          },
+          options: { responsive: true, scales: { y: { ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('slaRiskChart')) {
+        new Chart(document.getElementById('slaRiskChart'), {
+          type: 'line',
+          data: {
+            labels: ['21d Buffer', '24d Buffer', '28d Buffer', '35d Buffer'],
+            datasets: [{ label: 'SLA Violation Risk (%)', data: [8.5, 4.2, 2.1, 0.8], borderColor: 'rgba(34, 197, 94, 1)', backgroundColor: 'rgba(34, 197, 94, 0.1)', tension: 0.4, fill: true }]
+          },
+          options: { responsive: true, scales: { y: { min: 0, max: 10, ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('tradeoffChart')) {
+        new Chart(document.getElementById('tradeoffChart'), {
+          type: 'scatter',
+          data: {
+            datasets: [{ label: 'WC vs Buffer Stock Trade-off', data: [{ x: 12.4, y: 11.2 }, { x: 13.5, y: 12.8 }, { x: 14.8, y: 14.2 }, { x: 16.2, y: 15.8 }], backgroundColor: 'rgba(50, 184, 198, 0.6)', borderColor: 'rgba(50, 184, 198, 1)', pointRadius: 8 }]
+          },
+          options: { responsive: true, scales: { x: { title: { display: true, text: 'Working Capital (R$ M)' }, ticks: { color: 'rgba(167, 169, 169, 0.7)' } }, y: { title: { display: true, text: 'SLA Violation Risk (%)' }, ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('costBreakdownChart')) {
+        new Chart(document.getElementById('costBreakdownChart'), {
+          type: 'doughnut',
+          data: {
+            labels: ['Material Cost', 'Logistics', 'Buffer Stock', 'Lead Time Delay', 'Penalty Risk'],
+            datasets: [{ data: [28.1, 8.4, 3.2, 2.8, 2.7], backgroundColor: ['rgba(50, 184, 198, 0.7)', 'rgba(230, 129, 97, 0.7)', 'rgba(34, 197, 94, 0.7)', 'rgba(255, 84, 89, 0.7)', 'rgba(192, 21, 47, 0.7)'] }]
+          },
+          options: { responsive: true, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('marginSensitivityChart')) {
+        new Chart(document.getElementById('marginSensitivityChart'), {
+          type: 'bubble',
+          data: {
+            datasets: [{ label: 'Margin Sensitivity', data: [{ x: 11, y: 30, r: 8 }, { x: 13, y: 28.5, r: 10 }, { x: 15, y: 26, r: 12 }, { x: 17, y: 24, r: 14 }], backgroundColor: 'rgba(50, 184, 198, 0.6)', borderColor: 'rgba(50, 184, 198, 1)' }]
+          },
+          options: { responsive: true, scales: { x: { title: { display: true, text: 'Lead Time (dias)' }, ticks: { color: 'rgba(167, 169, 169, 0.7)' } }, y: { title: { display: true, text: 'Margin (%)' }, ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('roiChart')) {
+        new Chart(document.getElementById('roiChart'), {
+          type: 'bar',
+          data: {
+            labels: ['Consolidation', 'Buffer Stock', 'Repricing', 'JIT'],
+            datasets: [{ label: 'ROI (%)', data: [1200, 228, 145, 320], backgroundColor: ['rgba(34, 197, 94, 0.7)', 'rgba(50, 184, 198, 0.7)', 'rgba(230, 129, 97, 0.7)', 'rgba(251, 191, 36, 0.7)'] }]
+          },
+          options: { responsive: true, scales: { y: { beginAtZero: true, ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('scenarioComparisonChart')) {
+        new Chart(document.getElementById('scenarioComparisonChart'), {
+          type: 'line',
+          data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [
+              { label: 'Base Scenario', data: [38.2, 38.8, 39.2, 40.1, 40.5, 41.2], borderColor: 'rgba(255, 84, 89, 1)', tension: 0.4 },
+              { label: 'Optimized Scenario', data: [38.2, 38.5, 38.8, 39.1, 39.4, 39.8], borderColor: 'rgba(34, 197, 94, 1)', tension: 0.4 }
+            ]
+          },
+          options: { responsive: true, scales: { y: { title: { display: true, text: 'Cost (R$ M)' }, ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+
+      if (document.getElementById('savingsProjectionChart')) {
+        new Chart(document.getElementById('savingsProjectionChart'), {
+          type: 'bar',
+          data: {
+            labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+            datasets: [{ label: 'Cumulative Savings (R$ K)', data: [280, 620, 1050, 1420], backgroundColor: 'rgba(34, 197, 94, 0.7)', borderColor: 'rgba(21, 128, 61, 1)', borderWidth: 1 }]
+          },
+          options: { responsive: true, scales: { y: { beginAtZero: true, ticks: { color: 'rgba(167, 169, 169, 0.7)' }, grid: { color: 'rgba(119, 124, 124, 0.2)' } }, x: { ticks: { color: 'rgba(167, 169, 169, 0.7)' } } }, plugins: { legend: { labels: { color: 'rgba(167, 169, 169, 1)' } } } }
+        });
+      }
+    }
+
+    populateSupplierTable(mockData.suppliers);
+    recalculateReorder();
+    initCharts();
+  </script>
+
+</body>
+</html>
