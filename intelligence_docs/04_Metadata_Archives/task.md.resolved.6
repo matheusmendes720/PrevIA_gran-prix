@@ -1,0 +1,27 @@
+# Task: Botpress & Langbase Integration (Phase 2)
+
+Implement the extensible agentic system architecture in the codebase.
+
+## [/] Phase 2.1: ADK Scaffolding & Langbase Action
+- [ ] Create `botpress-agent/` directory and basic ADK structure.
+- [ ] Implement `src/actions/callLangbasePipe.ts` (The Bridge).
+- [ ] Define `agent.config.ts` with the Langbase Action exposed as a tool.
+- [ ] Implement `src/tools/langbaseAdvisor.ts`.
+
+## [ ] Phase 2.2: Autonomous Node Configuration
+
+- [ ] Draft the `Instructions` for the Autonomous Node (Fine-grained describing).
+- [ ] Map Langbase Pipes to Botpress tools/actions.
+- [ ] Configure Variable Access (Conversation/User state).
+
+## [ ] Phase 2.3: 2nd Layer Client Integration
+
+- [ ] Setup `@botpress/webchat` in `frontend/`.
+- [ ] Implement `frontend/src/components/botpress/EnhancedChatWidget.tsx` using `useWebchat`.
+- [ ] Build event listener for bi-directional sync (Bot <-> Web).
+
+## [ ] Phase 2.4: Verification
+
+- [ ] Mock ADK execution.
+- [ ] Verify Langbase connectivity within the Botpress action.
+- [ ] Test custom event triggering from React.

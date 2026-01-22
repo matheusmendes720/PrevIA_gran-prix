@@ -1,0 +1,23 @@
+# Task: Botpress Knowledge Synthesis (Phase 0)
+
+Research and synthesize Botpress documentation to understand its agentic system, extensibility, and application layer.
+
+## [ ] Phase 0: Ingestion & Inventory
+- [ ] Create structured URL inventory from user request.
+- [ ] Identify and prioritize key documentation areas:
+    - [ ] Agentic Systems (Autonomous Nodes, Agents)
+    - [ ] Extensibility (ADK, SDK, Custom Actions)
+    - [ ] Application Layer (Runtime/Chat/Admin APIs)
+    - [ ] Client/Sandbox (Webchat React Library, Sandbox environments)
+- [ ] Group URLs by component hierarchy.
+
+## [ ] Phase 1: Content Extraction & Synthesis
+- [ ] Deep dive into Agentic Systems (Visual Nodes & Agents).
+- [ ] Deep dive into Extensibility (ADK & Custom Integrations).
+- [ ] Deep dive into Client-side Integration (Webchat hooks & components).
+- [ ] Synthesize "Application Layer" and "Client-server sandbox" concepts.
+
+## [ ] Phase 2: Final Synthesis & Mindmap
+- [ ] Create `botpress_comprehensive.md` following the methodology.
+- [ ] Create `botpress_visual.md` (Mindmap) based on the comprehensive doc.
+- [ ] Perform Gap Analysis.

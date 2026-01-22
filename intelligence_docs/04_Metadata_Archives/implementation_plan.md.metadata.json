@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Implementation plan for the FastAPI Supabase Gateway, bridging Langbase Expert Agents with Supabase vector and data services.",
+  "updatedAt": "2026-01-19T16:57:09.161264200Z",
+  "version": "2"
+}
