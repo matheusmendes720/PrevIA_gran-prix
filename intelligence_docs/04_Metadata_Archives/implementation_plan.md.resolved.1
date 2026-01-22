@@ -1,0 +1,43 @@
+# Implementation Plan - Botpress & Langbase Integration (Phase 2)
+
+This plan details the transition from research to implementation, building a truly extensible agentic system that orchestrates Langbase via the Botpress ADK.
+
+## User Review Required
+> [!IMPORTANT]
+> This implementation assumes the existing Langbase setup in `frontend/src/lib/langbase` is functional and requires a valid `LANGBASE_API_KEY`.
+> [!NOTE]
+> We will create a new directory `botpress-agent/` to house the ADK project, separate from the existing Next.js frontend.
+
+## Proposed Changes
+
+### 1. Botpress ADK Scaffolding
+Create the skeleton for the Botpress Integration.
+
+#### [NEW] [agent.config.ts](file:///c:/Users/mathe/code_space/PrevIA_gran-prix/botpress-agent/agent.config.ts)
+The central configuration for the agent, defining its tools, actions, and events.
+
+#### [NEW] [callLangbasePipe.ts](file:///c:/Users/mathe/code_space/PrevIA_gran-prix/botpress-agent/src/actions/callLangbasePipe.ts)
+A custom action that uses the Botpress `client` and `axios` (within the sandbox) to call Langbase Pipes (Documentation, FAQ, Pricing, Features).
+
+### 2. Studio Configuration (Visual Nodes)
+Conceptual design for the Botpress Studio environment.
+
+#### [NEW] [autonomous_node_config.md](file:///c:/Users/mathe/code_space/PrevIA_gran-prix/botpress-agent/docs/autonomous_node_config.md)
+Fine-grained descriptions and instructions for the Autonomous Node to act as a "Langbase Orchestrator".
+
+### 3. Client-Side (2nd Layer)
+Integrate the Botpress Webchat React library into the existing frontend.
+
+#### [MODIFY] [ChatWidget.tsx](file:///c:/Users/mathe/code_space/PrevIA_gran-prix/frontend/src/components/langbase/ChatWidget.tsx)
+Augment or replace the existing Langbase widget with `@botpress/webchat` components to enable bi-directional sync and custom event handling.
+
+## Verification Plan
+
+### Automated Tests
+- Run `bp build` (if Botpress CLI is available) to verify ADK compilation.
+- Mock Langbase API responses within the `callLangbasePipe` action.
+
+### Manual Verification
+- Deploy the integration to Botpress Cloud Sandbox.
+- Verify the "Autonomous Node" correctly chooses between `pricing-advisor` and `faq-advisor` tools based on user intent.
+- Use the React `client.sendEvent` to trigger Studio logic from the frontend.

@@ -1,0 +1,17 @@
+# Langbase Agent Dependencies
+
+# Core Langbase SDK
+langbase>=0.0.5
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# API Framework
+fastapi>=0.104.0
+uvicorn>=0.24.0
+
+# HTTP client (for streaming)
+httpx>=0.25.0
+
+# Pydantic for data validation
+pydantic>=2.0.0

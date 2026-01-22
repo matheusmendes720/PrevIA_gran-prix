@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charSet="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
+  <link rel="preload" as="image" href="/images/logos/sidebar-logo.png" fetchPriority="high" />
+  <link rel="preload" as="image" href="https://picsum.photos/40/40" />
+  <link rel="stylesheet" href="/_next/static/css/7c9f7cd0432106eb.css" data-precedence="next" />
+  <link rel="stylesheet" href="/_next/static/css/1771fc11839275c2.css" data-precedence="next" />
+  <link rel="stylesheet" href="/_next/static/css/baafff1d29f73161.css" data-precedence="next" />
+  <link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-75f59a73ea5234f4.js" />
+  <script src="/_next/static/css/7c9f7cd0432106eb.css" async=""></script>
+  <script src="/_next/static/chunks/vendor-28690fdd19b45218.js" async=""></script>
+  <script src="/_next/static/chunks/main-app-053869c3b16d5cf2.js" async=""></script>
+  <script src="/_next/static/chunks/common-d3bbf2c61176d258.js" async=""></script>
+  <script src="/_next/static/chunks/app/chatbot/page-a0c02ccfd605c046.js" async=""></script>
+  <title>Nova Corrente - Chatbot IA</title>
+  <meta name="description" content="Production-ready demand forecasting system with ML/DL models" />
+  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" type="image/png" />
+  <script src="/_next/static/chunks/polyfills-42372ed130431b0a.js" noModule=""></script>
+  <style>
+    .chat-messages {
+      max-height: calc(100vh - 350px);
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    .typing-dot {
+      animation: typing 1.4s infinite;
+    }
+
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typing {
+
+      0%,
+      60%,
+      100% {
+        opacity: 0.3;
+      }
+
+      30% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message-appear {
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .btn-loading {
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .response-time {
+      font-size: 10px;
+      opacity: 0.5;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+
+<body class="__className_f367f3">
+  <div class="min-h-screen text-brand-lightest-slate font-sans">
+    <div class="flex">
+      <aside class="
+          bg-brand-navy/95 backdrop-blur-xl border-r border-brand-cyan/40 h-screen
+          transition-all duration-300 ease-in-out
+          flex flex-col
+          relative
+          sticky top-0 w-64 hidden lg:flex
+          p-4
+          overflow-y-auto
+          hide-scrollbar
+          animate-subtle-glow
+        " role="navigation" aria-label="Main navigation">
+        <div class="absolute right-0 top-0 bottom-0 w-[2px] bg-brand-cyan/70 z-20 pointer-events-none"></div>
+        <div class="flex items-center justify-between mb-10">
+          <div class="flex items-center space-x-3 flex-1 min-w-0 pr-2">
+            <div class="relative flex-shrink-0 opacity-90 hover:opacity-100 transition-opacity"><img alt="PrevIA"
+                fetchPriority="high" width="40" height="40" decoding="async" data-nimg="1" class="object-contain"
+                style="color:transparent" src="/images/logos/sidebar-logo.png" /></div>
+            <h1 class="text-xl font-bold text-brand-lightest-slate truncate min-w-0">Nova Corrente</h1>
+          </div><button
+            class="p-1.5 rounded-lg bg-brand-light-navy/30 hover:bg-brand-light-navy/50 text-brand-slate hover:text-brand-cyan transition-all duration-200 flex-shrink-0 ml-2"
+            title="Collapse sidebar"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
+            </svg></button>
+        </div>
+        <nav class="flex-shrink-0"><a href="/main.html"
+            class="flex items-center rounded-lg transition-all duration-200 cursor-pointer w-full text-left transform relative p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate hover:translate-x-1">
+            <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                class="text-lg leading-none">📊</span></div><span class="font-semibold flex-1">Painel</span>
+          </a><a href="/temporal.html"
+            class="flex items-center rounded-lg transition-all duration-200 cursor-pointer w-full text-left transform relative p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate hover:translate-x-1">
+            <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                class="text-lg leading-none">📈</span></div><span class="font-semibold flex-1">Análises</span>
+          </a><a href="/chatbot.html"
+            class="flex items-center rounded-lg transition-all duration-200 cursor-pointer w-full text-left transform relative p-3 my-2 space-x-3 bg-brand-cyan/10 text-brand-cyan shadow-inner shadow-cyan-500/10">
+            <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                class="text-lg leading-none">🤖</span></div><span class="font-semibold flex-1">Chatbot</span>
+          </a><a href="/reports.html"
+            class="flex items-center rounded-lg transition-all duration-200 cursor-pointer w-full text-left transform relative p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate hover:translate-x-1">
+            <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                class="text-lg leading-none">📄</span></div><span class="font-semibold flex-1">Relatórios</span>
+          </a><a href="/settings.html"
+            class="flex items-center rounded-lg transition-all duration-200 cursor-pointer w-full text-left transform relative p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate hover:translate-x-1">
+            <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                class="text-lg leading-none">⚙️</span></div><span class="font-semibold flex-1">Configurações</span>
+          </a></nav>
+        <div class="mt-8 border-t border-brand-light-navy/50 pt-4 flex-shrink-0">
+          <p class="text-xs text-brand-slate mb-3 px-3 uppercase tracking-wider">Análise Prescritiva</p>
+          <nav class="space-y-1"><a
+              class="flex items-center rounded-lg transition-all duration-200 p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate"
+              href="/features/business.html">
+              <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                  class="text-lg leading-none">🏢</span></div><span class="font-semibold flex-1">Negócios</span>
+            </a><a
+              class="flex items-center rounded-lg transition-all duration-200 p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate"
+              href="/features/lead-time.html">
+              <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                  class="text-lg leading-none">⏱️</span></div><span class="font-semibold flex-1">Prazo de Entrega</span>
+            </a><a
+              class="flex items-center rounded-lg transition-all duration-200 p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate"
+              href="/features/sla.html">
+              <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                  class="text-lg leading-none">🎯</span></div><span class="font-semibold flex-1">SLA</span>
+            </a><a
+              class="flex items-center rounded-lg transition-all duration-200 p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate"
+              href="/features/economic.html">
+              <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                  class="text-lg leading-none">💰</span></div><span class="font-semibold flex-1">Econômico</span>
+            </a><a
+              class="flex items-center rounded-lg transition-all duration-200 p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate"
+              href="/features/5g.html">
+              <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                  class="text-lg leading-none">📡</span></div><span class="font-semibold flex-1">5G</span>
+            </a><a
+              class="flex items-center rounded-lg transition-all duration-200 p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate"
+              href="/features/hierarchical.html">
+              <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                  class="text-lg leading-none">🏗️</span></div><span class="font-semibold flex-1">Hierárquico</span>
+            </a><a
+              class="flex items-center rounded-lg transition-all duration-200 p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate"
+              href="/features/categorical.html">
+              <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                  class="text-lg leading-none">🏷️</span></div><span class="font-semibold flex-1">Categórico</span>
+            </a><a
+              class="flex items-center rounded-lg transition-all duration-200 p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate"
+              href="/features/temporal.html">
+              <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                  class="text-lg leading-none">📅</span></div><span class="font-semibold flex-1">Temporal</span>
+            </a><a
+              class="flex items-center rounded-lg transition-all duration-200 p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate"
+              href="/features/climate.html">
+              <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                  class="text-lg leading-none">🌦️</span></div><span class="font-semibold flex-1">Clima</span>
+            </a><a
+              class="flex items-center rounded-lg transition-all duration-200 p-3 my-2 space-x-3 text-brand-slate hover:bg-brand-light-navy/50 hover:text-brand-lightest-slate"
+              href="/features/towers.html">
+              <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center"><span
+                  class="text-lg leading-none">🗼</span></div><span class="font-semibold flex-1">Torres</span>
+            </a></nav>
+        </div>
+        <div class="mt-auto pt-4">
+          <div class="p-4 rounded-lg glass-card text-center animate-subtle-glow">
+            <h3 class="font-bold text-brand-lightest-slate">Atualizar para Pro</h3>
+            <p class="text-xs text-brand-slate mt-1 mb-3">Acesse todos os recursos e análises avançadas.</p><button
+              class="w-full bg-brand-cyan text-brand-navy font-bold py-2 px-4 rounded-lg hover:bg-opacity-80 transition-all duration-300 shadow-lg shadow-brand-cyan/20 hover:shadow-brand-cyan/40">Atualizar</button>
+          </div>
+        </div>
+      </aside>
+      <main class="flex-1 min-w-0 p-3 sm:p-4 md:p-5 lg:p-6">
+        <header
+          class="sticky top-0 z-40 flex items-center justify-between py-3 bg-brand-blue/85 backdrop-blur-xl px-3 sm:px-5 lg:px-7 border-b border-brand-cyan/40 animate-subtle-glow transition-transform duration-300 translate-y-0">
+          <div class="flex items-center space-x-3 flex-1 min-w-0"><button
+              class="lg:hidden p-2 rounded-lg hover:bg-brand-light-navy/50 text-brand-slate hover:text-brand-cyan transition-colors flex-shrink-0"
+              aria-label="Open menu" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6"
+                fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5">
+                </path>
+              </svg></button>
+            <div class="flex-1 min-w-0">
+              <h1 class="text-lg sm:text-xl font-bold text-brand-lightest-slate truncate">Chatbot Assistente</h1>
+              <p class="text-xs sm:text-sm text-brand-slate truncate">Assistente inteligente para análise e suporte</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2 sm:space-x-4"><button onclick="clearChat()"
+              class="text-xs px-3 py-1 rounded bg-brand-light-navy/50 text-brand-slate hover:text-brand-cyan transition-colors">Limpar</button>
+            <div
+              class="flex items-center space-x-2 sm:space-x-3 p-1 rounded-full bg-brand-light-navy/50 border border-white/10">
+              <img src="https://picsum.photos/40/40" alt="User Avatar" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full" />
+              <div class="hidden sm:block pr-2">
+                <p class="font-semibold text-brand-lightest-slate text-xs">Admin</p>
+                <p class="text-xs text-brand-slate">Nova Corrente</p>
+              </div>
+            </div>
+          </div>
+        </header>
+        <div class="mt-4 sm:mt-5 animate-fade-in-up">
+          <div class="bg-brand-navy/50 rounded-xl p-6 border border-brand-cyan/20">
+            <div class="flex items-center space-x-4 mb-6">
+              <div
+                class="w-12 h-12 bg-brand-cyan/10 rounded-full flex items-center justify-center border border-brand-cyan/20">
+                <span class="text-2xl">🤖</span></div>
+              <div>
+                <h2 class="text-xl font-bold text-brand-lightest-slate">Chatbot AI</h2>
+                <p class="text-sm text-brand-slate">Pronto para ajudar com suas análises</p>
+              </div>
+              <div class="ml-auto text-xs text-brand-slate" id="status">🟢 Online</div>
+            </div>
+            <div
+              class="bg-brand-light-navy/30 rounded-lg p-4 border border-brand-light-navy/50 min-h-[400px] flex flex-col">
+              <div id="messages" class="chat-messages flex-1 space-y-4 mb-4">
+                <div class="bg-brand-light-navy/40 rounded-lg p-4 max-w-[85%] message-appear">
+                  <p class="text-sm text-brand-lightest-slate">Olá! Sou o Consultor de Inteligência da Nova Corrente.
+                    Posso ajudar com análises de:</p>
+                  <ul class="mt-2 space-y-1 text-sm text-brand-slate">
+                    <li>📊 MAPE e métricas de forecasting</li>
+                    <li>📦 Famílias de materiais e lead times</li>
+                    <li>🎯 SLA e performance operacional</li>
+                    <li>💰 ROI e análises financeiras</li>
+                  </ul>
+                  <p class="mt-3 text-sm text-brand-cyan">Como posso ajudá-lo hoje?</p>
+                </div>
+              </div>
+              <div id="typing" class="hidden bg-brand-light-navy/40 rounded-lg p-3 max-w-[80px] mb-4">
+                <div class="flex space-x-1"><span class="w-2 h-2 rounded-full bg-brand-cyan typing-dot"></span><span
+                    class="w-2 h-2 rounded-full bg-brand-cyan typing-dot"></span><span
+                    class="w-2 h-2 rounded-full bg-brand-cyan typing-dot"></span></div>
+              </div>
+              <div class="flex space-x-3 mt-auto"><input type="text" id="userInput"
+                  class="flex-1 bg-brand-light-navy/50 border border-white/10 rounded-lg py-3 px-4 text-brand-lightest-slate focus:outline-none focus:ring-2 focus:ring-brand-cyan text-sm"
+                  placeholder="Digite sua pergunta sobre forecasting, métricas, estoque..."
+                  onkeypress="if(event.key==='Enter'&&!event.shiftKey)sendMessage()"><button onclick="sendMessage()"
+                  id="sendBtn"
+                  class="bg-brand-cyan text-brand-navy font-bold py-3 px-6 rounded-lg hover:bg-opacity-80 transition-all flex items-center gap-2"><span>Enviar</span><svg
+                    xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg></button></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    // ============================================================================
+    // NOVA CORRENTE INTELLIGENCE AGENT - PRODUCTION CHATBOT
+    // Using pipes.run with conversation history for multi-turn context
+    // ============================================================================
+    const LANGBASE_API_KEY = '';
+    const LLM_API_KEY = '';
+    const PIPE_NAME = 'master-intelligence-advisor';
+    const API_URL = 'https://corsproxy.io/?url=https://api.langbase.com/v1/pipes/run';
+
+    // Conversation history for multi-turn context (keeps last 10 messages)
+    let conversationHistory = [];
+    const MAX_HISTORY = 10;
+
+    const messagesDiv = document.getElementById('messages');
+    const typingDiv = document.getElementById('typing');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const statusEl = document.getElementById('status');
+
+    function addMessage(content, isUser, responseTime = null) {
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'bg-brand-cyan/10 border border-brand-cyan/30 rounded-lg p-4 max-w-[85%] ml-auto message-appear'
+        : 'bg-brand-light-navy/40 rounded-lg p-4 max-w-[85%] message-appear';
+
+      let html = '<p class="text-sm text-brand-lightest-slate whitespace-pre-wrap">' + escapeHtml(content) + '</p>';
+      if (responseTime) {
+        html += '<p class="response-time text-brand-slate">⚡ ' + responseTime + 'ms</p>';
+      }
+      div.innerHTML = html;
+      messagesDiv.appendChild(div);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+      // Add to conversation history
+      conversationHistory.push({ role: isUser ? 'user' : 'assistant', content: content });
+      if (conversationHistory.length > MAX_HISTORY) {
+        conversationHistory = conversationHistory.slice(-MAX_HISTORY);
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function clearChat() {
+      conversationHistory = [];
+      messagesDiv.innerHTML = `<div class="bg-brand-light-navy/40 rounded-lg p-4 max-w-[85%] message-appear">
+<p class="text-sm text-brand-lightest-slate">Olá! Sou o Consultor de Inteligência da Nova Corrente. Posso ajudar com análises de:</p>
+<ul class="mt-2 space-y-1 text-sm text-brand-slate"><li>📊 MAPE e métricas de forecasting</li><li>📦 Famílias de materiais e lead times</li><li>🎯 SLA e performance operacional</li><li>💰 ROI e análises financeiras</li></ul>
+<p class="mt-3 text-sm text-brand-cyan">Como posso ajudá-lo hoje?</p>
+</div>`;
+    }
+
+    async function sendMessage() {
+      const query = userInput.value.trim();
+      if (!query) return;
+
+      addMessage(query, true);
+      userInput.value = '';
+      typingDiv.classList.remove('hidden');
+      sendBtn.classList.add('btn-loading');
+      sendBtn.disabled = true;
+      statusEl.textContent = '⏳ Processando...';
+
+      const startTime = Date.now();
+
+      try {
+        // Build messages array with conversation history for context
+        const messages = [...conversationHistory.slice(-6), { role: 'user', content: query }];
+
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + LANGBASE_API_KEY,
+            'LB-LLM-Key': LLM_API_KEY
+          },
+          body: JSON.stringify({
+            name: PIPE_NAME,
+            messages: messages,
+            stream: false
+          })
+        });
+
+        if (!response.ok) {
+          const err = await response.json();
+          throw new Error(err.error || 'API Error ' + response.status);
+        }
+
+        const data = await response.json();
+        const responseTime = Date.now() - startTime;
+
+        // Extract completion
+        let output = data.completion || data.choices?.[0]?.message?.content || data.output;
+        if (!output) {
+          console.error('Unexpected response:', data);
+          output = 'Desculpe, não consegui processar sua pergunta. Tente novamente.';
+        }
+
+        addMessage(output, false, responseTime);
+        statusEl.textContent = '🟢 Online';
+
+      } catch (e) {
+        console.error('Error:', e);
+        const responseTime = Date.now() - startTime;
+        addMessage('⚠️ Erro: ' + e.message + '. Verifique sua conexão e tente novamente.', false, responseTime);
+        statusEl.textContent = '🔴 Erro';
+        setTimeout(() => statusEl.textContent = '🟢 Online', 3000);
+      } finally {
+        typingDiv.classList.add('hidden');
+        sendBtn.classList.remove('btn-loading');
+        sendBtn.disabled = false;
+        userInput.focus();
+      }
+    }
+
+    // Focus input on load
+    userInput.focus();
+  </script>
+</body>
+
+</html>
